@@ -1,0 +1,34 @@
+# Kontrola životního pojištění
+
+Webová aplikace, která vyhodnotí smlouvu životního pojištění podle situace domácnosti.
+
+## Jak to funguje
+
+1. Uživatel nahraje PDF smlouvy. Text se z něj vytáhne v prohlížeči (`src/pdf.ts`).
+2. V prohlížeči se odstraní osobní údaje (`src/redact.ts`). Z rodného čísla zůstane jen věk a pohlaví.
+3. Uživatel vidí text, který se má odeslat, a může ho upravit.
+4. Anonymizovaný text jde na `/api/extract` (`server/index.ts`), kde ho model převede do struktury `src/schema.ts`.
+5. Uživatel zkontroluje rozpoznané částky a vyplní krátký dotazník.
+6. Vyhodnocení (`src/evaluate.ts`) proběhne v prohlížeči. Dotazník se nikam neodesílá.
+
+## Spuštění
+
+```bash
+npm install
+cp .env.example .env        # doplnit ANTHROPIC_API_KEY
+npm run server              # API na portu 8787 (načte klíč z prostředí)
+npm run dev                 # aplikace na http://localhost:5173
+npm test
+```
+
+Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlouva.
+
+## Co tato verze neumí
+
+- Nečte naskenované smlouvy.
+- Nekontroluje pojistné podmínky (výluky, čekací doby, definice). Hodnotí výši a strukturu krytí.
+- Neporovnává ceny s jinými pojišťovnami.
+
+## Údržba
+
+Parametry státních dávek v `src/params.ts` platí pro rok 2026 a je potřeba je jednou ročně aktualizovat.

@@ -1,0 +1,265 @@
+import { DEMO_CONTRACT, DEMO_PROFILE } from "./demo";
+import { evaluate, type AdultProfile, type Profile, type Report, type StatusPrijmu } from "./evaluate";
+import { redact } from "./redact";
+import { ContractSchema, type Contract } from "./schema";
+
+const $ = (id: string) => document.getElementById(id)!;
+const esc = (s: unknown) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const kc = (x: number, jednotka = "Kč") => `${Math.round(x).toLocaleString("cs-CZ")} ${jednotka}`;
+
+let contract: Contract | null = null;
+
+function ukaz(id: string) {
+  const el = $(id);
+  el.hidden = false;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Krok 1: nahrání
+function krokNahrani() {
+  $("krok-nahrani").innerHTML = `
+    <h2>1. Nahrajte smlouvu</h2>
+    <input type="file" id="soubor" accept="application/pdf" />
+    <p class="hint">PDF vygenerované pojišťovnou. Naskenované smlouvy tato verze nepřečte.</p>
+    <div class="actions"><button class="secondary" id="demo">Vyzkoušet na ukázkové smlouvě</button></div>
+    <div class="error" id="chyba-nahrani"></div>`;
+  $("soubor").addEventListener("change", async (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    $("chyba-nahrani").textContent = "";
+    try {
+      const { extractText } = await import("./pdf");
+      const text = await extractText(await file.arrayBuffer());
+      if (text.replace(/\s/g, "").length < 200) {
+        $("chyba-nahrani").textContent =
+          "V souboru není čitelný text. Jde nejspíš o naskenovanou smlouvu.";
+        return;
+      }
+      krokNahled(text);
+    } catch {
+      $("chyba-nahrani").textContent = "Soubor se nepodařilo přečíst.";
+    }
+  });
+  $("demo").addEventListener("click", () => {
+    contract = structuredClone(DEMO_CONTRACT);
+    krokSmlouva();
+    krokDotaznik(DEMO_PROFILE);
+  });
+}
+
+// Krok 2: náhled odesílaného textu
+function krokNahled(puvodni: string) {
+  const { text, odstraneno } = redact(puvodni);
+  const chips = Object.entries(odstraneno)
+    .map(([druh, n]) => `<span class="chip">${esc(druh)}: ${n}</span>`)
+    .join("");
+  $("krok-nahled").innerHTML = `
+    <h2>2. Zkontrolujte, co se odešle</h2>
+    <p>Z textu smlouvy jsme odstranili osobní údaje. K rozpoznání se odešle jen text níže. Pokud v něm vidíte něco, co odeslat nechcete, smažte to.</p>
+    <div class="chips">${chips}</div>
+    <textarea id="nahled" spellcheck="false">${esc(text)}</textarea>
+    <div class="actions"><button id="odeslat">Odeslat k rozpoznání</button></div>
+    <div class="error" id="chyba-nahled"></div>`;
+  ukaz("krok-nahled");
+  $("odeslat").addEventListener("click", async () => {
+    const btn = $("odeslat") as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = "Rozpoznávám smlouvu…";
+    $("chyba-nahled").textContent = "";
+    try {
+      const res = await fetch("/api/extract", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: ($("nahled") as HTMLTextAreaElement).value }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.chyba ?? "Rozpoznání selhalo.");
+      contract = ContractSchema.parse(data);
+      krokSmlouva();
+      krokDotaznik();
+    } catch (e) {
+      $("chyba-nahled").textContent =
+        e instanceof TypeError
+          ? "Server pro rozpoznání není dostupný."
+          : e instanceof Error && e.name !== "ZodError"
+            ? e.message
+            : "Odpověď se nepodařilo zpracovat.";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Odeslat k rozpoznání";
+    }
+  });
+}
+
+// Krok 3: rozpoznaná smlouva
+function krokSmlouva() {
+  if (!contract) return;
+  const c = contract;
+  const osoby = c.osoby
+    .map(
+      (o, i) => `
+      <h3>${esc(o.oznaceni)} · ${o.role === "dite" ? "dítě" : "dospělý"}${o.vek !== null ? `, ${o.vek} let` : ""}</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Pojištění</th><th class="num">Částka (Kč)</th><th class="num">Pojistné (Kč/měs.)</th></tr>
+        ${o.pojisteni
+          .map(
+            (p, j) => `<tr>
+              <td>${esc(p.nazev)}${p.klesajici ? " <span class='hint'>(klesající)</span>" : ""}</td>
+              <td class="num"><input type="number" min="0" data-o="${i}" data-p="${j}" data-pole="castka" value="${p.castka}" aria-label="Částka: ${esc(p.nazev)}" /></td>
+              <td class="num"><input type="number" min="0" data-o="${i}" data-p="${j}" data-pole="pojistneMesicne" value="${p.pojistneMesicne ?? ""}" aria-label="Pojistné: ${esc(p.nazev)}" /></td>
+            </tr>`,
+          )
+          .join("")}
+      </table></div>`,
+    )
+    .join("");
+  $("krok-smlouva").innerHTML = `
+    <h2>3. Zkontrolujte rozpoznané údaje</h2>
+    <p>${esc(c.pojistovna ?? "Pojišťovna neuvedena")} · ${esc(c.produkt ?? "produkt neuveden")}${
+      c.pojistneMesicne ? ` · ${kc(c.pojistneMesicne)} měsíčně` : ""
+    }</p>
+    <p class="hint">Porovnejte čísla se smlouvou a případné chyby opravte.</p>
+    ${osoby}`;
+  $("krok-smlouva")
+    .querySelectorAll<HTMLInputElement>("input[data-pole]")
+    .forEach((inp) =>
+      inp.addEventListener("change", () => {
+        const p = c.osoby[+inp.dataset.o!].pojisteni[+inp.dataset.p!];
+        const v = inp.value === "" ? null : Number(inp.value);
+        if (inp.dataset.pole === "castka") p.castka = v ?? 0;
+        else p.pojistneMesicne = v;
+      }),
+    );
+  ukaz("krok-smlouva");
+}
+
+// Krok 4: dotazník
+function krokDotaznik(predvyplneno?: Profile) {
+  if (!contract) return;
+  const dospeli = contract.osoby.filter((o) => o.role === "dospely");
+  const maDite = contract.osoby.some((o) => o.role === "dite");
+  const nejmladsi = Math.min(
+    ...contract.osoby.filter((o) => o.role === "dite" && o.vek !== null).map((o) => o.vek!),
+  );
+  const pole = (id: string, popis: string, hodnota: number | string | null | undefined, napoveda = "") =>
+    `<label>${esc(popis)}<input type="number" min="0" id="${id}" value="${hodnota ?? ""}" />${
+      napoveda ? `<span class="hint">${esc(napoveda)}</span>` : ""
+    }</label>`;
+  const statusy: [StatusPrijmu, string][] = [
+    ["zamestnanec", "Zaměstnanec"],
+    ["osvc", "OSVČ"],
+    ["rodicovska", "Mateřská / rodičovská"],
+    ["bez_prijmu", "Bez příjmu"],
+  ];
+  $("krok-dotaznik").innerHTML = `
+    <h2>4. Vaše situace</h2>
+    <p class="hint">Tyto údaje zůstávají ve vašem prohlížeči a nikam se neodesílají.</p>
+    ${dospeli
+      .map((o, i) => {
+        const p = predvyplneno?.dospeli[i];
+        return `<h3>${esc(o.oznaceni)}</h3><div class="grid">
+          <label>Zdroj příjmu<select id="status-${i}">${statusy
+            .map(([v, t]) => `<option value="${v}" ${p?.status === v ? "selected" : ""}>${t}</option>`)
+            .join("")}</select></label>
+          ${pole(`prijem-${i}`, "Čistý měsíční příjem (Kč)", p?.prijem, "Na rodičovské uveďte očekávaný příjem po návratu do práce.")}
+          ${pole(`vz-${i}`, "OSVČ: měsíční vyměřovací základ (Kč)", p?.vymerovaciZaklad, "Nepovinné. Bez něj použijeme odhad.")}
+          <label>OSVČ: platíte si nemocenské pojištění?<select id="nem-${i}">
+            <option value="ne">Ne</option><option value="ano" ${p?.nemocenske ? "selected" : ""}>Ano</option></select></label>
+        </div>`;
+      })
+      .join("")}
+    <h3>Domácnost</h3>
+    <div class="grid">
+      ${pole("vydaje", "Měsíční výdaje včetně splátek (Kč)", predvyplneno?.vydaje)}
+      ${pole("splatky", "Z toho splátky úvěrů (Kč)", predvyplneno?.splatky)}
+      ${pole("dluhy", "Zbývající dluhy celkem (Kč)", predvyplneno?.dluhy)}
+      ${pole("rezervy", "Úspory a investice (Kč)", predvyplneno?.rezervy)}
+      ${pole("dite", "Věk nejmladšího dítěte", predvyplneno?.vekNejmladsihoDitete ?? (maDite && isFinite(nejmladsi) ? nejmladsi : ""), "Bez dětí nechte prázdné.")}
+    </div>
+    <div class="actions"><button id="vyhodnotit">Vyhodnotit smlouvu</button></div>
+    <div class="error" id="chyba-dotaznik"></div>`;
+  ukaz("krok-dotaznik");
+  const cislo = (id: string) => {
+    const v = ($(id) as HTMLInputElement).value;
+    return v === "" ? null : Number(v);
+  };
+  $("vyhodnotit").addEventListener("click", () => {
+    const profil: Profile = {
+      dospeli: dospeli.map(
+        (_, i): AdultProfile => ({
+          status: ($(`status-${i}`) as HTMLSelectElement).value as StatusPrijmu,
+          prijem: cislo(`prijem-${i}`) ?? 0,
+          vymerovaciZaklad: cislo(`vz-${i}`),
+          nemocenske: ($(`nem-${i}`) as HTMLSelectElement).value === "ano",
+        }),
+      ),
+      vydaje: cislo("vydaje") ?? 0,
+      splatky: cislo("splatky") ?? 0,
+      dluhy: cislo("dluhy") ?? 0,
+      rezervy: cislo("rezervy") ?? 0,
+      vekNejmladsihoDitete: cislo("dite"),
+    };
+    if (!profil.vydaje || profil.dospeli.every((d) => !d.prijem)) {
+      $("chyba-dotaznik").textContent = "Vyplňte alespoň příjem a měsíční výdaje.";
+      return;
+    }
+    $("chyba-dotaznik").textContent = "";
+    krokReport(evaluate(contract!, profil));
+  });
+}
+
+// Krok 5: report
+const POPISKY = { ok: "V pořádku", hrana: "Na hraně", nedostatecne: "Nedostatečné", info: "Informace" };
+
+function krokReport(report: Report) {
+  const pocet = (s: string) => report.nalezy.filter((n) => n.stav === s).length;
+  const osoby = [...new Set(report.nalezy.map((n) => n.osoba))];
+  const usporyCelkem = report.uspory.reduce((s, u) => s + u.pojistne, 0);
+  const nedostatky = report.nalezy.filter((n) => n.stav === "nedostatecne");
+  const cenaDoplneni = nedostatky.reduce((s, n) => s + (n.cenaDoplneni ?? 0), 0);
+
+  $("krok-report").innerHTML = `
+    <h2>5. Výsledek</h2>
+    <div class="chips">
+      <span class="badge ok">V pořádku: ${pocet("ok")}</span>
+      <span class="badge hrana">Na hraně: ${pocet("hrana")}</span>
+      <span class="badge nedostatecne">Nedostatečné: ${pocet("nedostatecne")}</span>
+    </div>
+    ${osoby
+      .map(
+        (o) => `<h3>${esc(o)}</h3>${report.nalezy
+          .filter((n) => n.osoba === o)
+          .map(
+            (n) => `<div class="finding">
+              <div class="finding-head"><strong>${esc(n.riziko)}</strong><span class="badge ${n.stav}">${POPISKY[n.stav]}</span></div>
+              <p class="numbers">Máte ${kc(n.ma, n.jednotka)} · minimum ${kc(n.minimum, n.jednotka)} · optimum ${kc(n.optimum, n.jednotka)}</p>
+              <p>${esc(n.text)}</p>
+              ${
+                n.stav === "nedostatecne"
+                  ? `<p class="numbers">K minimu chybí ${kc(n.minimum - n.ma, n.jednotka)}${
+                      n.cenaDoplneni !== null ? `, doplnění vyjde zhruba na ${kc(n.cenaDoplneni)} měsíčně` : ""
+                    }.</p>`
+                  : ""
+              }
+            </div>`,
+          )
+          .join("")}`,
+      )
+      .join("")}
+    ${
+      report.uspory.length
+        ? `<h3>Kde platíte za málo užitku</h3>
+           <p>Tato pojištění kryjí drobné částky, které domácnost neohrozí. Dohromady stojí ${kc(usporyCelkem)} měsíčně${
+             cenaDoplneni ? ` a doplnění nedostatečných rizik vyjde zhruba na ${kc(cenaDoplneni)} měsíčně` : ""
+           }.</p>
+           <ul>${report.uspory.map((u) => `<li>${esc(u.osoba)}: ${esc(u.nazev)} (${kc(u.pojistne)} měsíčně)</li>`).join("")}</ul>`
+        : ""
+    }
+    ${report.varovani.length ? `<h3>Na co si dát pozor</h3><ul>${report.varovani.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
+    <h3>Z čeho hodnocení vychází</h3>
+    <ul class="hint">${report.predpoklady.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
+  ukaz("krok-report");
+}
+
+krokNahrani();
