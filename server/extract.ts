@@ -1,0 +1,56 @@
+/**
+ * Rozpoznání smlouvy modelem. Sdílí ho server i skript na porovnání modelů.
+ * Text smlouvy se nikam neukládá ani nezapisuje do logu.
+ */
+import Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { ContractSchema, type Contract } from "../src/schema";
+
+export const VYCHOZI_MODEL = "claude-opus-5-5";
+
+/** Modely, u kterých API umí při odmítnutí samo přejít na záložní model. */
+const SE_ZALOHOU = /^claude-(opus-5|sonnet-5-5|fable-5)/;
+
+const client = new Anthropic();
+
+const SYSTEM = `Jsi nástroj na čtení českých smluv životního pojištění. Dostaneš text smlouvy, ze kterého byly odstraněny osobní údaje. Převeď ho do zadané struktury.
+
+Pravidla:
+- Osoby označ "Pojištěný 1", "Pojištěný 2" atd. v pořadí ze smlouvy. Nikdy nevracej jména ani jiné osobní údaje, i kdyby v textu zůstaly.
+- Věk a pohlaví vezmi ze značek [Osoba: ...]. Osoba mladší 18 let je dítě.
+- Značka [Osoba: ...] se může opakovat, když je pojistník zároveň pojištěným. Osoby počítej podle nadpisů "Pojištěný č. N".
+- Jména jsou nahrazena značkami [OSOBA 1], [OSOBA 2]; řádky tabulek s touto značkou patří dané osobě. Věk může být i ve značce [Osoba (popisek): věk N let].
+- Když smlouva uvádí pojistné jen za celou smlouvu a u jednotlivých pojištění je 0, dej u nich pojistneMesicne null.
+- Každé sjednané pojištění uveď jednou, s částkou a měsíčním pojistným po slevě přesně podle smlouvy. Nic neodhaduj; chybějící údaj je null.
+- Bezplatné bonusy a benefity bez pojistné částky vynech.
+- Kombinované pojištění, které plní při smrti i při invaliditě, má kryjeSmrt true a vyplněné invaliditaStupne.
+- Pojištění invalidity "II. a III. stupně" má invaliditaStupne [2,3], "I., II. a III. stupně" [1,2,3].
+- Tabulky vývoje klesající pojistné částky nejsou samostatná pojištění, ignoruj je.`;
+
+export interface Rozpoznani {
+  /** null, když model odmítl nebo nevrátil platnou strukturu. */
+  contract: Contract | null;
+  model: string;
+  vstupniTokeny: number;
+  vystupniTokeny: number;
+}
+
+export async function rozpoznej(text: string, model = VYCHOZI_MODEL): Promise<Rozpoznani> {
+  const response = await client.beta.messages.parse({
+    model,
+    max_tokens: 16000,
+    ...(SE_ZALOHOU.test(model)
+      ? { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const }
+      : {}),
+    system: SYSTEM,
+    messages: [{ role: "user", content: text }],
+    output_config: { effort: "medium", format: betaZodOutputFormat(ContractSchema) },
+  });
+  const ok = response.stop_reason !== "refusal" && response.parsed_output;
+  return {
+    contract: ok ? response.parsed_output : null,
+    model: response.model,
+    vstupniTokeny: response.usage.input_tokens,
+    vystupniTokeny: response.usage.output_tokens,
+  };
+}

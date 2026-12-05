@@ -32,3 +32,16 @@ Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlo
 ## Údržba
 
 Parametry státních dávek v `src/params.ts` platí pro rok 2026 a je potřeba je jednou ročně aktualizovat.
+
+## Volba modelu a porovnání modelů
+
+Server čte model z proměnné `MODEL` v `.env` (výchozí `claude-opus-5-5`).
+
+Jak ověřit, že levnější model čte smlouvy stejně dobře:
+
+1. Spusť aplikaci lokálně (`npm run server`, `npm run dev`) s výchozím modelem a nahraj smlouvu.
+2. V kroku 2 klikni na **Stáhnout text**, v kroku 3 zkontroluj a oprav čísla a klikni na **Stáhnout jako JSON**. Tlačítka jsou vidět jen při lokálním vývoji.
+3. Oba soubory ulož do složky `vzorky/` (je v `.gitignore`, do repozitáře se nedostane).
+4. Spusť `npm run porovnej -- vzorky/smlouva.txt vzorky/smlouva.json`.
+
+Skript pošle text postupně všem třem modelům a u každého vypíše rozdíly proti správnému výsledku, dobu, počet tokenů a odhad ceny. Konkrétní modely lze vyjmenovat za cestami k souborům.

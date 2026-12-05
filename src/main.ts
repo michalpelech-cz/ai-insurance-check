@@ -16,6 +16,15 @@ const DATABAZE = Object.values(
 
 let contract: Contract | null = null;
 
+/** Uloží text do souboru v počítači uživatele; jen pro vývoj a testování modelů. */
+function stahni(nazev: string, obsah: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([obsah], { type: "text/plain;charset=utf-8" }));
+  a.download = nazev;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 function ukaz(id: string) {
   const el = $(id);
   el.hidden = false;
@@ -65,9 +74,14 @@ function krokNahled(puvodni: string) {
     <p>Z textu smlouvy jsme odstranili osobní údaje. K rozpoznání se odešle jen text níže. Pokud v něm vidíte něco, co odeslat nechcete, smažte to.</p>
     <div class="chips">${chips}</div>
     <textarea id="nahled" spellcheck="false">${esc(text)}</textarea>
-    <div class="actions"><button id="odeslat">Odeslat k rozpoznání</button></div>
+    <div class="actions"><button id="odeslat">Odeslat k rozpoznání</button>${
+      import.meta.env.DEV ? `<button class="secondary" id="stahnout-text">Stáhnout text</button>` : ""
+    }</div>
     <div class="error" id="chyba-nahled"></div>`;
   ukaz("krok-nahled");
+  document
+    .getElementById("stahnout-text")
+    ?.addEventListener("click", () => stahni("smlouva.txt", ($("nahled") as HTMLTextAreaElement).value));
   $("odeslat").addEventListener("click", async () => {
     const btn = $("odeslat") as HTMLButtonElement;
     btn.disabled = true;
@@ -126,7 +140,11 @@ function krokSmlouva() {
       c.pojistneMesicne ? ` · ${kc(c.pojistneMesicne)} měsíčně` : ""
     }</p>
     <p class="hint">Porovnejte čísla se smlouvou a případné chyby opravte.</p>
-    ${osoby}`;
+    ${osoby}
+    ${import.meta.env.DEV ? `<div class="actions"><button class="secondary" id="stahnout-json">Stáhnout jako JSON</button></div>` : ""}`;
+  document
+    .getElementById("stahnout-json")
+    ?.addEventListener("click", () => stahni("smlouva.json", JSON.stringify(c, null, 2)));
   $("krok-smlouva")
     .querySelectorAll<HTMLInputElement>("input[data-pole]")
     .forEach((inp) =>
