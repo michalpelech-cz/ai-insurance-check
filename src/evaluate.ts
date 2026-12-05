@@ -41,6 +41,8 @@ export interface Finding {
   text: string;
   /** Odhad ceny navýšení na minimum podle sazeb ve smlouvě (Kč/měsíc). */
   cenaDoplneni: number | null;
+  /** Nejlevnější sazba ve smlouvě pro toto riziko (Kč měsíčně za jednotku krytí). */
+  sazba: number | null;
 }
 
 export interface Report {
@@ -153,6 +155,7 @@ export function evaluate(contract: Contract, profile: Profile): Report {
         jednotka,
         text,
         cenaDoplneni: s === "nedostatecne" && rate ? Math.round(chybi * rate) : null,
+        sazba: rate,
       });
     };
 
@@ -294,6 +297,7 @@ export function evaluate(contract: Contract, profile: Profile): Report {
       jednotka: "Kč",
       text: `Závažná onemocnění ${kc(vo)}, trvalé následky úrazu ${kc(tn)}. U dítěte jde o náklady na péči a výpadek příjmu rodiče, který s ním zůstane doma.`,
       cenaDoplneni: null,
+      sazba: null,
     });
   }
 

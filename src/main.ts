@@ -1,5 +1,6 @@
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./demo";
 import { evaluate, type AdultProfile, type Profile, type Report, type StatusPrijmu } from "./evaluate";
+import { souhrn } from "./souhrn";
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { redact } from "./redact";
 import { ContractSchema, type Contract } from "./schema";
@@ -224,13 +225,51 @@ function krokReport(report: Report) {
   const nedostatky = report.nalezy.filter((n) => n.stav === "nedostatecne");
   const cenaDoplneni = nedostatky.reduce((s, n) => s + (n.cenaDoplneni ?? 0), 0);
 
+  const s = souhrn(report, contract?.pojistneMesicne ?? null);
+  const zmena = (x: number | null) =>
+    x === null ? "cenu určí pojišťovna" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${kc(Math.abs(x))} měsíčně`;
+  const krokyHtml = (druh: string) =>
+    s.kroky
+      .filter((k) => k.druh === druh)
+      .map((k) => `<li>${esc(k.text)} <span class="numbers">(${zmena(k.mesicne)})</span></li>`)
+      .join("");
+  const povinne = krokyHtml("navysit") + krokyHtml("zrusit");
+
   $("krok-report").innerHTML = `
     <h2>5. Výsledek</h2>
-    <div class="chips">
-      <span class="badge ok">V pořádku: ${pocet("ok")}</span>
-      <span class="badge hrana">Na hraně: ${pocet("hrana")}</span>
-      <span class="badge nedostatecne">Nedostatečné: ${pocet("nedostatecne")}</span>
+    <div class="summary ${s.verdikt}">
+      <p class="verdict">${esc(s.veta)}</p>
+      <div class="chips">
+        <span class="badge ok">V pořádku: ${pocet("ok")}</span>
+        <span class="badge hrana">Na hraně: ${pocet("hrana")}</span>
+        <span class="badge nedostatecne">Nedostatečné: ${pocet("nedostatecne")}</span>
+      </div>
     </div>
+    ${
+      s.problemy.length
+        ? `<h3>${s.problemy.length === 1 ? "Hlavní problém" : "Hlavní problémy"}</h3>
+           <ol class="problems">${s.problemy
+             .map((p) => `<li><strong>${esc(p.nadpis)}</strong><br />${esc(p.text)}</li>`)
+             .join("")}</ol>`
+        : ""
+    }
+    ${
+      povinne
+        ? `<h3>Navrhované úpravy</h3>
+           <ul>${povinne}</ul>
+           ${
+             s.bilance !== null
+               ? `<p><strong>Dopad na pojistné: ${zmena(s.bilance)}</strong>${
+                   s.novePojistne !== null && contract?.pojistneMesicne
+                     ? ` (z ${kc(contract.pojistneMesicne)} na zhruba ${kc(s.novePojistne)})`
+                     : ""
+                 }.</p>`
+               : `<p class="hint">Celkový dopad na pojistné neumíme spočítat, protože smlouva neuvádí ceny jednotlivých pojištění.</p>`
+           }`
+        : ""
+    }
+    ${krokyHtml("zvazit") ? `<h3>Ke zvážení</h3><p class="hint">Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.</p><ul>${krokyHtml("zvazit")}</ul>` : ""}
+    <h2 class="detail">Podrobné hodnocení</h2>
     ${osoby
       .map(
         (o) => `<h3>${esc(o)}</h3>${report.nalezy

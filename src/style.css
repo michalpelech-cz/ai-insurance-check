@@ -47,3 +47,11 @@ td input { width: 110px; text-align: right; }
 ul { padding-left: 20px; margin: 8px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .chip { background: var(--info-bg); border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; }
+.summary { border-left: 4px solid var(--line); padding: 4px 0 4px 14px; margin: 12px 0; }
+.summary.vazne { border-color: var(--bad); }
+.summary.mezery { border-color: var(--edge); }
+.summary.dobre { border-color: var(--ok); }
+.summary .verdict { font-size: 1.1rem; font-weight: 600; margin: 0 0 6px; }
+.problems { padding-left: 22px; margin: 8px 0; }
+.problems li { margin-bottom: 10px; }
+h2.detail { margin-top: 28px; padding-top: 16px; border-top: 2px solid var(--line); }
