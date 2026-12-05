@@ -108,3 +108,63 @@ export function souhrn(report: Report, soucasnePojistne: number | null): Souhrn 
     novePojistne: bilance !== null && soucasnePojistne ? soucasnePojistne + bilance : null,
   };
 }
+
+export interface Prideleni {
+  osoba: string;
+  riziko: string;
+  jednotka: Finding["jednotka"];
+  /** O kolik krytí navýšit nad rámec nutných úprav. */
+  navyseni: number;
+  mesicne: number;
+  /** Krytí po všech úpravách. */
+  vysledne: number;
+  optimum: number;
+}
+
+/**
+ * Rozdělí měsíční částku mezi rizika, která po nutných úpravách ještě nedosahují
+ * optima. Přidává po krocích vždy tam, kde je právě největší vážená mezera,
+ * takže peníze nejdou celé do jednoho rizika.
+ */
+export function rozdelRozpocet(
+  nalezy: Finding[],
+  kDispozici: number,
+): { polozky: Prideleni[]; vycerpano: number } {
+  const kandidati = nalezy
+    .filter((n) => n.sazba && n.optimum > 0 && vaha(n) >= 0.5)
+    .map((n) => ({
+      n,
+      start: n.stav === "nedostatecne" ? Math.max(n.ma, n.minimum) : n.ma,
+      pridano: 0,
+      krok: n.jednotka === "Kč" ? 100_000 : 50,
+    }))
+    .filter((k) => k.start < k.n.optimum);
+
+  let zbyva = Math.max(0, kDispozici);
+  for (;;) {
+    let nej: (typeof kandidati)[number] | null = null;
+    let nejSkore = 0;
+    for (const k of kandidati) {
+      const ma = k.start + k.pridano;
+      if (ma + k.krok > k.n.optimum || k.krok * k.n.sazba! > zbyva) continue;
+      const skore = ((k.n.optimum - ma) / k.n.optimum) * vaha(k.n);
+      if (skore > nejSkore) [nej, nejSkore] = [k, skore];
+    }
+    if (!nej) break;
+    nej.pridano += nej.krok;
+    zbyva -= nej.krok * nej.n.sazba!;
+  }
+
+  const polozky = kandidati
+    .filter((k) => k.pridano > 0)
+    .map((k) => ({
+      osoba: k.n.osoba,
+      riziko: k.n.riziko,
+      jednotka: k.n.jednotka,
+      navyseni: k.pridano,
+      mesicne: Math.round(k.pridano * k.n.sazba!),
+      vysledne: k.start + k.pridano,
+      optimum: k.n.optimum,
+    }));
+  return { polozky, vycerpano: polozky.reduce((s, p) => s + p.mesicne, 0) };
+}

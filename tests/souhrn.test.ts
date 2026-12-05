@@ -45,3 +45,35 @@ describe("souhrn", () => {
     expect(r.problemy).toHaveLength(0);
   });
 });
+
+import { rozdelRozpocet } from "../src/souhrn";
+
+describe("rozdelRozpocet", () => {
+  it("nepřekročí částku, která je k dispozici", () => {
+    for (const castka of [0, 100, 300, 1000]) {
+      expect(rozdelRozpocet(report.nalezy, castka).vycerpano).toBeLessThanOrEqual(castka + 1);
+    }
+    expect(rozdelRozpocet(report.nalezy, 0).polozky).toHaveLength(0);
+  });
+
+  it("s větším rozpočtem přidá víc a rozdělí ho mezi více rizik", () => {
+    const maly = rozdelRozpocet(report.nalezy, 200);
+    const velky = rozdelRozpocet(report.nalezy, 1000);
+    expect(velky.vycerpano).toBeGreaterThan(maly.vycerpano);
+    expect(velky.polozky.length).toBeGreaterThan(1);
+  });
+
+  it("nenavyšuje nad optimum a nedostatečná rizika počítá až od minima", () => {
+    const { polozky } = rozdelRozpocet(report.nalezy, 100_000);
+    for (const p of polozky) {
+      expect(p.vysledne).toBeLessThanOrEqual(p.optimum);
+      const n = report.nalezy.find((x) => x.osoba === p.osoba && x.riziko === p.riziko)!;
+      expect(p.vysledne - p.navyseni).toBe(n.stav === "nedostatecne" ? Math.max(n.ma, n.minimum) : n.ma);
+    }
+  });
+
+  it("bez sazeb ve smlouvě nic nerozdělí", () => {
+    const bezSazeb = report.nalezy.map((n) => ({ ...n, sazba: null }));
+    expect(rozdelRozpocet(bezSazeb, 1000).polozky).toHaveLength(0);
+  });
+});

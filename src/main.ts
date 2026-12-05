@@ -1,6 +1,6 @@
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./demo";
 import { evaluate, type AdultProfile, type Profile, type Report, type StatusPrijmu } from "./evaluate";
-import { souhrn } from "./souhrn";
+import { rozdelRozpocet, souhrn } from "./souhrn";
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { redact } from "./redact";
 import { ContractSchema, type Contract } from "./schema";
@@ -235,6 +235,10 @@ function krokReport(report: Report) {
       .join("");
   const povinne = krokyHtml("navysit") + krokyHtml("zrusit");
 
+  const poUpravach = s.novePojistne;
+  const lzeRozdelit = poUpravach !== null && rozdelRozpocet(report.nalezy, 1e9).polozky.length > 0;
+  const vychoziRozpocet = Math.max(contract?.pojistneMesicne ?? 0, poUpravach ?? 0);
+
   $("krok-report").innerHTML = `
     <h2>5. Výsledek</h2>
     <div class="summary ${s.verdikt}">
@@ -268,7 +272,16 @@ function krokReport(report: Report) {
            }`
         : ""
     }
-    ${krokyHtml("zvazit") ? `<h3>Ke zvážení</h3><p class="hint">Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.</p><ul>${krokyHtml("zvazit")}</ul>` : ""}
+    ${
+      lzeRozdelit
+        ? `<h3>Kam dát další peníze</h3>
+           <p class="hint">Zadejte, kolik chcete za pojištění platit celkem. Částku nad nutné úpravy rozdělíme mezi rizika, kde krytí nejvíc zaostává za plnou náhradou příjmu.</p>
+           <label class="budget">Měsíční pojistné celkem (Kč)<input type="number" min="0" step="50" id="rozpocet" value="${vychoziRozpocet}" /></label>
+           <div id="rozpocet-vysledek"></div>`
+        : krokyHtml("zvazit")
+          ? `<h3>Ke zvážení</h3><p class="hint">Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.</p><ul>${krokyHtml("zvazit")}</ul>`
+          : ""
+    }
     <h2 class="detail">Podrobné hodnocení</h2>
     ${osoby
       .map(
@@ -305,6 +318,29 @@ function krokReport(report: Report) {
     <h3>Z čeho hodnocení vychází</h3>
     <ul class="hint">${report.predpoklady.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
   ukaz("krok-report");
+
+  if (lzeRozdelit && poUpravach !== null) {
+    const vstup = $("rozpocet") as HTMLInputElement;
+    const prekresli = () => {
+      const cil = Number(vstup.value) || 0;
+      const volne = cil - poUpravach;
+      const { polozky, vycerpano } = rozdelRozpocet(report.nalezy, volne);
+      $("rozpocet-vysledek").innerHTML =
+        volne < 0
+          ? `<p>Samotné nutné úpravy vyjdou na zhruba ${kc(poUpravach)} měsíčně, tedy o ${kc(-volne)} víc.</p>`
+          : !polozky.length
+            ? `<p>Po nutných úpravách zbývá ${kc(volne)} měsíčně, což na další krok navýšení nestačí.</p>`
+            : `<ul>${polozky
+                .map(
+                  (p) =>
+                    `<li>${esc(p.osoba)}: ${esc(p.riziko)} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="numbers">(+${kc(p.mesicne)} měsíčně)</span></li>`,
+                )
+                .join("")}</ul>
+               <p><strong>Pojistné po všech úpravách: zhruba ${kc(poUpravach + vycerpano)} měsíčně.</strong></p>`;
+    };
+    vstup.addEventListener("input", prekresli);
+    prekresli();
+  }
 }
 
 function podminkyHtml(): string {

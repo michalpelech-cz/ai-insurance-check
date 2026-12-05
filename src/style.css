@@ -55,3 +55,4 @@ ul { padding-left: 20px; margin: 8px 0; }
 .problems { padding-left: 22px; margin: 8px 0; }
 .problems li { margin-bottom: 10px; }
 h2.detail { margin-top: 28px; padding-top: 16px; border-top: 2px solid var(--line); }
+.budget { max-width: 260px; margin: 8px 0; }
