@@ -43,6 +43,50 @@ export interface Finding {
   cenaDoplneni: number | null;
   /** Nejlevnější sazba ve smlouvě pro toto riziko (Kč měsíčně za jednotku krytí). */
   sazba: number | null;
+  /** Krytí po nutných úpravách, včetně toho, co přinese navýšení jiného stupně invalidity. */
+  poNutnychUpravach: number;
+  /** Jen invalidita: stupeň a připojištění, kterými ho lze ve smlouvě navýšit. */
+  stupen?: 1 | 2 | 3;
+  moznosti?: MoznostInvalidity[];
+}
+
+/** Druh připojištění invalidity ve smlouvě: které stupně kryje a za kolik (Kč měsíčně za 1 Kč částky). */
+export interface MoznostInvalidity {
+  stupne: number[];
+  sazba: number;
+}
+
+/** Různé druhy připojištění invalidity u osoby, od každého nejlevnější sazba. Kombinace se smrtí se nepočítají. */
+export function moznostiInvalidity(p: Person): MoznostInvalidity[] {
+  const podleStupnu = new Map<string, MoznostInvalidity>();
+  for (const c of p.pojisteni) {
+    if (!c.invaliditaStupne.length || c.kryjeSmrt || !c.pojistneMesicne || c.castka <= 0) continue;
+    const stupne = [...c.invaliditaStupne].sort();
+    const klic = stupne.join(",");
+    const sazba = c.pojistneMesicne / c.castka;
+    const dosud = podleStupnu.get(klic);
+    if (!dosud || sazba < dosud.sazba) podleStupnu.set(klic, { stupne, sazba });
+  }
+  return [...podleStupnu.values()];
+}
+
+/**
+ * Vybere připojištění, které je nejlevnější v přepočtu na jeden potřebný stupeň.
+ * `potrebne` jsou stupně, které se mají navýšit, `zakazane` ty, které už růst nesmí.
+ */
+export function vyberMoznost(
+  moznosti: MoznostInvalidity[],
+  potrebne: number[],
+  zakazane: number[] = [],
+): MoznostInvalidity | null {
+  let nej: MoznostInvalidity | null = null;
+  let nejCena = Infinity;
+  for (const m of moznosti) {
+    const uzitek = m.stupne.filter((x) => potrebne.includes(x)).length;
+    if (!uzitek || m.stupne.some((x) => zakazane.includes(x))) continue;
+    if (m.sazba / uzitek < nejCena) [nej, nejCena] = [m, m.sazba / uzitek];
+  }
+  return nej;
 }
 
 export interface Report {
@@ -156,6 +200,7 @@ export function evaluate(contract: Contract, profile: Profile): Report {
         text,
         cenaDoplneni: s === "nedostatecne" && rate ? Math.round(chybi * rate) : null,
         sazba: rate,
+        poNutnychUpravach: s === "nedostatecne" ? Math.max(ma, minimum) : ma,
       });
     };
 
@@ -214,6 +259,40 @@ export function evaluate(contract: Contract, profile: Profile): Report {
         }. Minimum udrží domácnost v chodu, optimum nahradí příjem do ${PARAMS.duchodovyVek} let.`,
         sazba(osoba, (c) => c.invaliditaStupne.includes(stupen)),
       );
+    }
+
+    // Připojištění invalidity často kryje víc stupňů najednou, proto se
+    // doplnění na minimum počítá pro všechny tři stupně společně.
+    {
+      const moznosti = moznostiInvalidity(osoba);
+      const inv = nalezy.slice(-3);
+      inv.forEach((n, k) => {
+        n.stupen = ([3, 2, 1] as const)[k];
+        n.moznosti = moznosti;
+      });
+      const chybi = new Map<number, number>(inv.map((n) => [n.stupen!, n.stav === "nedostatecne" ? n.minimum - n.ma : 0]));
+      const pridano = new Map<number, number>(inv.map((n) => [n.stupen!, 0]));
+      const cena = new Map<number, number>(inv.map((n) => [n.stupen!, 0]));
+      for (;;) {
+        const potrebne = [...chybi].filter(([, x]) => x > 0).map(([st]) => st);
+        const m = vyberMoznost(moznosti, potrebne);
+        if (!m) break;
+        const kryte = m.stupne.filter((x) => potrebne.includes(x));
+        const castka = Math.min(...kryte.map((x) => chybi.get(x)!));
+        for (const x of m.stupne) {
+          chybi.set(x, (chybi.get(x) ?? 0) - castka);
+          pridano.set(x, (pridano.get(x) ?? 0) + castka);
+        }
+        // Cena se uvádí u nejnižšího z doplňovaných stupňů.
+        const kam = Math.min(...kryte);
+        cena.set(kam, cena.get(kam)! + castka * m.sazba);
+      }
+      for (const n of inv) {
+        n.poNutnychUpravach = Math.max(n.poNutnychUpravach, n.ma + pridano.get(n.stupen!)!);
+        if (n.stav === "nedostatecne" && chybi.get(n.stupen!)! <= 0) {
+          n.cenaDoplneni = Math.round(cena.get(n.stupen!)!);
+        }
+      }
     }
 
     // Závažná onemocnění
@@ -298,6 +377,7 @@ export function evaluate(contract: Contract, profile: Profile): Report {
       text: `Závažná onemocnění ${kc(vo)}, trvalé následky úrazu ${kc(tn)}. U dítěte jde o náklady na péči a výpadek příjmu rodiče, který s ním zůstane doma.`,
       cenaDoplneni: null,
       sazba: null,
+      poNutnychUpravach: Math.min(vo, tn),
     });
   }
 
@@ -318,6 +398,7 @@ export function evaluate(contract: Contract, profile: Profile): Report {
       `Dlouhodobý výpadek příjmu se přepočítává na jednorázovou částku s reálným výnosem ${PARAMS.realnyVynos * 100} % ročně.`,
       "Při invaliditě II. a III. stupně se nepočítá s žádným vlastním výdělkem, při I. stupni s polovičním.",
       "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek jsou uvedené zvlášť a do stavu se nepromítají.",
+      "Připojištění invalidity, které kryje víc stupňů, se v návrhu započítává do všech z nich; jeho cena je uvedená u nejnižšího doplňovaného stupně.",
       "Ceny navýšení jsou odhad ze sazeb v nahrané smlouvě; skutečnou cenu a případné zkoumání zdravotního stavu určí pojišťovna.",
     ],
   };

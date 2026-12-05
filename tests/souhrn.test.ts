@@ -68,12 +68,46 @@ describe("rozdelRozpocet", () => {
     for (const p of polozky) {
       expect(p.vysledne).toBeLessThanOrEqual(p.optimum);
       const n = report.nalezy.find((x) => x.osoba === p.osoba && x.riziko === p.riziko)!;
-      expect(p.vysledne - p.navyseni).toBe(n.stav === "nedostatecne" ? Math.max(n.ma, n.minimum) : n.ma);
+      expect(p.vysledne - p.navyseni).toBe(n.poNutnychUpravach);
     }
   });
 
   it("bez sazeb ve smlouvě nic nerozdělí", () => {
-    const bezSazeb = report.nalezy.map((n) => ({ ...n, sazba: null }));
+    const bezSazeb = report.nalezy.map((n) => ({ ...n, sazba: null, moznosti: [] }));
     expect(rozdelRozpocet(bezSazeb, 1000).polozky).toHaveLength(0);
+  });
+});
+
+describe("společné počítání stupňů invalidity", () => {
+  const riziko = (stupen: 1 | 2 | 3, ma: number, minimum: number, moznosti: { stupne: number[]; sazba: number }[]) => ({
+    osoba: "Pojištěný 1",
+    riziko: `Invalidita ${["I.", "II.", "III."][stupen - 1]} stupně`,
+    stav: "hrana" as const,
+    ma,
+    minimum,
+    optimum: 2_000_000,
+    jednotka: "Kč" as const,
+    text: "",
+    cenaDoplneni: null,
+    sazba: 0.0001,
+    poNutnychUpravach: ma,
+    stupen,
+    moznosti,
+  });
+
+  it("kumulativní připojištění zvedne oba stupně za jednu cenu", () => {
+    const m = [{ stupne: [2, 3], sazba: 0.0001 }];
+    const { polozky, vycerpano } = rozdelRozpocet([riziko(3, 0, 0, m), riziko(2, 0, 0, m)], 100);
+    expect(polozky).toHaveLength(2);
+    expect(polozky.every((p) => p.navyseni === 1_000_000)).toBe(true);
+    expect(vycerpano).toBe(100);
+  });
+
+  it("samostatné stupně se platí každý zvlášť", () => {
+    const m = [{ stupne: [3], sazba: 0.0001 }, { stupne: [2], sazba: 0.0001 }];
+    const { polozky, vycerpano } = rozdelRozpocet([riziko(3, 0, 0, m), riziko(2, 0, 0, m)], 100);
+    expect(polozky.reduce((x, p) => x + p.navyseni, 0)).toBe(1_000_000);
+    expect(polozky.every((p) => p.mesicne > 0)).toBe(true);
+    expect(vycerpano).toBe(100);
   });
 });

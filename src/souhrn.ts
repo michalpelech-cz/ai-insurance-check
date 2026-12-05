@@ -1,4 +1,4 @@
-import type { Finding, Report } from "./evaluate";
+import { vyberMoznost, type Finding, type Report } from "./evaluate";
 
 export interface Krok {
   druh: "navysit" | "zrusit" | "zvazit";
@@ -131,28 +131,50 @@ export function rozdelRozpocet(
   kDispozici: number,
 ): { polozky: Prideleni[]; vycerpano: number } {
   const kandidati = nalezy
-    .filter((n) => n.sazba && n.optimum > 0 && vaha(n) >= 0.5)
+    .filter((n) => n.optimum > 0 && vaha(n) >= 0.5 && (n.stupen ? n.moznosti?.length : n.sazba))
     .map((n) => ({
       n,
-      start: n.stav === "nedostatecne" ? Math.max(n.ma, n.minimum) : n.ma,
       pridano: 0,
+      cena: 0,
       krok: n.jednotka === "Kč" ? 100_000 : 50,
     }))
-    .filter((k) => k.start < k.n.optimum);
+    .filter((k) => k.n.poNutnychUpravach < k.n.optimum);
+  type Kandidat = (typeof kandidati)[number];
+  const ma = (k: Kandidat) => k.n.poNutnychUpravach + k.pridano;
+  const vejdeSe = (k: Kandidat) => ma(k) + k.krok <= k.n.optimum;
+  /** Ostatní stupně invalidity téže osoby, které jsou také kandidáty. */
+  const sourozenci = (k: Kandidat) =>
+    kandidati.filter((x) => x.n.osoba === k.n.osoba && x.n.stupen && k.n.stupen);
+
+  /** Čím se krok u kandidáta koupí: sazba a kandidáti, kterým se krytí zvýší. */
+  const nakup = (k: Kandidat): { sazba: number; komu: Kandidat[] } | null => {
+    if (!k.n.stupen) return { sazba: k.n.sazba!, komu: [k] };
+    const skupina = sourozenci(k);
+    const potrebne = skupina.filter(vejdeSe).map((x) => x.n.stupen!);
+    const plne = skupina.filter((x) => !vejdeSe(x)).map((x) => x.n.stupen!);
+    const m = vyberMoznost(
+      k.n.moznosti!.filter((x) => x.stupne.includes(k.n.stupen!)),
+      potrebne,
+      plne,
+    );
+    return m && { sazba: m.sazba, komu: skupina.filter((x) => m.stupne.includes(x.n.stupen!)) };
+  };
 
   let zbyva = Math.max(0, kDispozici);
   for (;;) {
-    let nej: (typeof kandidati)[number] | null = null;
+    let nej: { k: Kandidat; sazba: number; komu: Kandidat[] } | null = null;
     let nejSkore = 0;
     for (const k of kandidati) {
-      const ma = k.start + k.pridano;
-      if (ma + k.krok > k.n.optimum || k.krok * k.n.sazba! > zbyva) continue;
-      const skore = ((k.n.optimum - ma) / k.n.optimum) * vaha(k.n);
-      if (skore > nejSkore) [nej, nejSkore] = [k, skore];
+      if (!vejdeSe(k)) continue;
+      const n = nakup(k);
+      if (!n || k.krok * n.sazba > zbyva) continue;
+      const skore = ((k.n.optimum - ma(k)) / k.n.optimum) * vaha(k.n);
+      if (skore > nejSkore) [nej, nejSkore] = [{ k, ...n }, skore];
     }
     if (!nej) break;
-    nej.pridano += nej.krok;
-    zbyva -= nej.krok * nej.n.sazba!;
+    for (const x of nej.komu) x.pridano += nej.k.krok;
+    nej.k.cena += nej.k.krok * nej.sazba;
+    zbyva -= nej.k.krok * nej.sazba;
   }
 
   const polozky = kandidati
@@ -162,8 +184,8 @@ export function rozdelRozpocet(
       riziko: k.n.riziko,
       jednotka: k.n.jednotka,
       navyseni: k.pridano,
-      mesicne: Math.round(k.pridano * k.n.sazba!),
-      vysledne: k.start + k.pridano,
+      mesicne: Math.round(k.cena),
+      vysledne: ma(k),
       optimum: k.n.optimum,
     }));
   return { polozky, vycerpano: polozky.reduce((s, p) => s + p.mesicne, 0) };

@@ -61,3 +61,14 @@ describe("výpočty", () => {
     expect(kapitalizace(0, 20)).toBe(0);
   });
 });
+
+describe("doplnění invalidity na minimum", () => {
+  it("navýšení II. stupně kumulativním připojištěním zvedne i III. stupeň", () => {
+    const { nalezy } = evaluate(DEMO_CONTRACT, DEMO_PROFILE);
+    const ii = nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 2)!;
+    const iii = nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 3)!;
+    expect(ii.poNutnychUpravach).toBe(ii.minimum);
+    const kryjeOba = ii.moznosti!.some((m) => m.stupne.includes(2) && m.stupne.includes(3));
+    if (kryjeOba) expect(iii.poNutnychUpravach).toBe(iii.ma + (ii.minimum - ii.ma));
+  });
+});

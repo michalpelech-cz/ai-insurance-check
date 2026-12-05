@@ -216,6 +216,7 @@ function krokDotaznik(predvyplneno?: Profile) {
 }
 
 // Krok 5: report
+const V_CENE = "v ceně navýšení jiného stupně";
 const POPISKY = { ok: "V pořádku", hrana: "Na hraně", nedostatecne: "Nedostatečné", info: "Informace" };
 
 function krokReport(report: Report) {
@@ -231,7 +232,7 @@ function krokReport(report: Report) {
   const krokyHtml = (druh: string) =>
     s.kroky
       .filter((k) => k.druh === druh)
-      .map((k) => `<li>${esc(k.text)} <span class="numbers">(${zmena(k.mesicne)})</span></li>`)
+      .map((k) => `<li>${esc(k.text)} <span class="numbers">(${k.mesicne === 0 ? V_CENE : zmena(k.mesicne)})</span></li>`)
       .join("");
   const povinne = krokyHtml("navysit") + krokyHtml("zrusit");
 
@@ -295,7 +296,7 @@ function krokReport(report: Report) {
               ${
                 n.stav === "nedostatecne"
                   ? `<p class="numbers">K minimu chybí ${kc(n.minimum - n.ma, n.jednotka)}${
-                      n.cenaDoplneni !== null ? `, doplnění vyjde zhruba na ${kc(n.cenaDoplneni)} měsíčně` : ""
+                      n.cenaDoplneni === 0 ? `, doplní ho navýšení jiného stupně` : n.cenaDoplneni !== null ? `, doplnění vyjde zhruba na ${kc(n.cenaDoplneni)} měsíčně` : ""
                     }.</p>`
                   : ""
               }
@@ -333,7 +334,7 @@ function krokReport(report: Report) {
             : `<ul>${polozky
                 .map(
                   (p) =>
-                    `<li>${esc(p.osoba)}: ${esc(p.riziko)} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="numbers">(+${kc(p.mesicne)} měsíčně)</span></li>`,
+                    `<li>${esc(p.osoba)}: ${esc(p.riziko)} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="numbers">(${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})</span></li>`,
                 )
                 .join("")}</ul>
                <p><strong>Pojistné po všech úpravách: zhruba ${kc(poUpravach + vycerpano)} měsíčně.</strong></p>`;
