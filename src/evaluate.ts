@@ -313,7 +313,7 @@ export function evaluate(contract: Contract, profile: Profile): Report {
       `Státní dávky jsou odhad podle parametrů pro rok ${PARAMS.rok}; přesný podklad je informativní osobní list důchodového pojištění od ČSSZ.`,
       `Dlouhodobý výpadek příjmu se přepočítává na jednorázovou částku s reálným výnosem ${PARAMS.realnyVynos * 100} % ročně.`,
       "Při invaliditě II. a III. stupně se nepočítá s žádným vlastním výdělkem, při I. stupni s polovičním.",
-      "Hodnotí se výše a struktura krytí. Výluky a definice v pojistných podmínkách tato verze nekontroluje.",
+      "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek jsou uvedené zvlášť a do stavu se nepromítají.",
       "Ceny navýšení jsou odhad ze sazeb v nahrané smlouvě; skutečnou cenu a případné zkoumání zdravotního stavu určí pojišťovna.",
     ],
   };

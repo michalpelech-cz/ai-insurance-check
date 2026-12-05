@@ -26,7 +26,7 @@ Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlo
 ## Co tato verze neumí
 
 - Nečte naskenované smlouvy.
-- Nekontroluje pojistné podmínky (výluky, čekací doby, definice). Hodnotí výši a strukturu krytí.
+- Výluky a omezení z pojistných podmínek ukazuje jen u produktů v `data/produkty` (zatím Generali Bel Mondo 20, verze 0006). U ostatních hodnotí jen výši a strukturu krytí.
 - Neporovnává ceny s jinými pojišťovnami.
 
 ## Údržba

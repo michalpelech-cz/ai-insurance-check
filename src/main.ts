@@ -1,5 +1,6 @@
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./demo";
 import { evaluate, type AdultProfile, type Profile, type Report, type StatusPrijmu } from "./evaluate";
+import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { redact } from "./redact";
 import { ContractSchema, type Contract } from "./schema";
 
@@ -7,6 +8,10 @@ const $ = (id: string) => document.getElementById(id)!;
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const kc = (x: number, jednotka = "Kč") => `${Math.round(x).toLocaleString("cs-CZ")} ${jednotka}`;
+
+const DATABAZE = Object.values(
+  import.meta.glob<ProductRecord>("../data/produkty/*.json", { eager: true, import: "default" }),
+);
 
 let contract: Contract | null = null;
 
@@ -257,9 +262,29 @@ function krokReport(report: Report) {
         : ""
     }
     ${report.varovani.length ? `<h3>Na co si dát pozor</h3><ul>${report.varovani.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
+    ${podminkyHtml()}
     <h3>Z čeho hodnocení vychází</h3>
     <ul class="hint">${report.predpoklady.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
   ukaz("krok-report");
+}
+
+function podminkyHtml(): string {
+  const zaznam = contract && najdiProdukt(contract, DATABAZE);
+  if (!contract) return "";
+  if (!zaznam) {
+    return `<h3>Pojistné podmínky</h3><p class="hint">Podmínky tohoto produktu zatím v databázi nemáme, výluky a omezení proto report neukazuje.</p>`;
+  }
+  const p = podminkyProSmlouvu(contract, zaznam);
+  return `<h3>Co říkají pojistné podmínky</h3>
+    <p class="hint">${esc(p.produkt)}, verze ${esc(p.verze)}. Ověřte, že vaše smlouva odkazuje na stejnou verzi.</p>
+    ${p.poznamky
+      .map(
+        (n) => `<div class="finding"><strong>${esc(n.nadpis)}</strong>
+          ${n.dobre.length ? `<ul>${n.dobre.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+          ${n.pozor.length ? `<p class="numbers">Na co si dát pozor:</p><ul>${n.pozor.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+        </div>`,
+      )
+      .join("")}`;
 }
 
 krokNahrani();

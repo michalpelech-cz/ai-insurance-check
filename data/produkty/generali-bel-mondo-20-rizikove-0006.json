@@ -1,7 +1,19 @@
 {
   "pojistovna": "Generali Česká pojišťovna",
   "produkt": "Rizikové životní pojištění Bel Mondo 20",
-  "verzePodminek": ["VPP-BM20-0006", "ZPP-ŽPR-BM20-0006", "TŽP-BM20-0006"],
+  "shoda": {
+    "pojistovna": [
+      "generali"
+    ],
+    "produkt": [
+      "bel mondo"
+    ]
+  },
+  "verzePodminek": [
+    "VPP-BM20-0006",
+    "ZPP-ŽPR-BM20-0006",
+    "TŽP-BM20-0006"
+  ],
   "overeno": "2026-12-05",
   "zdroj": "Pojistné podmínky zaslané pojišťovnou klientovi při sjednání (55 stran)",
   "obecne": {
@@ -13,7 +25,14 @@
   },
   "pojisteni": {
     "invalidita": {
-      "kody": ["ID1", "ID1C", "ID2", "ID2C", "ID3", "ID3C"],
+      "kody": [
+        "ID1",
+        "ID1C",
+        "ID2",
+        "ID2C",
+        "ID3",
+        "ID3C"
+      ],
       "pojistnaUdalost": "Posudek orgánu sociálního zabezpečení o invaliditě daného stupně; pojišťovna neposuzuje invaliditu podle vlastních kritérií (ZPP čl. 24, 28).",
       "cekaciDoba": "žádná",
       "vyplata": "jednorázově, částka platná ke dni vzniku invalidity",
@@ -23,18 +42,33 @@
       ]
     },
     "kombinovanePojisteni": {
-      "kody": ["PPR1–PPR6", "PPR1C–PPR6C"],
+      "kody": [
+        "PPR1–PPR6",
+        "PPR1C–PPR6C"
+      ],
       "vyplata": "Plní se jen jednou, z první události (smrt, invalidita nebo závažné onemocnění podle varianty).",
-      "omezeni": ["Nevztahuje se na něj garantované navýšení pojistných částek (ZPP čl. 6)."]
+      "omezeni": [
+        "Nevztahuje se na něj garantované navýšení pojistných částek (ZPP čl. 6)."
+      ]
     },
     "zavaznaOnemocneni": {
-      "kody": ["DDZ0", "DDZ1", "DDC0", "DDC1"],
+      "kody": [
+        "DDZ0",
+        "DDZ1",
+        "DDC0",
+        "DDC1"
+      ],
       "cekaciDoba": "žádná",
       "vyplata": "Varianta DDZ1 plní až třikrát, vždy jednou z každé ze tří skupin diagnóz; DDZ0 jen jednou (ZPP čl. 32–35).",
       "bonus": "Příspěvek na léky do 20 000 Kč."
     },
     "pracovniNeschopnost": {
-      "kody": ["DON15", "DON29", "DON62", "varianty Z (zpětně) a S (včetně pracovních úrazů)"],
+      "kody": [
+        "DON15",
+        "DON29",
+        "DON62",
+        "varianty Z (zpětně) a S (včetně pracovních úrazů)"
+      ],
       "cekaciDoba": "2 měsíce; neplatí pro úraz a akutní infekční onemocnění (ZPP čl. 85)",
       "maximalniDobaPlneni": "730 dnů na jednu událost (ZPP čl. 86)",
       "osvcBezNemocenske": "Stačí formulář pojišťovny Potvrzení pracovní neschopnosti vyplněný lékařem (ZPP čl. 84 odst. 4).",
@@ -46,18 +80,31 @@
       ]
     },
     "trvaleNasledkyUrazu": {
-      "kody": ["TNP0", "TNP1"],
+      "kody": [
+        "TNP0",
+        "TNP1"
+      ],
       "progrese": "Do 25 % poškození lineárně, pak progresivně: 50 % poškození = 145 % částky, 75 % = 425 %, 100 % = 1000 % (Tabulky ŽP).",
-      "omezeni": ["Výluka pro úrazy související s psychickou poruchou (ZPP čl. 11)."]
+      "omezeni": [
+        "Výluka pro úrazy související s psychickou poruchou (ZPP čl. 11)."
+      ]
     },
     "denniOdskodne": {
-      "kody": ["DOU8", "DOU29", "DOU62"],
+      "kody": [
+        "DOU8",
+        "DOU29",
+        "DOU62"
+      ],
       "vyplata": "Podle tabulky maximálních dob léčení TDO, ne podle skutečné délky léčení; při překročení karenční doby zpětně od 1. dne; nejdéle 365 dnů (ZPP čl. 73–75)."
     },
     "garantovaneNavyseni": {
       "podminky": "Až o 50 % aktuální částky bez zkoumání zdraví do 3 měsíců od narození dítěte, svatby, rozvodu, ovdovění nebo úvěru na bydlení od 500 000 Kč; do 55 let věku (ZPP čl. 6).",
-      "omezeni": ["Neplatí pro denní dávky a kombinovaná pojištění."]
+      "omezeni": [
+        "Neplatí pro denní dávky a kombinovaná pojištění."
+      ]
     },
-    "dostupnePripojisteniProDeti": ["Ztráta soběstačnosti (NSB2–NSB4) vázaná na přiznání příspěvku na péči"]
+    "dostupnePripojisteniProDeti": [
+      "Ztráta soběstačnosti (NSB2–NSB4) vázaná na přiznání příspěvku na péči"
+    ]
   }
 }
