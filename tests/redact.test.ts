@@ -59,3 +59,52 @@ describe("vekZRodnehoCisla", () => {
     expect(vekZRodnehoCisla(88, 13, 6, 4, dnes)).toBeNull();
   });
 });
+
+const PORTAL = `Základní informace o pojistné smlouvě
+Název produktu                    Riziková varianta
+Číslo pojistné smlouvy            49000111
+Jméno pojistníka                  Petr Zkušební
+Datum narození pojistníka         06.08.1988
+1. pojištěná osoba                Petr Zkušební
+Datum narození 1. pojištěné osoby 06.08.1988
+2. pojištěná osoba                Jana Zkušební
+Datum narození 2. pojištěné osoby 17.12.1990
+Jméno servisujícího poradce       PORADCI Group a.s.
+Ulice                             Krátká 5
+Město                             Kolín
+PSČ                               280 02
+E-mailová adresa                  petr@example.com
+Telefonní číslo                   +420601234567
+Pojištěná osoba   Název připojištění            Pojistná částka Kč   Stav
+Petr Zkušební     Invalidita 1+2+3              766 669              Aktivní
+Jana Zkušební     Závažná onemocnění            230 000              Aktivní
+Oprávněné/Obmyšlené osoby prvního pojištěného
+Jméno             Datum narození /IČ            Podíl % plnění
+PARTNER                                         100.00`;
+
+describe("redact – výpis z klientského portálu bez rodných čísel", () => {
+  const { text } = redact(PORTAL, new Date(2026, 11, 5));
+
+  it("odstraní jména, adresu a kontakty i bez dvojteček v popiscích", () => {
+    for (const citlive of ["Petr", "Jana", "Zkušební", "Krátká", "Kolín", "280 02", "example.com", "601234567", "49000111", "PORADCI", "1988", "1990"]) {
+      expect(text).not.toContain(citlive);
+    }
+  });
+
+  it("rozliší osoby značkami a zachová jejich pojištění", () => {
+    expect(text).toContain("1. pojištěná osoba  [OSOBA 1]");
+    expect(text).toContain("2. pojištěná osoba  [OSOBA 2]");
+    expect(text).toMatch(/\[OSOBA 1\]\s+Invalidita 1\+2\+3\s+766 669/);
+    expect(text).toMatch(/\[OSOBA 2\]\s+Závažná onemocnění\s+230 000/);
+  });
+
+  it("vezme věk z data narození", () => {
+    expect(text).toContain("[Osoba (1. pojištěné osoby): věk 38 let]");
+    expect(text).toContain("[Osoba (2. pojištěné osoby): věk 35 let]");
+  });
+
+  it("nepovažuje hlavičku tabulky za jméno", () => {
+    expect(text).toContain("Název připojištění");
+    expect(text).toContain("Název produktu");
+  });
+});

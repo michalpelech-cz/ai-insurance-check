@@ -17,6 +17,8 @@ Pravidla:
 - Osoby označ "Pojištěný 1", "Pojištěný 2" atd. v pořadí ze smlouvy. Nikdy nevracej jména ani jiné osobní údaje, i kdyby v textu zůstaly.
 - Věk a pohlaví vezmi ze značek [Osoba: ...]. Osoba mladší 18 let je dítě.
 - Značka [Osoba: ...] se může opakovat, když je pojistník zároveň pojištěným. Osoby počítej podle nadpisů "Pojištěný č. N".
+- Jména jsou nahrazena značkami [OSOBA 1], [OSOBA 2]; řádky tabulek s touto značkou patří dané osobě. Věk může být i ve značce [Osoba (popisek): věk N let].
+- Když smlouva uvádí pojistné jen za celou smlouvu a u jednotlivých pojištění je 0, dej u nich pojistneMesicne null.
 - Každé sjednané pojištění uveď jednou, s částkou a měsíčním pojistným po slevě přesně podle smlouvy. Nic neodhaduj; chybějící údaj je null.
 - Bezplatné bonusy a benefity bez pojistné částky vynech.
 - Kombinované pojištění, které plní při smrti i při invaliditě, má kryjeSmrt true a vyplněné invaliditaStupne.

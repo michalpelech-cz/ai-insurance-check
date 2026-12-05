@@ -10,6 +10,7 @@ export interface RedactionResult {
 }
 
 const RC = /\b(\d{2})(\d{2})(\d{2})\s?\/\s?(\d{3,4})\b/;
+const DATUM = /\b(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})\b/;
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 const TELEFON = /(\+|00)\d{3}[\s\d]{9,13}\b|\b\d{3} \d{3} \d{3}\b/g;
 const DLOUHE_CISLO = /\b[A-Z]{0,3}\d{8,}\b/g;
@@ -20,6 +21,7 @@ const CITLIVE_POPISKY = [
   /adres/i,
   /bydli[šs]t/i,
   /trval[ée]ho pobytu/i,
+  /^\s*(ulice|m[ěe]sto|obec|ps[čc]|zem[ěe])(?![\p{L}])/iu,
   /telefon/i,
   /e-?mail/i,
   /doklad/i,
@@ -39,14 +41,29 @@ const CITLIVE_POPISKY = [
   /pod[íi]l v %/i,
 ];
 
-const POPISEK_JMENA = /(jm[ée]no|p[řr][íi]jmen[íi]|obchodn[íi] firma)[^:]*:?/i;
+/** Popisek, za kterým následuje jméno osoby nebo firmy. */
+const POPISEK_JMENA = /jm[ée]no|p[řr][íi]jmen[íi]|obchodn[íi] firma/i;
+/** Řádek typu "1. pojištěná osoba   Jan Novák": jméno se nahradí, řádek zůstane. */
+const POPISEK_OSOBY = /^\s*\d+\.\s*poji[šs]t[ěe]n[áaýy] osoba/i;
+const DATUM_NAROZENI = /datum narozen[íi]/i;
 
 /** Od prvního z těchto nadpisů dál už ve smlouvě nejsou údaje o pojištění. */
 const KONEC_OBSAHU = [
-  /^\s*obmy[šs]len[ée] osoby/i,
+  /^\s*(opr[áa]vn[ěe]n[ée]\s*\/\s*)?obmy[šs]len[ée] osoby/i,
   /^\s*prohl[áa][šs]en[íi] pojistn[íi]ka/i,
   /^\s*podpisy\b/i,
 ];
+
+const FIREMNI_PRIPONA = /^(a\.?s\.?|s\.?r\.?o\.?|spol\.?|k\.?s\.?|v\.?o\.?s\.?|z\.?s\.?)$/i;
+
+export function vekZData(den: number, mesic: number, rok: number, dnes: Date): number | null {
+  if (mesic < 1 || mesic > 12 || den < 1 || den > 31) return null;
+  let vek = dnes.getFullYear() - rok;
+  const predNarozeninami =
+    dnes.getMonth() + 1 < mesic || (dnes.getMonth() + 1 === mesic && dnes.getDate() < den);
+  if (predNarozeninami) vek -= 1;
+  return vek < 0 || vek > 110 ? null : vek;
+}
 
 export function vekZRodnehoCisla(
   rr: number,
@@ -58,19 +75,33 @@ export function vekZRodnehoCisla(
   const pohlavi = mm > 50 ? "žena" : "muž";
   let mesic = mm > 50 ? mm - 50 : mm;
   if (mesic > 20) mesic -= 20;
-  if (mesic < 1 || mesic > 12 || dd < 1 || dd > 31) return null;
   const aktualniRR = dnes.getFullYear() % 100;
   const rok = delkaKoncovky === 3 ? 1900 + rr : rr <= aktualniRR ? 2000 + rr : 1900 + rr;
-  let vek = dnes.getFullYear() - rok;
-  const predNarozeninami =
-    dnes.getMonth() + 1 < mesic || (dnes.getMonth() + 1 === mesic && dnes.getDate() < dd);
-  if (predNarozeninami) vek -= 1;
-  if (vek < 0 || vek > 110) return null;
-  return { vek, pohlavi };
+  const vek = vekZData(dd, mesic, rok, dnes);
+  return vek === null ? null : { vek, pohlavi };
 }
 
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Vrátí hodnotu z řádku "popisek: hodnota" nebo "popisek    hodnota",
+ * pokud vypadá jako jméno (slova s velkým počátečním písmenem). Řádky se
+ * třemi a více sloupci jsou hlavičky tabulek a jméno v nich nehledáme.
+ */
+function jmenoZRadku(radek: string): string | null {
+  const sloupce = radek
+    .split(/:\s+|:$|\s{2,}/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (sloupce.length !== 2) return null;
+  const slova = sloupce[1].split(/[\s,]+/).filter(Boolean);
+  if (!slova.length || slova.length > 6) return null;
+  const jeJmeno = slova.every(
+    (s) => FIREMNI_PRIPONA.test(s) || /^\p{Lu}[\p{L}.'-]*$/u.test(s),
+  );
+  return jeJmeno ? sloupce[1] : null;
 }
 
 export function redact(vstup: string, dnes: Date = new Date()): RedactionResult {
@@ -90,34 +121,72 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
     radky = radky.slice(0, konec);
   }
 
-  // 2) Posbírat jména z řádků s popiskem jména.
-  const jmena = new Set<string>();
+  // 2) Posbírat jména. Každé celé jméno dostane vlastní značku, aby šlo
+  //    v tabulkách rozlišit osoby i bez jmen.
+  const celaJmena: string[] = [];
+  const casti = new Set<string>();
   for (const r of radky) {
-    const m = r.match(POPISEK_JMENA);
-    if (!m) continue;
-    const hodnota = r.slice((m.index ?? 0) + m[0].length);
-    for (const slovo of hodnota.split(/[\s,]+/)) {
-      const cisty = slovo.replace(/[^\p{L}-]/gu, "");
-      if (cisty.length >= 3 && /^\p{Lu}/u.test(cisty) && !/^(a\.s|s\.r\.o)/i.test(cisty)) {
-        jmena.add(cisty);
-      }
+    if (!POPISEK_JMENA.test(r) && !POPISEK_OSOBY.test(r)) continue;
+    const jmeno = jmenoZRadku(r);
+    if (!jmeno) continue;
+    if (!celaJmena.includes(jmeno)) celaJmena.push(jmeno);
+    for (const slovo of jmeno.split(/[\s,]+/)) {
+      const ciste = slovo.replace(/[^\p{L}-]/gu, "");
+      if (ciste.length >= 3 && !FIREMNI_PRIPONA.test(slovo)) casti.add(ciste);
     }
   }
-  const jmenaRe = jmena.size
-    ? new RegExp(
-        `(?<![\\p{L}])(${[...jmena].map(escapeRegExp).join("|")})(?![\\p{L}])`,
-        "giu",
-      )
-    : null;
+  const hranice = (vzor: string) => new RegExp(`(?<![\\p{L}])(${vzor})(?![\\p{L}])`, "giu");
+  const castiRe = casti.size ? hranice([...casti].map(escapeRegExp).join("|")) : null;
+  const maRodnaCisla = radky.some((r) => {
+    const m = r.match(RC);
+    return !!m && vekZRodnehoCisla(+m[1], +m[2], +m[3], m[4].length, dnes) !== null;
+  });
 
   // 3) Projít řádky.
   const vystup: string[] = [];
   for (let r of radky) {
+    const nahrad = (re: RegExp, druh: string, cim: string) => {
+      const n = r.match(re)?.length ?? 0;
+      if (n) {
+        pricti(druh, n);
+        r = r.replace(re, cim);
+      }
+    };
+    const nahradJmena = () => {
+      celaJmena.forEach((jmeno, i) =>
+        nahrad(hranice(escapeRegExp(jmeno).replace(/\s+/g, "\\s+")), "jména", `[OSOBA ${i + 1}]`),
+      );
+      if (castiRe) nahrad(castiRe, "jména", "[JMÉNO]");
+    };
+
     const rc = r.match(RC);
     const info = rc && vekZRodnehoCisla(+rc[1], +rc[2], +rc[3], rc[4].length, dnes);
     if (info) {
       pricti("rodná čísla");
       if (/rodn/i.test(r)) vystup.push(`[Osoba: ${info.pohlavi}, věk ${info.vek} let]`);
+      continue;
+    }
+    if (DATUM_NAROZENI.test(r)) {
+      // Bez rodných čísel je datum narození jediný zdroj věku.
+      const d = r.match(DATUM);
+      const vek = d && vekZData(+d[1], +d[2], +d[3], dnes);
+      pricti("data narození");
+      if (!maRodnaCisla && vek !== null && vek !== undefined) {
+        // Popisek říká, čí věk to je. Datum ani jiná čísla v něm zůstat nesmí.
+        const popisek = r
+          .replace(new RegExp(DATUM.source, "g"), "")
+          .replace(DATUM_NAROZENI, "")
+          .replace(/\d{3,}/g, "")
+          .replace(/[:\s]+/g, " ")
+          .trim()
+          .slice(0, 40);
+        vystup.push(`[Osoba${popisek ? ` (${popisek})` : ""}: věk ${vek} let]`);
+      }
+      continue;
+    }
+    if (POPISEK_OSOBY.test(r)) {
+      nahradJmena();
+      vystup.push(r);
       continue;
     }
     if (POPISEK_JMENA.test(r)) {
@@ -128,18 +197,11 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
       pricti("řádky s kontaktními a identifikačními údaji");
       continue;
     }
-    const nahrad = (re: RegExp, druh: string, cim: string) => {
-      const n = r.match(re)?.length ?? 0;
-      if (n) {
-        pricti(druh, n);
-        r = r.replace(re, cim);
-      }
-    };
     nahrad(EMAIL, "e-maily", "[E-MAIL]");
     nahrad(TELEFON, "telefony", "[TELEFON]");
     nahrad(UCET, "čísla účtů", "[ÚČET]");
     nahrad(DLOUHE_CISLO, "čísla smluv a dokladů", "[ČÍSLO]");
-    if (jmenaRe) nahrad(jmenaRe, "jména", "[JMÉNO]");
+    nahradJmena();
     vystup.push(r);
   }
 
