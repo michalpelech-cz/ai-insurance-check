@@ -35,7 +35,7 @@ Parametry státních dávek v `src/params.ts` platí pro rok 2026 a je potřeba 
 
 ## Volba modelu a porovnání modelů
 
-Server čte model z proměnné `MODEL` v `.env` (výchozí `claude-opus-5-5`).
+Server čte model z proměnné `MODEL` v `.env` (výchozí `claude-sonnet-5-5`).
 
 Jak ověřit, že levnější model čte smlouvy stejně dobře:
 

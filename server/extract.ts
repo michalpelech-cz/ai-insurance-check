@@ -6,7 +6,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { ContractSchema, type Contract } from "../src/schema";
 
-export const VYCHOZI_MODEL = "claude-opus-5-5";
+export const VYCHOZI_MODEL = "claude-sonnet-5-5";
 
 /** Modely, u kterých API umí při odmítnutí samo přejít na záložní model. */
 const SE_ZALOHOU = /^claude-(opus-5|sonnet-5-5|fable-5)/;
