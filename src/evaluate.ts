@@ -1,5 +1,5 @@
 import { PARAMS } from "./params";
-import type { Contract, Coverage, Person } from "./schema";
+import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
 
 export type StatusPrijmu = "zamestnanec" | "osvc" | "rodicovska" | "bez_prijmu";
 
@@ -137,8 +137,6 @@ export function pozustalostniDuchody(zemrely: AdultProfile, maDeti: boolean): nu
   return Math.round(vdovsky + sirotci);
 }
 
-const soucet = (p: Person, f: (c: Coverage) => boolean) =>
-  p.pojisteni.filter(f).reduce((s, c) => s + c.castka, 0);
 
 /** Nejlevnější sazba (Kč měsíčně za 1 Kč pojistné částky) mezi pojištěními, která riziko kryjí. */
 function sazba(p: Person, f: (c: Coverage) => boolean): number | null {
@@ -156,7 +154,12 @@ function stav(ma: number, minimum: number, optimum: number): Stav {
 
 const kc = (x: number) => `${Math.round(x).toLocaleString("cs-CZ")} Kč`;
 
-export function evaluate(contract: Contract, profile: Profile): Report {
+export function evaluate(contract: Contract, profile: Profile, dnes: Date = new Date()): Report {
+  /** Součet dnešních částek; klesající pojištění se počítají v aktuální výši. */
+  const soucet = (p: Person, f: (c: Coverage) => boolean) =>
+    p.pojisteni
+      .filter(f)
+      .reduce((s, c) => s + aktualniCastka(c, contract.pocatekPojisteni, dnes), 0);
   const nalezy: Finding[] = [];
   const varovani: string[] = [];
   const uspory: Report["uspory"] = [];
@@ -349,16 +352,21 @@ export function evaluate(contract: Contract, profile: Profile): Report {
 
     const konecRok = contract.konecPojisteni ? Number(contract.konecPojisteni.slice(0, 4)) : null;
     if (konecRok && osoba.vek !== null) {
-      const vekNaKonci = osoba.vek + (konecRok - new Date().getFullYear());
+      const vekNaKonci = osoba.vek + (konecRok - dnes.getFullYear());
       if (vekNaKonci < 60) {
         varovani.push(
           `${osoba.oznaceni}: pojištění končí zhruba v ${vekNaKonci} letech, tedy dřív, než skončí pracovní život.`,
         );
       }
     }
-    if (osoba.pojisteni.some((c) => c.invaliditaStupne.length && c.klesajici)) {
+    const klesajiciInv = osoba.pojisteni.filter((c) => c.invaliditaStupne.length && c.klesajici);
+    if (klesajiciInv.length) {
+      const dopocitano = klesajiciInv.every((c) => c.rocniPokles && contract.pocatekPojisteni);
+      const rocne = klesajiciInv.reduce((s, c) => s + (c.rocniPokles ?? 0), 0);
       varovani.push(
-        `${osoba.oznaceni}: částky pro invaliditu každý rok klesají. Hodnocení platí pro dnešní stav, smlouvu je dobré zkontrolovat každé 2–3 roky.`,
+        dopocitano
+          ? `${osoba.oznaceni}: částky pro invaliditu každý rok klesají, dohromady o ${kc(rocne)}. Hodnocení počítá s dnešní výší; smlouvu je dobré zkontrolovat každé 2–3 roky.`
+          : `${osoba.oznaceni}: částky pro invaliditu každý rok klesají. Hodnocení počítá s částkou uvedenou ve smlouvě, dnešní krytí může být nižší.`,
       );
     }
   });

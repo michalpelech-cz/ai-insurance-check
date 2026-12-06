@@ -29,6 +29,8 @@ Pravidla:
 - Tabulky vývoje klesající pojistné částky nejsou samostatná pojištění, ignoruj je.
 - Věk ber jen ze značek [Osoba ...] nebo z údaje "věk N let". Nikdy ho nepočítej z data dokumentu, nabídky nebo počátku pojištění.
 - Pojištění smrti jen následkem úrazu má typ "jine" a kryjeSmrt false; kryjeSmrt true patří jen pojištění smrti z jakékoli příčiny.
+- U klesajícího pojištění uveď jako castka částku při sjednání. Když smlouva uvádí roční snížení nebo tabulku, ve které částka klesá každý rok o stejnou hodnotu, dej ji do rocniPokles; když klesá nerovnoměrně nebo to ze smlouvy nejde určit, dej null. U neklesajících pojištění je rocniPokles null.
+- pocatekPojisteni je datum počátku pojištění, ne datum podpisu ani datum vystavení dokumentu.
 - klesajici je true jen u pojištění, jehož částka se během trvání postupně snižuje. Jednorázové snížení po dosažení určitého věku se nepočítá.
 - Když pojištění invalidity neuvádí stupně, dej invaliditaStupne [3].
 - Tabulky modelového vývoje hodnoty pojištění po letech ignoruj. U pojištění se spořicí nebo investiční složkou je typProduktu "investicni" nebo "kapitalove".`;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/demo";
+import { nactiSmlouvu } from "../src/schema";
 import { evaluate, invalidniDuchod, kapitalizace } from "../src/evaluate";
 
 const najdi = (osoba: string, riziko: string, profile = DEMO_PROFILE) => {
@@ -72,3 +73,34 @@ describe("doplnění invalidity na minimum", () => {
     if (kryjeOba) expect(iii.poNutnychUpravach).toBe(iii.ma + (ii.minimum - ii.ma));
   });
 });
+
+describe("klesající částky", () => {
+  const smlouva = structuredClone(DEMO_CONTRACT);
+  smlouva.pocatekPojisteni = "2020-06-01";
+  const inv3 = smlouva.osoby[0].pojisteni.find((c) => c.kod === "I3")!;
+  inv3.rocniPokles = 100_000;
+
+  it("počítá s částkou sníženou o uplynulá výročí", () => {
+    const pred = evaluate(smlouva, DEMO_PROFILE, new Date(2026, 4, 31));
+    const po = evaluate(smlouva, DEMO_PROFILE, new Date(2026, 5, 1));
+    const iii = (r: typeof pred) => r.nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 3)!.ma;
+    expect(iii(pred)).toBe(3_000_000 - 500_000);
+    expect(iii(po)).toBe(3_000_000 - 600_000);
+  });
+
+  it("bez ročního poklesu nebo počátku nechá částku ze smlouvy", () => {
+    const r = evaluate(DEMO_CONTRACT, DEMO_PROFILE, new Date(2040, 0, 1));
+    expect(r.nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 3)!.ma).toBe(3_000_000);
+    expect(r.varovani.some((v) => v.includes("dnešní krytí může být nižší"))).toBe(true);
+  });
+});
+
+describe("nactiSmlouvu", () => {
+  it("doplní pole, která starší uložené smlouvy nemají", () => {
+    const stara = JSON.parse(JSON.stringify(DEMO_CONTRACT));
+    delete stara.pocatekPojisteni;
+    for (const o of stara.osoby) for (const c of o.pojisteni) delete c.rocniPokles;
+    expect(nactiSmlouvu(stara)).toEqual(DEMO_CONTRACT);
+  });
+});
+

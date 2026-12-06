@@ -5,6 +5,7 @@ const POLE: (keyof Coverage)[] = [
   "castka",
   "jednotka",
   "klesajici",
+  "rocniPokles",
   "kryjeSmrt",
   "invaliditaStupne",
   "pojistneMesicne",
@@ -32,7 +33,7 @@ function podleKlice(pojisteni: Coverage[]): Map<string, Coverage> {
  */
 export function porovnej(spravne: Contract, rozpoznane: Contract): string[] {
   const rozdily: string[] = [];
-  for (const pole of ["typProduktu", "konecPojisteni", "pojistneMesicne"] as const) {
+  for (const pole of ["typProduktu", "pocatekPojisteni", "konecPojisteni", "pojistneMesicne"] as const) {
     if (!stejne(spravne[pole], rozpoznane[pole])) {
       rozdily.push(`smlouva: ${pole} má být ${spravne[pole]}, je ${rozpoznane[pole]}`);
     }

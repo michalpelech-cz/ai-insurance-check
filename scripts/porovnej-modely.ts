@@ -8,7 +8,7 @@
  */
 import { readFileSync } from "node:fs";
 import { porovnej } from "../src/porovnani";
-import { ContractSchema } from "../src/schema";
+import { nactiSmlouvu } from "../src/schema";
 import { rozpoznej } from "../server/extract";
 
 /** Ceny v USD za milion tokenů (vstup, výstup), stav k listopadu 2026. */
@@ -25,7 +25,7 @@ if (!souborTextu || !souborVzoru) {
 }
 const modely = zadane.length ? zadane : Object.keys(CENY);
 const text = readFileSync(souborTextu, "utf8");
-const spravne = ContractSchema.parse(JSON.parse(readFileSync(souborVzoru, "utf8")));
+const spravne = nactiSmlouvu(JSON.parse(readFileSync(souborVzoru, "utf8")));
 const polozek = spravne.osoby.reduce((s, o) => s + o.pojisteni.length, 0);
 console.log(`Vzor: ${spravne.osoby.length} osob, ${polozek} pojištění\n`);
 

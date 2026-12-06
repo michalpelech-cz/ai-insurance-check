@@ -3,7 +3,7 @@ import { evaluate, type AdultProfile, type Profile, type Report, type StatusPrij
 import { rozdelRozpocet, souhrn } from "./souhrn";
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { redact } from "./redact";
-import { ContractSchema, type Contract, type Coverage } from "./schema";
+import { aktualniCastka, ContractSchema, type Contract, type Coverage } from "./schema";
 
 const $ = (id: string) => document.getElementById(id)!;
 const esc = (s: unknown) =>
@@ -123,6 +123,12 @@ const TYPY: Record<Coverage["typ"], string> = {
   jine: "nehodnotí se",
 };
 
+function klesaniPopis(p: Coverage, pocatek: string | null): string {
+  if (!p.rocniPokles) return "klesající";
+  const dnes = aktualniCastka(p, pocatek, new Date());
+  return `klesá o ${kc(p.rocniPokles)} ročně${dnes !== p.castka ? `, dnes ${kc(dnes)}` : ""}`;
+}
+
 /** Jak pojištění vstupuje do hodnocení; uživatel podle toho pozná špatné zařazení. */
 function kryti(p: Coverage): string {
   const casti: string[] = [];
@@ -146,7 +152,7 @@ function krokSmlouva() {
         ${o.pojisteni
           .map(
             (p, j) => `<tr>
-              <td>${esc(p.nazev)}${p.klesajici ? " <span class='hint'>(klesající)</span>" : ""}</td>
+              <td>${esc(p.nazev)}${p.klesajici ? ` <span class='hint'>(${esc(klesaniPopis(p, c.pocatekPojisteni))})</span>` : ""}</td>
               <td class="hint">${esc(kryti(p))}</td>
               <td class="num"><input type="number" min="0" data-o="${i}" data-p="${j}" data-pole="castka" value="${p.castka}" aria-label="Částka: ${esc(p.nazev)}" /></td>
               <td class="num"><input type="number" min="0" data-o="${i}" data-p="${j}" data-pole="pojistneMesicne" value="${p.pojistneMesicne ?? ""}" aria-label="Pojistné: ${esc(p.nazev)}" /></td>
