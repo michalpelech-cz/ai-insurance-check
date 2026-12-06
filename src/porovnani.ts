@@ -28,7 +28,7 @@ function podleKlice(pojisteni: Coverage[]): Map<string, Coverage> {
 
 /**
  * Vypíše rozdíly rozpoznané smlouvy proti správnému výsledku. Osoby se párují
- * podle pořadí, pojištění podle kódu. Názvy pojištění se neporovnávají.
+ * podle pořadí, pojištění podle kódu a zbylá podle pořadí. Názvy pojištění se neporovnávají.
  */
 export function porovnej(spravne: Contract, rozpoznane: Contract): string[] {
   const rozdily: string[] = [];
@@ -48,20 +48,30 @@ export function porovnej(spravne: Contract, rozpoznane: Contract): string[] {
     }
     const a = podleKlice(o.pojisteni);
     const b = podleKlice(r.pojisteni);
+    const pary: [Coverage, Coverage][] = [];
     for (const [k, c] of a) {
       const d = b.get(k);
-      if (!d) {
-        rozdily.push(`${o.oznaceni}: chybí ${c.kod} ${c.nazev}`);
-        continue;
-      }
+      if (!d) continue;
+      pary.push([c, d]);
+      a.delete(k);
+      b.delete(k);
+    }
+    // Co se nespárovalo podle kódu (model kód vynechal nebo zapsal jinak), spáruje se podle pořadí.
+    const zbyleA = [...a.values()];
+    const zbyleB = [...b.values()];
+    zbyleA.forEach((c, k) => {
+      const d = zbyleB[k];
+      if (!d) return rozdily.push(`${o.oznaceni}: chybí ${c.kod} ${c.nazev}`);
+      rozdily.push(`${o.oznaceni}: ${c.nazev}: kod má být ${JSON.stringify(c.kod)}, je ${JSON.stringify(d.kod)}`);
+      pary.push([c, d]);
+    });
+    for (const d of zbyleB.slice(zbyleA.length)) rozdily.push(`${o.oznaceni}: navíc ${d.kod} ${d.nazev}`);
+    for (const [c, d] of pary) {
       for (const pole of POLE) {
         if (!stejne(c[pole], d[pole])) {
           rozdily.push(`${o.oznaceni}: ${c.kod} ${c.nazev}: ${pole} má být ${JSON.stringify(c[pole])}, je ${JSON.stringify(d[pole])}`);
         }
       }
-    }
-    for (const [k, d] of b) {
-      if (!a.has(k)) rozdily.push(`${o.oznaceni}: navíc ${d.kod} ${d.nazev}`);
     }
   });
   return rozdily;
