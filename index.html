@@ -3,23 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <title>Kontrola životního pojištění</title>
-    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Kontrola životního pojištění</h1>
-        <p class="lead">Nahrajte smlouvu, popište svoji situaci a zjistíte, kde je krytí v pořádku a kde chybí.</p>
-        <p class="privacy">Soubor se čte ve vašem prohlížeči. Jména, rodná čísla, adresy a kontakty se odstraní dřív, než cokoli odejde, a odesílaný text si můžete předem prohlédnout.</p>
+    <a class="skip" href="#krok-nahrani">Přeskočit na nahrání smlouvy</a>
+    <div class="page">
+      <header class="masthead">
+        <p class="brand">Kontrola životního pojištění</p>
+        <h1>Ochrání vás pojistka, až ji budete potřebovat?</h1>
+        <p class="lead">Nahrajte smlouvu a popište svou domácnost. Ukážeme, kde je krytí v pořádku, kde chybí a kolik by stála náprava.</p>
+        <ul class="promises">
+          <li>Soubor se čte jen ve vašem prohlížeči.</li>
+          <li>Jména, rodná čísla, adresy a kontakty se odstraní před odesláním.</li>
+          <li>Odesílaný text uvidíte předem a můžete ho upravit.</li>
+        </ul>
       </header>
-      <section id="krok-nahrani" class="card"></section>
-      <section id="krok-nahled" class="card" hidden></section>
-      <section id="krok-smlouva" class="card" hidden></section>
-      <section id="krok-dotaznik" class="card" hidden></section>
-      <section id="krok-report" class="card" hidden></section>
+      <div class="layout">
+        <nav class="steps" aria-label="Postup">
+          <ol id="kroky">
+            <li data-krok="krok-nahrani" aria-current="step"><span>Smlouva</span></li>
+            <li data-krok="krok-nahled"><span>Kontrola textu</span></li>
+            <li data-krok="krok-smlouva"><span>Rozpoznané údaje</span></li>
+            <li data-krok="krok-dotaznik"><span>Vaše situace</span></li>
+            <li data-krok="krok-report"><span>Výsledek</span></li>
+          </ol>
+        </nav>
+        <main>
+          <section id="krok-nahrani" class="step"></section>
+          <section id="krok-nahled" class="step" hidden></section>
+          <section id="krok-smlouva" class="step" hidden></section>
+          <section id="krok-dotaznik" class="step" hidden></section>
+          <section id="krok-report" class="step" hidden></section>
+        </main>
+      </div>
       <footer>Výsledek je informativní rozbor, ne finanční poradenství. Před změnou smlouvy se poraďte s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.</footer>
-    </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

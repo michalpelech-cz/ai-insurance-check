@@ -1,3 +1,8 @@
+import "@fontsource-variable/newsreader";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "./style.css";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./demo";
 import { evaluate, type AdultProfile, type Profile, type Report, type StatusPrijmu } from "./evaluate";
 import { rozdelRozpocet, souhrn } from "./souhrn";
@@ -28,16 +33,31 @@ function stahni(nazev: string, obsah: string) {
 function ukaz(id: string) {
   const el = $(id);
   el.hidden = false;
-  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const zpomalit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: zpomalit ? "auto" : "smooth", block: "start" });
+  // Postup: aktuální je poslední zobrazený krok, předchozí jsou hotové.
+  const kroky = [...document.querySelectorAll<HTMLElement>("#kroky li")];
+  const posledni = kroky.reduce((max, li, i) => ($(li.dataset.krok!).hidden ? max : i), 0);
+  kroky.forEach((li, i) => {
+    li.toggleAttribute("data-hotovo", i < posledni);
+    if (i === posledni) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+  });
 }
+
+const nadpis = (cislo: number, text: string) =>
+  `<h2><span class="no">Krok ${cislo} z 5</span>${text}</h2>`;
 
 // Krok 1: nahrání
 function krokNahrani() {
   $("krok-nahrani").innerHTML = `
-    <h2>1. Nahrajte smlouvu</h2>
-    <input type="file" id="soubor" accept="application/pdf" />
-    <p class="hint">PDF vygenerované pojišťovnou. Naskenované smlouvy tato verze nepřečte.</p>
-    <div class="actions"><button class="secondary" id="demo">Vyzkoušet na ukázkové smlouvě</button></div>
+    ${nadpis(1, "Nahrajte smlouvu")}
+    <label class="dropzone" id="zona">
+      <strong>Vyberte PDF se smlouvou</strong>
+      <span>Nebo ho sem přetáhněte. Hodí se smlouva, návrh i výpis z klientského portálu; naskenované dokumenty zatím přečíst neumíme.</span>
+      <input type="file" id="soubor" accept="application/pdf" />
+    </label>
+    <div class="actions"><button class="secondary" id="demo">Nemáte smlouvu po ruce? Vyzkoušejte ukázkovou</button></div>
     <div class="error" id="chyba-nahrani"></div>`;
   $("soubor").addEventListener("change", async (e) => {
     const file = (e.target as HTMLInputElement).files?.[0];
@@ -56,6 +76,22 @@ function krokNahrani() {
       $("chyba-nahrani").textContent = "Soubor se nepodařilo přečíst.";
     }
   });
+  const zona = $("zona");
+  for (const typ of ["dragenter", "dragover"]) {
+    zona.addEventListener(typ, (e) => {
+      e.preventDefault();
+      zona.classList.add("over");
+    });
+  }
+  for (const typ of ["dragleave", "drop"]) zona.addEventListener(typ, () => zona.classList.remove("over"));
+  zona.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const soubory = (e as DragEvent).dataTransfer?.files;
+    if (!soubory?.length) return;
+    const vstup = $("soubor") as HTMLInputElement;
+    vstup.files = soubory;
+    vstup.dispatchEvent(new Event("change"));
+  });
   $("demo").addEventListener("click", () => {
     contract = structuredClone(DEMO_CONTRACT);
     krokSmlouva();
@@ -70,10 +106,10 @@ function krokNahled(puvodni: string) {
     .map(([druh, n]) => `<span class="chip">${esc(druh)}: ${n}</span>`)
     .join("");
   $("krok-nahled").innerHTML = `
-    <h2>2. Zkontrolujte, co se odešle</h2>
+    ${nadpis(2, "Zkontrolujte, co se odešle")}
     <p>Z textu smlouvy jsme odstranili osobní údaje. K rozpoznání se odešle jen text níže. Pokud v něm vidíte něco, co odeslat nechcete, smažte to.</p>
     <div class="chips">${chips}</div>
-    <textarea id="nahled" spellcheck="false">${esc(text)}</textarea>
+    <textarea id="nahled" spellcheck="false" aria-label="Text, který se odešle k rozpoznání">${esc(text)}</textarea>
     <div class="actions"><button id="odeslat">Odeslat k rozpoznání</button>${
       import.meta.env.DEV ? `<button class="secondary" id="stahnout-text">Stáhnout text</button>` : ""
     }</div>
@@ -146,7 +182,7 @@ function krokSmlouva() {
   const osoby = c.osoby
     .map(
       (o, i) => `
-      <h3>${esc(o.oznaceni)} · ${o.role === "dite" ? "dítě" : "dospělý"}${o.vek !== null ? `, ${o.vek} let` : ""}</h3>
+      <h4>${esc(o.oznaceni)} · ${o.role === "dite" ? "dítě" : "dospělý"}${o.vek !== null ? `, ${o.vek} let` : ""}</h4>
       <div class="table-wrap"><table>
         <tr><th>Pojištění</th><th>Počítáme jako</th><th class="num">Částka (Kč)</th><th class="num">Pojistné (Kč/měs.)</th></tr>
         ${o.pojisteni
@@ -163,8 +199,8 @@ function krokSmlouva() {
     )
     .join("");
   $("krok-smlouva").innerHTML = `
-    <h2>3. Zkontrolujte rozpoznané údaje</h2>
-    <p>${esc(c.pojistovna ?? "Pojišťovna neuvedena")} · ${esc(c.produkt ?? "produkt neuveden")}${
+    ${nadpis(3, "Zkontrolujte rozpoznané údaje")}
+    <p class="meta">${esc(c.pojistovna ?? "Pojišťovna neuvedena")} · ${esc(c.produkt ?? "produkt neuveden")}${
       c.pojistneMesicne ? ` · ${kc(c.pojistneMesicne)} měsíčně` : ""
     }</p>
     <p class="hint">Porovnejte čísla se smlouvou a případné chyby opravte.</p>
@@ -205,12 +241,12 @@ function krokDotaznik(predvyplneno?: Profile) {
     ["bez_prijmu", "Bez příjmu"],
   ];
   $("krok-dotaznik").innerHTML = `
-    <h2>4. Vaše situace</h2>
+    ${nadpis(4, "Popište svou domácnost")}
     <p class="hint">Tyto údaje zůstávají ve vašem prohlížeči a nikam se neodesílají.</p>
     ${dospeli
       .map((o, i) => {
         const p = predvyplneno?.dospeli[i];
-        return `<h3>${esc(o.oznaceni)}</h3><div class="grid">
+        return `<h4>${esc(o.oznaceni)}</h4><div class="grid">
           <label>Zdroj příjmu<select id="status-${i}">${statusy
             .map(([v, t]) => `<option value="${v}" ${p?.status === v ? "selected" : ""}>${t}</option>`)
             .join("")}</select></label>
@@ -221,7 +257,7 @@ function krokDotaznik(predvyplneno?: Profile) {
         </div>`;
       })
       .join("")}
-    <h3>Domácnost</h3>
+    <h4>Domácnost</h4>
     <div class="grid">
       ${pole("vydaje", "Měsíční výdaje včetně splátek (Kč)", predvyplneno?.vydaje)}
       ${pole("splatky", "Z toho splátky úvěrů (Kč)", predvyplneno?.splatky)}
@@ -278,7 +314,7 @@ function krokReport(report: Report) {
   const krokyHtml = (druh: string) =>
     s.kroky
       .filter((k) => k.druh === druh)
-      .map((k) => `<li>${esc(k.text)} <span class="numbers">(${k.mesicne === 0 ? V_CENE : zmena(k.mesicne)})</span></li>`)
+      .map((k) => `<li><span>${esc(k.text)}</span><span class="amount">${k.mesicne === 0 ? V_CENE : zmena(k.mesicne)}</span></li>`)
       .join("");
   const povinne = krokyHtml("navysit") + krokyHtml("zrusit");
 
@@ -287,34 +323,32 @@ function krokReport(report: Report) {
   const vychoziRozpocet = Math.max(contract?.pojistneMesicne ?? 0, poUpravach ?? 0);
 
   $("krok-report").innerHTML = `
-    <h2>5. Výsledek</h2>
-    <div class="summary ${s.verdikt}">
-      <p class="verdict">${esc(s.veta)}</p>
-      <div class="chips">
-        <span class="badge ok">V pořádku: ${pocet("ok")}</span>
-        <span class="badge hrana">Na hraně: ${pocet("hrana")}</span>
-        <span class="badge nedostatecne">Nedostatečné: ${pocet("nedostatecne")}</span>
-      </div>
-    </div>
+    ${nadpis(5, "Výsledek")}
+    <p class="verdict">${esc(s.veta)}</p>
+    <dl class="tally">
+      <div><dd>${pocet("ok")}</dd><dt><span class="status ok">V pořádku</span></dt></div>
+      <div><dd>${pocet("hrana")}</dd><dt><span class="status hrana">Na hraně</span></dt></div>
+      <div><dd>${pocet("nedostatecne")}</dd><dt><span class="status nedostatecne">Nedostatečné</span></dt></div>
+    </dl>
     ${
       s.problemy.length
         ? `<h3>${s.problemy.length === 1 ? "Hlavní problém" : "Hlavní problémy"}</h3>
            <ol class="problems">${s.problemy
-             .map((p) => `<li><strong>${esc(p.nadpis)}</strong><br />${esc(p.text)}</li>`)
+             .map((p) => `<li><div><strong>${esc(p.nadpis)}</strong>${esc(p.text)}</div></li>`)
              .join("")}</ol>`
         : ""
     }
     ${
       povinne
         ? `<h3>Navrhované úpravy</h3>
-           <ul>${povinne}</ul>
+           <ul class="ledger">${povinne}</ul>
            ${
              s.bilance !== null
-               ? `<p><strong>Dopad na pojistné: ${zmena(s.bilance)}</strong>${
+               ? `<p class="total"><span>Dopad na pojistné${
                    s.novePojistne !== null && contract?.pojistneMesicne
-                     ? ` (z ${kc(contract.pojistneMesicne)} na zhruba ${kc(s.novePojistne)})`
+                     ? `<small>z ${kc(contract.pojistneMesicne)} na zhruba ${kc(s.novePojistne)} měsíčně</small>`
                      : ""
-                 }.</p>`
+                 }</span><span class="amount">${zmena(s.bilance)}</span></p>`
                : `<p class="hint">Celkový dopad na pojistné neumíme spočítat, protože smlouva neuvádí ceny jednotlivých pojištění.</p>`
            }`
         : ""
@@ -326,26 +360,34 @@ function krokReport(report: Report) {
            <label class="budget">Měsíční pojistné celkem (Kč)<input type="number" min="0" step="50" id="rozpocet" value="${vychoziRozpocet}" /></label>
            <div id="rozpocet-vysledek"></div>`
         : krokyHtml("zvazit")
-          ? `<h3>Ke zvážení</h3><p class="hint">Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.</p><ul>${krokyHtml("zvazit")}</ul>`
+          ? `<h3>Ke zvážení</h3><p class="hint">Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.</p><ul class="ledger">${krokyHtml("zvazit")}</ul>`
           : ""
     }
-    <h2 class="detail">Podrobné hodnocení</h2>
+    <h3>Podrobné hodnocení</h3>
+    <p class="hint">Pruh ukazuje dnešní krytí. Svislá čárka je minimum, pravý konec pruhu optimum.</p>
     ${osoby
       .map(
-        (o) => `<h3>${esc(o)}</h3>${report.nalezy
+        (o) => `<h4>${esc(o)}</h4>${report.nalezy
           .filter((n) => n.osoba === o)
           .map(
             (n) => `<div class="finding">
-              <div class="finding-head"><strong>${esc(n.riziko)}</strong><span class="badge ${n.stav}">${POPISKY[n.stav]}</span></div>
-              <p class="numbers">Máte ${kc(n.ma, n.jednotka)} · minimum ${kc(n.minimum, n.jednotka)} · optimum ${kc(n.optimum, n.jednotka)}</p>
-              <p>${esc(n.text)}</p>
+              <div class="finding-head"><strong>${esc(n.riziko)}</strong><span class="status ${n.stav}">${POPISKY[n.stav]}</span></div>
+              <div>
+                ${meridlo(n)}
+                <dl class="figures">
+                  <div><dt>Máte</dt><dd>${kc(n.ma, n.jednotka)}</dd></div>
+                  <div><dt>Minimum</dt><dd>${kc(n.minimum, n.jednotka)}</dd></div>
+                  <div><dt>Optimum</dt><dd>${kc(n.optimum, n.jednotka)}</dd></div>
+                </dl>
+              </div>
               ${
                 n.stav === "nedostatecne"
-                  ? `<p class="numbers">K minimu chybí ${kc(n.minimum - n.ma, n.jednotka)}${
+                  ? `<p class="gap">K minimu chybí ${kc(n.minimum - n.ma, n.jednotka)}${
                       n.cenaDoplneni === 0 ? `, doplní ho navýšení jiného stupně` : n.cenaDoplneni !== null ? `, doplnění vyjde zhruba na ${kc(n.cenaDoplneni)} měsíčně` : ""
                     }.</p>`
                   : ""
               }
+              <p class="note">${esc(n.text)}</p>
             </div>`,
           )
           .join("")}`,
@@ -357,7 +399,7 @@ function krokReport(report: Report) {
            <p>Tato pojištění kryjí drobné částky, které domácnost neohrozí. Dohromady stojí ${kc(usporyCelkem)} měsíčně${
              cenaDoplneni ? ` a doplnění nedostatečných rizik vyjde zhruba na ${kc(cenaDoplneni)} měsíčně` : ""
            }.</p>
-           <ul>${report.uspory.map((u) => `<li>${esc(u.osoba)}: ${esc(u.nazev)} (${kc(u.pojistne)} měsíčně)</li>`).join("")}</ul>`
+           <ul class="ledger">${report.uspory.map((u) => `<li><span>${esc(u.osoba)}: ${esc(u.nazev)}</span><span class="amount">${kc(u.pojistne)} měsíčně</span></li>`).join("")}</ul>`
         : ""
     }
     ${report.varovani.length ? `<h3>Na co si dát pozor</h3><ul>${report.varovani.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
@@ -377,17 +419,29 @@ function krokReport(report: Report) {
           ? `<p>Samotné nutné úpravy vyjdou na zhruba ${kc(poUpravach)} měsíčně, tedy o ${kc(-volne)} víc.</p>`
           : !polozky.length
             ? `<p>Po nutných úpravách zbývá ${kc(volne)} měsíčně, což na další krok navýšení nestačí.</p>`
-            : `<ul>${polozky
+            : `<ul class="ledger">${polozky
                 .map(
                   (p) =>
-                    `<li>${esc(p.osoba)}: ${esc(p.riziko)} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="numbers">(${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})</span></li>`,
+                    `<li><span>${esc(p.osoba)}: ${esc(p.riziko)} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)}</span><span class="amount">${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`}</span></li>`,
                 )
                 .join("")}</ul>
-               <p><strong>Pojistné po všech úpravách: zhruba ${kc(poUpravach + vycerpano)} měsíčně.</strong></p>`;
+               <p class="total"><span>Pojistné po všech úpravách</span><span class="amount">${kc(poUpravach + vycerpano)} měsíčně</span></p>`;
     };
     vstup.addEventListener("input", prekresli);
     prekresli();
   }
+}
+
+/** Pruh: výplň je dnešní krytí, čárka minimum, pravý konec optimum. Čísla jsou hned vedle v textu. */
+function meridlo(n: Report["nalezy"][number]): string {
+  const max = Math.max(n.optimum, n.ma);
+  if (max <= 0) return "";
+  const pct = (x: number) => `${Math.min(100, Math.max(0, (x / max) * 100)).toFixed(1)}%`;
+  const popis = `Máte ${kc(n.ma, n.jednotka)}, minimum je ${kc(n.minimum, n.jednotka)}, optimum ${kc(n.optimum, n.jednotka)}`;
+  return `<div class="meter" role="img" aria-label="${esc(popis)}" title="${esc(popis)}">
+    <span class="fill ${n.stav}" style="width:${pct(n.ma)}"></span>
+    ${n.minimum > 0 && n.minimum < max ? `<span class="tick" style="left:${pct(n.minimum)}"></span>` : ""}
+  </div>`;
 }
 
 function podminkyHtml(): string {
@@ -401,9 +455,9 @@ function podminkyHtml(): string {
     <p class="hint">${esc(p.produkt)}, verze ${esc(p.verze)}. Ověřte, že vaše smlouva odkazuje na stejnou verzi.</p>
     ${p.poznamky
       .map(
-        (n) => `<div class="finding"><strong>${esc(n.nadpis)}</strong>
+        (n) => `<div class="clause"><strong>${esc(n.nadpis)}</strong>
           ${n.dobre.length ? `<ul>${n.dobre.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-          ${n.pozor.length ? `<p class="numbers">Na co si dát pozor:</p><ul>${n.pozor.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+          ${n.pozor.length ? `<p class="caution">Na co si dát pozor</p><ul>${n.pozor.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </div>`,
       )
       .join("")}`;
