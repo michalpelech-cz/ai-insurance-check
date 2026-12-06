@@ -23,7 +23,8 @@ Pravidla:
 - Když smlouva uvádí pojistné jen za celou smlouvu a u jednotlivých pojištění je 0, dej u nich pojistneMesicne null.
 - Každé sjednané pojištění uveď jednou, s částkou a měsíčním pojistným po slevě přesně podle smlouvy. Nic neodhaduj; chybějící údaj je null.
 - Bezplatné bonusy a benefity bez pojistné částky vynech.
-- Kombinované pojištění, které plní při smrti i při invaliditě, má kryjeSmrt true a vyplněné invaliditaStupne.
+- Kombinované pojištění, které plní při smrti i při invaliditě, má kryjeSmrt true a vyplněné invaliditaStupne a typ "smrt".
+- Tabulky mívají sloupce "pojistné", "sleva v %" a "pojistné po slevě". Jako pojistneMesicne ber vždy poslední z nich; pojištění se slevou 100 % má pojistneMesicne 0.
 - Pojištění invalidity "II. a III. stupně" má invaliditaStupne [2,3], "I., II. a III. stupně" [1,2,3].
 - Tabulky vývoje klesající pojistné částky nejsou samostatná pojištění, ignoruj je.`;
 
