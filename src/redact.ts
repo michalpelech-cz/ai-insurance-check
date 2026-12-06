@@ -29,6 +29,7 @@ const CITLIVE_POPISKY = [
   /st[áa]t narozen/i,
   /datum narozen/i,
   /platnost do/i,
+  /^\s*platnost\s+\d/i,
   /\bI[ČC]O?\b/,
   /\bDI[ČC]\b/,
   /z[íi]skatelsk/i,
@@ -51,9 +52,9 @@ const ROK_NAROZENI = /rok narozen[íi]:?\s*((?:19|20)\d{2})\b/gi;
 
 /** Od prvního z těchto nadpisů dál už ve smlouvě nejsou údaje o pojištění. */
 const KONEC_OBSAHU = [
-  /^\s*(opr[áa]vn[ěe]n[ée]\s*\/\s*)?obmy[šs]len[ée] osoby/i,
-  /^\s*prohl[áa][šs]en[íi] pojistn[íi]ka/i,
-  /^\s*podpisy\b/i,
+  /^\s*(?:\d+\.\s*)?(opr[áa]vn[ěe]n[ée]\s*\/\s*)?obmy[šs]len[ée] osoby/i,
+  /^\s*(?:\d+\.\s*)?prohl[áa][šs]en[íi] pojistn[íi]ka/i,
+  /^\s*(?:\d+\.\s*)?podpisy\b/i,
 ];
 
 const FIREMNI_PRIPONA = /^(a\.?s\.?|s\.?r\.?o\.?|spol\.?|k\.?s\.?|v\.?o\.?s\.?|z\.?s\.?)$/i;
@@ -144,6 +145,26 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
     return !!m && vekZRodnehoCisla(+m[1], +m[2], +m[3], m[4].length, dnes) !== null;
   });
 
+  // Data narození známá z rodných čísel a z řádků "datum narození" se
+  // odstraní všude, kde se v dokumentu opakují (obmyšlené osoby, podpisy).
+  const dataNarozeni = new Set<string>();
+  for (const r of radky) {
+    const m = r.match(RC);
+    if (m && vekZRodnehoCisla(+m[1], +m[2], +m[3], m[4].length, dnes)) {
+      const mesic = (+m[2] > 50 ? +m[2] - 50 : +m[2]) % 20;
+      const aktualniRR = dnes.getFullYear() % 100;
+      const rok = m[4].length === 3 || +m[1] > aktualniRR ? 1900 + +m[1] : 2000 + +m[1];
+      dataNarozeni.add(`${+m[3]}\\.\\s?0?${mesic}\\.\\s?${rok}`);
+    }
+    const d = DATUM_NAROZENI.test(r) && r.match(DATUM);
+    if (d) dataNarozeni.add(`0?${+d[1]}\\.\\s?0?${+d[2]}\\.\\s?${d[3]}`);
+  }
+  const dataNarozeniRe = dataNarozeni.size
+    ? new RegExp(`\\(?\\s*(?<!\\d)0?(${[...dataNarozeni].join("|")})(?!\\d)\\s*\\)?`, "g")
+    : null;
+  /** Datum hned za jménem osoby, typicky "Jan Novák (1. 2. 1980)". */
+  const DATUM_U_OSOBY = /(\[(?:OSOBA \d+|JMÉNO)\]),?\s*\(?\s*\d{1,2}\.\s?\d{1,2}\.\s?\d{4}\s*\)?/g;
+
   // 3) Projít řádky.
   const vystup: string[] = [];
   for (let r of radky) {
@@ -208,6 +229,11 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
     nahrad(UCET, "čísla účtů", "[ÚČET]");
     nahrad(DLOUHE_CISLO, "čísla smluv a dokladů", "[ČÍSLO]");
     nahradJmena();
+    if (dataNarozeniRe) nahrad(dataNarozeniRe, "data narození", "");
+    if (r.match(DATUM_U_OSOBY)) {
+      pricti("data narození", r.match(DATUM_U_OSOBY)!.length);
+      r = r.replace(DATUM_U_OSOBY, "$1");
+    }
     vystup.push(r);
   }
 

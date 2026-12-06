@@ -121,3 +121,30 @@ describe("rok narození", () => {
   });
 });
 
+describe("data narození mimo hlavičku", () => {
+  const dnes = new Date(2026, 11, 6);
+  const vstup = [
+    "Jméno a příjmení  Jan Novák",
+    "Rodné číslo  800201/1234",
+    "Jméno a příjmení  Eva Nováková",
+    "Datum narození  5. 3. 2015",
+    "platnost 6. 9. 2017 - 6. 9. 2027",
+    "Oprávněná osoba  Jan Novák (1. 2. 1980)",
+    "Oprávněná osoba  Eva Nováková (5. 3. 2015)",
+    "Podpis (Jan Novák, 01.02.1980)",
+    "Dětem narozeným po 1. 2. 1980 se nic nemění. Počátek pojištění je 1. 6. 2025.",
+  ].join("\n");
+  const { text } = redact(vstup, dnes);
+
+  it("odstraní datum narození u jména i tam, kde stojí samostatně", () => {
+    expect(text).not.toMatch(/1\. ?2\. ?1980|01\.02\.1980|5\. ?3\. ?2015/);
+    expect(text).toContain("Oprávněná osoba  [OSOBA 1]");
+    expect(text).toContain("Oprávněná osoba  [OSOBA 2]");
+  });
+
+  it("jiná data a platnost dokladu", () => {
+    expect(text).toContain("1. 6. 2025");
+    expect(text).not.toContain("platnost");
+  });
+});
+
