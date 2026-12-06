@@ -46,6 +46,8 @@ const POPISEK_JMENA = /jm[ée]no|p[řr][íi]jmen[íi]|obchodn[íi] firma/i;
 /** Řádek typu "1. pojištěná osoba   Jan Novák": jméno se nahradí, řádek zůstane. */
 const POPISEK_OSOBY = /^\s*\d+\.\s*poji[šs]t[ěe]n[áaýy] osoba/i;
 const DATUM_NAROZENI = /datum narozen[íi]/i;
+/** Samotný rok narození se nahradí věkem, aby ho model nepočítal k datu dokumentu. */
+const ROK_NAROZENI = /rok narozen[íi]:?\s*((?:19|20)\d{2})\b/gi;
 
 /** Od prvního z těchto nadpisů dál už ve smlouvě nejsou údaje o pojištění. */
 const KONEC_OBSAHU = [
@@ -196,6 +198,10 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
     if (CITLIVE_POPISKY.some((re) => re.test(r))) {
       pricti("řádky s kontaktními a identifikačními údaji");
       continue;
+    }
+    if (r.match(ROK_NAROZENI)) {
+      pricti("data narození");
+      r = r.replace(ROK_NAROZENI, (_, rok) => `věk ${dnes.getFullYear() - Number(rok)} let`);
     }
     nahrad(EMAIL, "e-maily", "[E-MAIL]");
     nahrad(TELEFON, "telefony", "[TELEFON]");

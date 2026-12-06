@@ -26,7 +26,12 @@ Pravidla:
 - Kombinované pojištění, které plní při smrti i při invaliditě, má kryjeSmrt true a vyplněné invaliditaStupne a typ "smrt".
 - Tabulky mívají sloupce "pojistné", "sleva v %" a "pojistné po slevě". Jako pojistneMesicne ber vždy poslední z nich; pojištění se slevou 100 % má pojistneMesicne 0.
 - Pojištění invalidity "II. a III. stupně" má invaliditaStupne [2,3], "I., II. a III. stupně" [1,2,3].
-- Tabulky vývoje klesající pojistné částky nejsou samostatná pojištění, ignoruj je.`;
+- Tabulky vývoje klesající pojistné částky nejsou samostatná pojištění, ignoruj je.
+- Věk ber jen ze značek [Osoba ...] nebo z údaje "věk N let". Nikdy ho nepočítej z data dokumentu, nabídky nebo počátku pojištění.
+- Pojištění smrti jen následkem úrazu má typ "jine" a kryjeSmrt false; kryjeSmrt true patří jen pojištění smrti z jakékoli příčiny.
+- klesajici je true jen u pojištění, jehož částka se během trvání postupně snižuje. Jednorázové snížení po dosažení určitého věku se nepočítá.
+- Když pojištění invalidity neuvádí stupně, dej invaliditaStupne [3].
+- Tabulky modelového vývoje hodnoty pojištění po letech ignoruj. U pojištění se spořicí nebo investiční složkou je typProduktu "investicni" nebo "kapitalove".`;
 
 export interface Rozpoznani {
   /** null, když model odmítl nebo nevrátil platnou strukturu. */

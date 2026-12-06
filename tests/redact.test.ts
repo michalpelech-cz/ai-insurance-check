@@ -108,3 +108,16 @@ describe("redact – výpis z klientského portálu bez rodných čísel", () =>
     expect(text).toContain("Název produktu");
   });
 });
+
+describe("rok narození", () => {
+  it("nahradí rok narození dnešním věkem a zbytek řádku nechá", () => {
+    const { text, odstraneno } = redact(
+      "Hlavní pojištěný\nPojištěná osoba:  Žena  Rok narození: 1982  Riziková skupina:  1\nNabídka ze dne: 12.3.2011",
+      new Date(2026, 11, 6),
+    );
+    expect(text).toContain("Pojištěná osoba:  Žena  věk 44 let  Riziková skupina:  1");
+    expect(text).not.toContain("1982");
+    expect(odstraneno["data narození"]).toBe(1);
+  });
+});
+

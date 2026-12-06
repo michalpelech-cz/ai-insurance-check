@@ -3,7 +3,7 @@ import { evaluate, type AdultProfile, type Profile, type Report, type StatusPrij
 import { rozdelRozpocet, souhrn } from "./souhrn";
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { redact } from "./redact";
-import { ContractSchema, type Contract } from "./schema";
+import { ContractSchema, type Contract, type Coverage } from "./schema";
 
 const $ = (id: string) => document.getElementById(id)!;
 const esc = (s: unknown) =>
@@ -112,6 +112,27 @@ function krokNahled(puvodni: string) {
   });
 }
 
+const TYPY: Record<Coverage["typ"], string> = {
+  smrt: "smrt",
+  invalidita: "invalidita",
+  zavazna_onemocneni: "závažná onemocnění",
+  pracovni_neschopnost: "pracovní neschopnost",
+  trvale_nasledky: "trvalé následky úrazu",
+  denni_odskodne: "denní odškodné",
+  hospitalizace: "hospitalizace",
+  jine: "nehodnotí se",
+};
+
+/** Jak pojištění vstupuje do hodnocení; uživatel podle toho pozná špatné zařazení. */
+function kryti(p: Coverage): string {
+  const casti: string[] = [];
+  if (p.kryjeSmrt) casti.push("smrt");
+  if (p.invaliditaStupne.length) {
+    casti.push(`invalidita ${p.invaliditaStupne.map((x) => ["I.", "II.", "III."][x - 1]).join(", ")} st.`);
+  }
+  return casti.length ? casti.join(" + ") : TYPY[p.typ];
+}
+
 // Krok 3: rozpoznaná smlouva
 function krokSmlouva() {
   if (!contract) return;
@@ -121,11 +142,12 @@ function krokSmlouva() {
       (o, i) => `
       <h3>${esc(o.oznaceni)} · ${o.role === "dite" ? "dítě" : "dospělý"}${o.vek !== null ? `, ${o.vek} let` : ""}</h3>
       <div class="table-wrap"><table>
-        <tr><th>Pojištění</th><th class="num">Částka (Kč)</th><th class="num">Pojistné (Kč/měs.)</th></tr>
+        <tr><th>Pojištění</th><th>Počítáme jako</th><th class="num">Částka (Kč)</th><th class="num">Pojistné (Kč/měs.)</th></tr>
         ${o.pojisteni
           .map(
             (p, j) => `<tr>
               <td>${esc(p.nazev)}${p.klesajici ? " <span class='hint'>(klesající)</span>" : ""}</td>
+              <td class="hint">${esc(kryti(p))}</td>
               <td class="num"><input type="number" min="0" data-o="${i}" data-p="${j}" data-pole="castka" value="${p.castka}" aria-label="Částka: ${esc(p.nazev)}" /></td>
               <td class="num"><input type="number" min="0" data-o="${i}" data-p="${j}" data-pole="pojistneMesicne" value="${p.pojistneMesicne ?? ""}" aria-label="Pojistné: ${esc(p.nazev)}" /></td>
             </tr>`,
