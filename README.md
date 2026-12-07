@@ -145,7 +145,7 @@ u kterého stál, a pojišťovna.
    (`podezrelaMista` v `src/jadro/uniky.ts`). Nic nemaže, jen nad textem upozorní, kolik míst
    stojí za kontrolu, a umí je zvýraznit.
 2. **Uživatel (krok 2).** Po každém použití „Skrýt další údaj“ se aplikace zeptá, co to bylo,
-   a po kliknutí odešle hlášení. Tlačítko „Nahlásit problém“ pošle typ údaje a krátkou poznámku;
+   a po kliknutí odešle hlášení. Odkaz „Nahlásit jiný problém“ otevře dialog s pěti pevnými možnostmi a pošle jen zvolenou možnost, bez volného textu;
    server z ní odstraní čísla a e-maily.
 3. **AI (krok 3).** Model při čtení smlouvy vrací i seznam osobních údajů, které v textu zůstaly
    (typ a popisek, ne hodnotu). Server ho uloží a uživateli se v kroku 3 zobrazí upozornění.

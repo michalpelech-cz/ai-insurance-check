@@ -4,7 +4,7 @@
  * Zdroje: uživatel údaj ručně skryl, uživatel nahlásil problém, nebo si ho
  * všiml model při čtení smlouvy.
  */
-import { bezpecnyPopisek, HlaseniSchema, ocistiPoznamku, TYPY_UDAJU, type TypUdaje } from "../src/jadro/uniky";
+import { bezpecnyPopisek, HlaseniSchema, PROBLEMY, TYPY_UDAJU, type Problem, type TypUdaje } from "../src/jadro/uniky";
 import { uloz } from "./sklad";
 
 /** Nepovinná adresa (např. příchozí webhook Slacku), kam se o každém hlášení pošle krátká zpráva. */
@@ -12,14 +12,16 @@ const WEBHOOK = process.env.UNIKY_WEBHOOK;
 
 interface Zaznam {
   zdroj: "skryti" | "hlaseni" | "ai";
-  typ: TypUdaje;
+  /** Typ uniklého údaje; u hlášení jiného problému null. */
+  typ: TypUdaje | null;
+  /** Jen u hlášení jiného problému: zvolená možnost. */
+  problem: Problem | null;
   tvar: string | null;
   popisek: string | null;
   radek: string | null;
   vyskytu: number | null;
   pojistovna: string | null;
   produkt: string | null;
-  poznamka: string | null;
 }
 
 const ZDROJE = { skryti: "uživatel údaj ručně skryl", hlaseni: "uživatel nahlásil problém", ai: "všimla si AI" };
@@ -32,7 +34,7 @@ async function zapis(zaznamy: Zaznam[]) {
   const text = zaznamy
     .map(
       (z) =>
-        `Anonymizace: ${ZDROJE[z.zdroj]} – ${TYPY_UDAJU[z.typ]}` +
+        `Anonymizace: ${ZDROJE[z.zdroj]} – ${z.problem ? PROBLEMY[z.problem][0] : TYPY_UDAJU[z.typ!]}` +
         [z.pojistovna, z.popisek && `u „${z.popisek}“`, z.tvar && `tvar ${z.tvar}`].filter(Boolean).map((x) => `, ${x}`).join(""),
     )
     .join("\n");
@@ -45,14 +47,17 @@ export async function ulozHlaseni(telo: unknown): Promise<boolean> {
   const h = HlaseniSchema.safeParse(telo);
   if (!h.success) return false;
   const d = h.data;
+  if (d.zdroj === "hlaseni") {
+    await zapis([{ zdroj: "hlaseni", typ: null, problem: d.problem, tvar: null, popisek: null, radek: null, vyskytu: null, pojistovna: d.pojistovna, produkt: null }]);
+    return true;
+  }
   await zapis([
     {
       ...d,
+      problem: null,
       // Pojistka: i kdyby prohlížeč poslal něco jiného než tvar, uloží se jen zástupné znaky.
       tvar: d.tvar === null ? null : d.tvar.replace(/\p{Lu}/gu, "A").replace(/\p{Ll}/gu, "a").replace(/\d/g, "9"),
       popisek: bezpecnyPopisek(d.popisek),
-      radek: d.zdroj === "skryti" ? d.radek : null,
-      poznamka: d.poznamka ? ocistiPoznamku(d.poznamka) || null : null,
       produkt: null,
     },
   ]);
@@ -75,15 +80,15 @@ export async function ulozNalezyModelu(
     zaznamy.push({
       zdroj: "ai",
       typ: u.typ,
+      problem: null,
       tvar: null,
       popisek,
       radek: null,
       vyskytu: null,
       pojistovna: pojistovna?.slice(0, 40) ?? null,
       produkt: produkt?.slice(0, 60) ?? null,
-      poznamka: null,
     });
   }
   await zapis(zaznamy);
-  return [...new Set(zaznamy.map((z) => z.typ))];
+  return [...new Set(udaje.slice(0, 20).map((u) => u.typ))];
 }

@@ -100,21 +100,49 @@ export function pojistovnaZTextu(text: string): string | null {
   return POJISTOVNY.find(([vzor]) => vzor.test(zacatek))?.[1] ?? null;
 }
 
-/** Hlášení, které odchází z prohlížeče. */
-export const HlaseniSchema = z.object({
-  zdroj: z.enum(["skryti", "hlaseni"]),
-  typ: typUdaje,
-  tvar: z.string().max(60).nullable(),
-  popisek: z.string().max(50).nullable(),
-  radek: z.string().max(160).nullable(),
-  vyskytu: z.number().int().min(0).max(999).nullable(),
-  pojistovna: z.string().max(40).nullable(),
-  poznamka: z.string().max(200).nullable(),
-});
+/** Typy údajů, které se nabízejí po ručním skrytí. */
+export const TYPY_PO_SKRYTI: [TypUdaje, string][] = [
+  ["jmeno", "Jméno"],
+  ["adresa", "Adresa"],
+  ["rodne_cislo", "Rodné číslo"],
+  ["telefon", "Telefon"],
+  ["email", "E-mail"],
+  ["ucet", "Číslo účtu"],
+  ["jine", "Jiné"],
+];
+
+/** Jiné problémy s anonymizovaným textem, které může uživatel nahlásit. */
+export const PROBLEMY = {
+  zakryto_zbytecne: ["Zakryli jsme něco zbytečně", "Třeba název produktu nebo částku, kterou potřebujete vyhodnotit."],
+  udaj_nezakryty: ["Osobní údaj zůstal nezakrytý", "Skryjte ho v textu, my se dozvíme jen typ údaje."],
+  necitelny_text: ["Text je nečitelný nebo rozházený", "Například u fotky nebo skenu smlouvy."],
+  chybi_cast: ["Chybí část smlouvy", "Některé strany nebo tabulky se nenačetly."],
+  jine: ["Něco jiného", ""],
+} as const;
+export type Problem = keyof typeof PROBLEMY;
+
+/** Hlášení, které odchází z prohlížeče: ručně skrytý údaj, nebo jiný problém (jen zvolená možnost). */
+export const HlaseniSchema = z.discriminatedUnion("zdroj", [
+  z.object({
+    zdroj: z.literal("skryti"),
+    typ: typUdaje,
+    tvar: z.string().max(60).nullable(),
+    popisek: z.string().max(50).nullable(),
+    radek: z.string().max(160).nullable(),
+    vyskytu: z.number().int().min(0).max(999).nullable(),
+    pojistovna: z.string().max(40).nullable(),
+  }),
+  z.object({
+    zdroj: z.literal("hlaseni"),
+    problem: z.enum(Object.keys(PROBLEMY) as [Problem, ...Problem[]]),
+    pojistovna: z.string().max(40).nullable(),
+  }),
+]);
 export type Hlaseni = z.infer<typeof HlaseniSchema>;
+export type HlaseniSkryti = Extract<Hlaseni, { zdroj: "skryti" }>;
 
 /** Hlášení o údaji, který uživatel ručně skryl. `text` je text před skrytím. */
-export function hlaseniOSkryti(text: string, hodnota: string, typ: TypUdaje): Hlaseni {
+export function hlaseniOSkryti(text: string, hodnota: string, typ: TypUdaje): HlaseniSkryti {
   const radek = text.split("\n").find((r) => r.includes(hodnota)) ?? "";
   return {
     zdroj: "skryti",
@@ -124,18 +152,7 @@ export function hlaseniOSkryti(text: string, hodnota: string, typ: TypUdaje): Hl
     radek: tvarRadku(radek, hodnota),
     vyskytu: text.split(hodnota).length - 1,
     pojistovna: pojistovnaZTextu(text),
-    poznamka: null,
   };
-}
-
-/** Z poznámky psané uživatelem odstraní, co vypadá jako číslo nebo e-mail. */
-export function ocistiPoznamku(poznamka: string): string {
-  return poznamka
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[e-mail]")
-    .replace(/\d{3,}/g, (m) => "9".repeat(m.length))
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 200);
 }
 
 /** Co model hlásí u rozpoznání smlouvy: typ zbylého údaje a popisek, nikdy hodnotu. */

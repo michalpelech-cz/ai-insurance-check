@@ -2,18 +2,19 @@
  * Přehled hlášení o chybách anonymizace: `npm run uniky`.
  * Vypíše, co a u které pojišťovny uniklo, od nejčastějšího.
  */
-import { TYPY_UDAJU, type TypUdaje } from "../src/jadro/uniky";
+import { PROBLEMY, TYPY_UDAJU, type Problem, type TypUdaje } from "../src/jadro/uniky";
 import { nacti, zavri } from "../server/sklad";
 
 interface Radek {
   den: string;
   zdroj: string;
-  typ: TypUdaje;
+  typ: TypUdaje | null;
+  problem?: Problem | null;
   tvar: string | null;
   popisek: string | null;
   radek: string | null;
   pojistovna: string | null;
-  poznamka: string | null;
+  poznamka?: string | null;
 }
 const radky = await nacti<Radek>("unik");
 await zavri();
@@ -23,7 +24,7 @@ if (!radky.length) {
 }
 const skupiny = new Map<string, Radek[]>();
 for (const r of radky) {
-  const klic = [r.pojistovna ?? "neznámá pojišťovna", TYPY_UDAJU[r.typ], r.popisek ? `u „${r.popisek}“` : "bez popisku"].join(" · ");
+  const klic = [r.pojistovna ?? "neznámá pojišťovna", r.problem ? PROBLEMY[r.problem][0] : r.typ ? TYPY_UDAJU[r.typ] : "neuvedeno", r.popisek ? `u „${r.popisek}“` : "bez popisku"].join(" · ");
   skupiny.set(klic, [...(skupiny.get(klic) ?? []), r]);
 }
 console.log(`${radky.length} hlášení, ${skupiny.size} různých míst\n`);

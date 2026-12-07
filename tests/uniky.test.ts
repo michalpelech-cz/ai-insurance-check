@@ -3,7 +3,6 @@ import {
   bezpecnyPopisek,
   hlaseniOSkryti,
   HlaseniSchema,
-  ocistiPoznamku,
   podezrelaMista,
   pojistovnaZTextu,
   popisekPred,
@@ -45,8 +44,9 @@ describe("tvar údaje místo údaje", () => {
     for (const slovo of ["Jana", "Nováková", "Dlouhá", "Brno"]) expect(json).not.toContain(slovo);
   });
 
-  it("z poznámky uživatele odstraní čísla a e-maily", () => {
-    expect(ocistiPoznamku("zůstalo tam 855512/1234 a jana@email.cz")).toBe("zůstalo tam 999999/9999 a [e-mail]");
+  it("hlášení jiného problému nese jen zvolenou možnost", () => {
+    expect(HlaseniSchema.safeParse({ zdroj: "hlaseni", problem: "necitelny_text", pojistovna: null }).success).toBe(true);
+    expect(HlaseniSchema.safeParse({ zdroj: "hlaseni", problem: "cokoli", pojistovna: null }).success).toBe(false);
   });
 
   it("pozná pojišťovnu z hlavičky", () => {

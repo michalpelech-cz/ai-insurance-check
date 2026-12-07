@@ -4,7 +4,11 @@ import chevronDown from "lucide-static/icons/chevron-down.svg?raw";
 import chevronUp from "lucide-static/icons/chevron-up.svg?raw";
 import circleAlert from "lucide-static/icons/circle-alert.svg?raw";
 import circleCheck from "lucide-static/icons/circle-check.svg?raw";
+import calendar from "lucide-static/icons/calendar.svg?raw";
 import download from "lucide-static/icons/download.svg?raw";
+import eyeOff from "lucide-static/icons/eye-off.svg?raw";
+import flag from "lucide-static/icons/flag.svg?raw";
+import x from "lucide-static/icons/x.svg?raw";
 import link from "lucide-static/icons/link.svg?raw";
 import lightbulb from "lucide-static/icons/lightbulb.svg?raw";
 import lock from "lucide-static/icons/lock.svg?raw";
@@ -34,6 +38,10 @@ const IKONY = {
   "rotate-ccw": rotateCcw,
   search,
   shield,
+  calendar,
+  "eye-off": eyeOff,
+  flag,
+  x,
 } as const;
 
 /** Ikona Lucide jako vložené SVG; barvu přebírá z okolního textu. */

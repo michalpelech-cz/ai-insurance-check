@@ -1,5 +1,15 @@
 import { $, esc, ikona, stahni } from "./dom";
-import { hlaseniOSkryti, pojistovnaZTextu, podezrelaMista, TYPY_UDAJU, type Hlaseni, type TypUdaje } from "./uniky";
+import {
+  hlaseniOSkryti,
+  pojistovnaZTextu,
+  podezrelaMista,
+  PROBLEMY,
+  TYPY_PO_SKRYTI,
+  TYPY_UDAJU,
+  type Hlaseni,
+  type Problem,
+  type TypUdaje,
+} from "./uniky";
 
 /** Co uživatel v textu hledá: vlastní slovo, nebo předpřipravený vzor. */
 interface Hledani {
@@ -17,12 +27,6 @@ const RYCHLE: Record<string, { vzor?: RegExp; napoveda?: string; popis: string }
 /** Hlášení o chybě anonymizace. Posílá se jen typ a tvar údaje; kontrolu nesmí zdržet ani rozbít. */
 const nahlas = (h: Hlaseni) =>
   fetch("/api/unik", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(h) }).catch(() => {});
-
-const typyHtml = (vynechat: TypUdaje[] = []) =>
-  (Object.entries(TYPY_UDAJU) as [TypUdaje, string][])
-    .filter(([k]) => !vynechat.includes(k))
-    .map(([k, popis]) => `<button type="button" class="chip" data-typ="${k}">${popis}</button>`)
-    .join("");
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const ZNACKA = /\[[^\]\n]{1,80}\]/g;
@@ -42,11 +46,19 @@ function radekHtml(radek: string, vzor: RegExp | null): string {
   let out = "";
   let od = 0;
   for (const m of radek.matchAll(ZNACKA)) {
-    out += `${zvyrazni(radek.slice(od, m.index))}<span class="token">${zvyrazni(m[0].slice(1, -1))}</span>`;
+    out += zvyrazni(radek.slice(od, m.index));
+    // Údaj, který skryl uživatel sám, má vlastní značku s ikonou.
+    out +=
+      m[0] === "[SKRYTO]"
+        ? `<span class="token user">${ikona("eye-off", 11)}SKRYTO</span>`
+        : `<span class="token">${zvyrazni(m[0].slice(1, -1))}</span>`;
     od = m.index + m[0].length;
   }
   return out + zvyrazni(radek.slice(od));
 }
+
+/** Posluchače navěšené mimo krok (výběr textu); při dalším vykreslení se zruší. */
+let uklid: AbortController | null = null;
 
 /**
  * Krok 2: náhled anonymizovaného textu s hledáním a ručním skrytím údajů.
@@ -62,6 +74,8 @@ export function krokNahled(
   /** Úseky textu, které pojistka před odesláním označila k ruční kontrole. */
   let podezrele: string[] = [];
   const pojistovna = pojistovnaZTextu(vychozi);
+  uklid?.abort();
+  uklid = new AbortController();
 
   kam.innerHTML = `
     <section class="step">
@@ -81,7 +95,6 @@ export function krokNahled(
             <input type="search" id="hledat" placeholder="Hledat v textu, třeba své příjmení" aria-label="Hledat v textu" autocomplete="off" />
             <span class="search-count" id="pocet" aria-live="polite"></span>
           </label>
-          <span class="search-result" id="vysledek-hledani" hidden></span>
           <div class="quick-checks">
             <span>Rychlá kontrola:</span>
             <button type="button" data-rychle="jmeno">Vaše jméno</button>
@@ -89,43 +102,74 @@ export function krokNahled(
             <button type="button" data-rychle="ulice">Ulice</button>
             <button type="button" data-rychle="email">E-mail</button>
           </div>
-        </div>
-        <div class="document-body" id="dokument" tabindex="0" aria-label="Text, který se odešle"></div>
-        <div class="report-panel" id="co-skryto" hidden>
-          <div class="rp-text"><b>Co jste skryli?</b><span>Pomůže nám to anonymizaci opravit pro další smlouvy. Odešle se jen typ údaje a jeho tvar, například „Aaaa Aaaaaaaa“. Samotný údaj neodchází.</span></div>
-          <div class="rp-chips">${typyHtml()}<button type="button" class="link-btn" data-typ="">Neposílat</button></div>
-        </div>
-        <form class="report-panel" id="hlaseni" hidden>
-          <div class="rp-text"><b>Nahlásit problém s anonymizací</b><span>Zůstalo v textu něco osobního, nebo vám tu něco nesedí? Vyberte, čeho se to týká. Údaj sám do poznámky nepište; raději ho v textu označte a skryjte.</span></div>
-          <div class="rp-chips" id="hlaseni-typy">${typyHtml()}</div>
-          <div class="rp-row">
-            <input type="text" id="hlaseni-poznamka" maxlength="200" placeholder="Nepovinná poznámka, třeba kde v textu to je" aria-label="Poznámka k hlášení" autocomplete="off" />
-            <button type="submit" class="btn secondary">Odeslat hlášení</button>
+          <span class="tb-divider" aria-hidden="true"></span>
+          <div class="tb-actions">
+            <button type="button" class="hide-btn idle" id="skryt">${ikona("eye-off", 15)}Skrýt označené</button>
+            <span class="bubble" id="bublina" role="status" hidden></span>
+            <button type="button" class="icon-btn" id="stahnout-text" title="Stáhnout text" aria-label="Stáhnout text">${ikona("download", 15)}</button>
           </div>
-          <span class="rp-state" id="hlaseni-stav" role="status"></span>
-        </form>
+        </div>
+        <div class="hidden-strip" id="co-skryto" hidden>
+          <span class="hs-done">${ikona("circle-check")}Skryto.</span>
+          <span class="hs-ask">O jaký údaj šlo?</span>
+          <div class="hs-chips">${TYPY_PO_SKRYTI.map(([k, popis]) => `<button type="button" data-typ="${k}">${popis}</button>`).join("")}</div>
+          <span class="hs-hint">Posíláme jen typ a tvar údaje</span>
+          <button type="button" class="hs-skip" data-typ="">Přeskočit</button>
+        </div>
+        <div class="document-wrap">
+          <div class="document-body" id="dokument" tabindex="0" aria-label="Text, který se odešle"></div>
+          <button type="button" class="selection-popover" id="skryt-vyber" hidden>${ikona("eye-off", 14)}Skrýt údaj</button>
+        </div>
         <div class="viewer-footer">
-          <span class="footer-note" id="poznamka">${ikona("shield")}<span>Do AI odejde pouze tento text. Originál smlouvy nikdy neopustí váš počítač.</span></span>
-          <div class="viewer-actions">
-            ${import.meta.env.DEV ? `<button type="button" class="dev-link" id="stahnout-text">Stáhnout text</button>` : ""}
-            <button type="button" class="link-btn" id="nahlasit">Nahlásit problém</button>
-            <button type="button" class="btn secondary" id="skryt">Skrýt další údaj</button>
-            <button type="button" class="btn primary" id="odeslat">Odeslat k vyhodnocení${ikona("arrow-right")}</button>
-          </div>
+          <span class="footer-note">${ikona("lock")}<span>Odejde jen tento text. Originál smlouvy zůstane u vás.</span></span>
+          <button type="button" class="btn primary" id="odeslat">Odeslat k vyhodnocení${ikona("arrow-right")}</button>
         </div>
       </div>
+      <p class="report-row">${ikona("flag", 14)}<span>Zakryli jsme něco zbytečně, nebo je text nečitelný?</span>
+        <button type="button" class="link-btn" id="nahlasit">Nahlásit jiný problém</button>
+        <span class="report-state" id="hlaseni-stav" role="status"></span></p>
+      <dialog class="dialog report-dialog" id="problem" aria-labelledby="problem-nadpis">
+        <form method="dialog" id="problem-form">
+          <div class="rd-head">
+            <div><h2 id="problem-nadpis">Nahlásit jiný problém</h2>
+              <p>Vyberte, čeho se problém týká. Posíláme jen vaši volbu, žádný text smlouvy.</p></div>
+            <button type="button" class="rd-close" id="problem-zavrit" aria-label="Zavřít">${ikona("x", 18)}</button>
+          </div>
+          <div class="rd-options">${(Object.entries(PROBLEMY) as [Problem, readonly [string, string]][])
+            .map(
+              ([k, [nadpis, popis]]) => `<label class="rd-option">
+                <input type="radio" name="problem" value="${k}" />
+                <span class="rd-radio" aria-hidden="true"></span>
+                <span class="rd-copy"><b>${nadpis}</b>${popis ? `<span>${popis}</span>` : ""}</span>
+              </label>`,
+            )
+            .join("")}</div>
+          <div class="dialog-actions">
+            <button type="button" class="btn secondary" id="problem-zrusit">Zrušit</button>
+            <button type="submit" class="btn primary" id="problem-odeslat" disabled>Odeslat hlášení</button>
+          </div>
+        </form>
+      </dialog>
     </section>`;
 
   const vstup = $<HTMLInputElement>("hledat");
-  const poznamka = (zprava: string, varovani = false) => {
-    const el = $("poznamka");
-    el.classList.toggle("warn", varovani);
-    el.lastElementChild!.textContent = zprava;
+  const dokument = $("dokument");
+  const tlacitko = $<HTMLButtonElement>("skryt");
+  const popover = $<HTMLButtonElement>("skryt-vyber");
+
+  /** Krátká neutrální bublina u tlačítka; sama zmizí. */
+  let casovac = 0;
+  const bublina = (zprava: string) => {
+    const el = $("bublina");
+    el.textContent = zprava;
+    el.hidden = false;
+    clearTimeout(casovac);
+    casovac = window.setTimeout(() => (el.hidden = true), 2600);
   };
 
   const prekresli = () => {
     const radky = text.split("\n");
-    $("dokument").innerHTML = `<div class="doc-lines">${radky
+    dokument.innerHTML = `<div class="doc-lines">${radky
       .map((r, i) => `<span class="no">${i + 1}</span><span class="ln">${radekHtml(r, hledani.vzor)}</span>`)
       .join("")}</div>`;
     // Pojistka před odesláním: co v textu ještě vypadá jako osobní údaj.
@@ -137,27 +181,75 @@ export function krokNahled(
       $("kontrola-text").textContent = `${n} ${n === 1 ? "místo stojí" : n < 5 ? "místa stojí" : "míst stojí"} za kontrolu. Vypadá to jako: ${typy}. Pokud je to váš údaj, označte ho a skryjte.`;
       podezrele = [...new Set(mista.map((m) => radky[m.radek].slice(m.od, m.od + m.delka)))];
     }
-    const vysledek = $("vysledek-hledani");
     const pocet = $("pocet");
     if (!hledani.vzor) {
-      vysledek.hidden = true;
       pocet.textContent = "";
+    } else {
+      const n = [...text.matchAll(hledani.vzor)].filter((m) => m[0]).length;
+      const tvar = n === 1 ? "výskyt" : n >= 2 && n <= 4 ? "výskyty" : "výskytů";
+      pocet.textContent = `${n} ${tvar}`;
+      pocet.classList.toggle("found", n > 0);
+      dokument.querySelector("mark")?.scrollIntoView({ block: "nearest" });
+    }
+    vyberZmenen();
+  };
+
+  /** Označený text, pokud leží celý v náhledu a na jednom řádku. */
+  const vyber = (): { text: string; range: Range } | null => {
+    const s = window.getSelection();
+    if (!s || s.isCollapsed || !s.rangeCount || !dokument.contains(s.anchorNode) || !dokument.contains(s.focusNode)) return null;
+    const oznaceno = s.toString().trim();
+    return oznaceno ? { text: oznaceno, range: s.getRangeAt(0) } : null;
+  };
+  const lzeSkryt = (oznaceno: string) => !oznaceno.includes("\n") && !/[[\]]/.test(oznaceno) && text.includes(oznaceno);
+
+  /** Tlačítko v liště a plovoucí bublina se řídí tím, jestli je něco označeno. */
+  function vyberZmenen() {
+    const v = vyber();
+    tlacitko.classList.toggle("idle", !v);
+    if (!v || !lzeSkryt(v.text)) {
+      popover.hidden = true;
       return;
     }
-    const n = [...text.matchAll(hledani.vzor)].filter((m) => m[0]).length;
-    const tvar = n === 1 ? "výskyt" : n >= 2 && n <= 4 ? "výskyty" : "výskytů";
-    pocet.textContent = `${n} ${tvar}`;
-    pocet.classList.toggle("found", n > 0);
-    vysledek.hidden = false;
-    vysledek.classList.toggle("found", n > 0);
-    vysledek.innerHTML =
-      n > 0
-        ? hledani.popis === "možný osobní údaj"
-          ? `${ikona("circle-alert")}Zvýrazněná místa zkontrolujte. Co je vaše, označte myší a skryjte.`
-          : `${ikona("circle-alert")}V textu zůstal údaj (${esc(hledani.popis)}). Označte ho myší a skryjte.`
-        : `${ikona("circle-check")}Text neobsahuje ${hledani.popis === "hledané slovo" ? "hledané slovo" : esc(hledani.popis)}`;
-    $("dokument").querySelector("mark")?.scrollIntoView({ block: "nearest" });
+    const obal = dokument.parentElement!.getBoundingClientRect();
+    const r = v.range.getBoundingClientRect();
+    popover.hidden = false;
+    const sirka = popover.offsetWidth;
+    const vlevo = Math.min(Math.max(8, r.left - obal.left + r.width / 2 - sirka / 2), obal.width - sirka - 8);
+    // Nad výběrem; když by bublina vyjela z rámečku, dá se pod něj.
+    const nahore = r.top - obal.top - popover.offsetHeight - 8;
+    popover.style.left = `${vlevo}px`;
+    popover.style.top = `${nahore < 4 ? r.bottom - obal.top + 8 : nahore}px`;
+  }
+  document.addEventListener("selectionchange", vyberZmenen, { signal: uklid.signal });
+  dokument.addEventListener("scroll", () => (popover.hidden = true));
+
+  const skryj = () => {
+    const v = vyber();
+    if (!v) return bublina("Nejdřív označte text");
+    if (!lzeSkryt(v.text)) return bublina("Označte jen souvislý kus textu na jednom řádku");
+    // Hlášení se připraví z textu před skrytím, odejde až po výběru typu údaje.
+    const pripravene = hlaseniOSkryti(text, v.text, "jine");
+    text = text.split(v.text).join("[SKRYTO]");
+    volby.zmena(text);
+    window.getSelection()?.removeAllRanges();
+    $("bublina").hidden = true;
+    prekresli();
+    const pruh = $("co-skryto");
+    pruh.hidden = false;
+    pruh.querySelectorAll<HTMLButtonElement>("[data-typ]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          pruh.hidden = true;
+          if (b.dataset.typ) nahlas({ ...pripravene, typ: b.dataset.typ as TypUdaje });
+        }),
+    );
   };
+  tlacitko.addEventListener("click", skryj);
+  // Kliknutí na bublinu nesmí zrušit výběr dřív, než se zpracuje.
+  popover.addEventListener("mousedown", (e) => e.preventDefault());
+  popover.addEventListener("click", skryj);
+  tlacitko.addEventListener("mousedown", (e) => e.preventDefault());
 
   vstup.addEventListener("input", () => {
     const q = vstup.value.trim();
@@ -179,39 +271,6 @@ export function krokNahled(
       prekresli();
     }),
   );
-
-  $("skryt").addEventListener("click", () => {
-    const vyber = window.getSelection();
-    const oznaceno = vyber && $("dokument").contains(vyber.anchorNode) ? vyber.toString().trim() : "";
-    if (!oznaceno) {
-      poznamka("Nejdřív v textu označte myší údaj, který chcete skrýt.", true);
-      return;
-    }
-    if (oznaceno.includes("\n") || !text.includes(oznaceno)) {
-      poznamka("Označte jen souvislý kus textu na jednom řádku.", true);
-      return;
-    }
-    const n = text.split(oznaceno).length - 1;
-    // Hlášení se připraví z textu před skrytím, odejde až po výběru typu údaje.
-    const pripravene = hlaseniOSkryti(text, oznaceno, "jine");
-    const panel = $("co-skryto");
-    panel.hidden = false;
-    $("hlaseni").hidden = true;
-    panel.querySelectorAll<HTMLButtonElement>("[data-typ]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          panel.hidden = true;
-          if (!b.dataset.typ) return;
-          nahlas({ ...pripravene, typ: b.dataset.typ as TypUdaje });
-          poznamka("Díky. Podle tvaru údaje anonymizaci opravíme.");
-        }),
-    );
-    text = text.split(oznaceno).join("[SKRYTO]");
-    volby.zmena(text);
-    vyber?.removeAllRanges();
-    prekresli();
-    poznamka(`Skryto na ${n} ${n === 1 ? "místě" : "místech"}. Do AI odejde pouze tento text.`);
-  });
   $("kontrola-ukazat").addEventListener("click", () => {
     if (!podezrele.length) return;
     vstup.value = "";
@@ -219,33 +278,25 @@ export function krokNahled(
     prekresli();
   });
 
-  // Nahlásit problém: typ údaje a nepovinná poznámka.
-  let typHlaseni: TypUdaje | null = null;
+  // Nahlásit jiný problém: dialog s volbami, bez volného textu.
+  const dialog = $<HTMLDialogElement>("problem");
+  const odeslatHlaseni = $<HTMLButtonElement>("problem-odeslat");
+  const zvoleny = () => dialog.querySelector<HTMLInputElement>("input[name=problem]:checked")?.value as Problem | undefined;
   $("nahlasit").addEventListener("click", () => {
-    const f = $("hlaseni");
-    f.hidden = !f.hidden;
-    $("co-skryto").hidden = true;
-    if (!f.hidden) f.scrollIntoView({ block: "nearest" });
+    dialog.querySelectorAll<HTMLInputElement>("input[name=problem]").forEach((r) => (r.checked = false));
+    odeslatHlaseni.disabled = true;
+    dialog.showModal();
   });
-  $("hlaseni-typy").querySelectorAll<HTMLButtonElement>("[data-typ]").forEach((b) =>
-    b.addEventListener("click", () => {
-      typHlaseni = b.dataset.typ as TypUdaje;
-      $("hlaseni-typy").querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
-      stavHlaseni("");
-    }),
-  );
-  const stavHlaseni = (zprava: string) => ($("hlaseni-stav").textContent = zprava);
-  $("hlaseni").addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!typHlaseni) return stavHlaseni("Vyberte, čeho se problém týká.");
-    const pole = $<HTMLInputElement>("hlaseni-poznamka");
-    nahlas({ zdroj: "hlaseni", typ: typHlaseni, tvar: null, popisek: null, radek: null, vyskytu: null, pojistovna, poznamka: pole.value.trim() || null });
-    pole.value = "";
-    typHlaseni = null;
-    $("hlaseni-typy").querySelectorAll(".chip").forEach((x) => x.classList.remove("on"));
-    stavHlaseni("Díky, hlášení jsme dostali. Podíváme se na to co nejdřív.");
+  dialog.addEventListener("change", () => (odeslatHlaseni.disabled = !zvoleny()));
+  for (const id of ["problem-zavrit", "problem-zrusit"]) $(id).addEventListener("click", () => dialog.close());
+  $("problem-form").addEventListener("submit", () => {
+    const problem = zvoleny();
+    if (!problem) return;
+    nahlas({ zdroj: "hlaseni", problem, pojistovna });
+    $("hlaseni-stav").textContent = "Díky, hlášení jsme dostali.";
   });
-  document.getElementById("stahnout-text")?.addEventListener("click", () => stahni("smlouva.txt", text));
+
+  $("stahnout-text").addEventListener("click", () => stahni("smlouva-anonymizovana.txt", text));
   $("odeslat").addEventListener("click", volby.odeslat);
   prekresli();
 }
