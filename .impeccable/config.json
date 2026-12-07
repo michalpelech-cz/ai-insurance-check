@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "soukromi.html"
+        ],
+        "createdAt": "2026-12-07T15:58:01.653Z",
+        "reason": "brand decision: Finkontrolka logo is a glowing indicator light (kontrolka); user approved the glowing light motif in this session"
+      }
+    ]
+  }
+}
