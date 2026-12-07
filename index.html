@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://finkontrolka.cz/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Finkontrolka – Posviťte si na své finance. Anonymní kontrola životního pojištění." />
+    <meta property="og:image:alt" content="Finkontrolka – Stačí vám životní pojištění? Anonymní kontrola smlouvy za pár minut. Osobní údaje se odstraní ve vašem prohlížeči." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://finkontrolka.cz/og-image.png" />
     <link rel="stylesheet" href="/src/style.css" />
@@ -213,27 +213,28 @@
               <div class="where"><i data-i="lock" data-s="13"></i>Ve vašem prohlížeči</div>
             </li>
           </ol>
-          <div class="never-sent">
-            <i data-i="shield-off" data-s="20"></i>
-            <div class="ns-rows">
-              <div class="ns-row">
-                <p>Aplikace odstraní:</p>
-                <ul>
-                  <li>jména</li>
-                  <li>rodná čísla (zůstane jen věk a pohlaví)</li>
-                  <li>adresy</li>
-                  <li>čísla účtů</li>
-                  <li>e-maily a telefony</li>
-                </ul>
+          <div class="ai-visibility">
+            <div class="av-half">
+              <div class="av-head">
+                <i data-i="eye" data-s="18"></i>
+                <div><h3>Co AI uvidí</h3><p>Jen text smlouvy bez osobních údajů</p></div>
               </div>
-              <div class="ns-row">
-                <p>Do AI se nikdy neposílá:</p>
-                <ul>
-                  <li>váš příjem</li>
-                  <li>výdaje</li>
-                  <li>dluhy</li>
-                </ul>
+              <ul>
+                <li><i data-i="check" data-s="15"></i><span>Druhy pojištění a pojistné částky</span></li>
+                <li><i data-i="check" data-s="15"></i><span>Pojistné doby a pojistné</span></li>
+                <li><i data-i="check" data-s="15"></i><span>Věk a pohlaví pojištěných</span></li>
+              </ul>
+            </div>
+            <div class="av-half never">
+              <div class="av-head">
+                <i data-i="eye-off" data-s="18"></i>
+                <div><h3>Co AI nikdy neuvidí</h3><p>Odstraní se, nebo vůbec neodejde</p></div>
               </div>
+              <ul>
+                <li><i data-i="x" data-s="15"></i><span>Jméno, rodné číslo a adresu</span><em>odstraní se · krok 02</em></li>
+                <li><i data-i="x" data-s="15"></i><span>Číslo účtu, e-mail a telefon</span><em>odstraní se · krok 02</em></li>
+                <li><i data-i="x" data-s="15"></i><span>Váš příjem, výdaje a dluhy</span><em>zůstanou u vás · krok 04</em></li>
+              </ul>
             </div>
           </div>
         </section>

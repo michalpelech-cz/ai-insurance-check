@@ -606,48 +606,69 @@ button {
   color: var(--on-brand);
 }
 
-.never-sent {
+.ai-visibility {
+  display: flex;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px var(--line);
-  padding: 20px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  overflow: hidden;
 }
-.never-sent > .ik {
-  color: var(--accent);
-}
-.ns-rows {
+.av-half {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+  padding: 24px 28px;
 }
-.ns-row {
+.av-half.never {
+  background: var(--tint);
+}
+.av-head {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
-.never-sent p {
-  flex: 0 0 200px;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.never-sent ul {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.never-sent li {
-  background: var(--tint);
-  border-radius: 99px;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
+.av-head .ik,
+.av-half li .ik {
+  flex: none;
   color: var(--accent);
+}
+.av-head h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.av-head p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.av-half ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+.av-half li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.av-half li span {
+  flex: 1;
+}
+.av-half li em {
+  flex: none;
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 /* Karta s podrobným hodnocením (ukázka na homepage i krok 5) */
@@ -2775,18 +2796,15 @@ button {
   .flow-step {
     flex-basis: 100%;
   }
-  .never-sent {
-    align-items: flex-start;
+  .ai-visibility {
+    flex-direction: column;
   }
-  .ns-row {
+  .av-half {
+    padding: 20px;
+  }
+  .av-half li {
     flex-wrap: wrap;
-    gap: 8px;
-  }
-  .never-sent p {
-    flex-basis: 100%;
-  }
-  .never-sent ul {
-    flex-basis: 100%;
+    gap: 4px 10px;
   }
   .glossary,
   .notes {
