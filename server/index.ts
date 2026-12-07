@@ -59,7 +59,8 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
     });
     res.end(JSON.stringify(telo));
   };
-  if (req.method === "GET" && !req.url?.startsWith("/api/") && maWeb()) return vydej(req.url ?? "/", res);
+  // HEAD posílají roboty, které si ověřují odkaz; tělo odpovědi za ně zahodí Node.
+  if ((req.method === "GET" || req.method === "HEAD") && !req.url?.startsWith("/api/") && maWeb()) return vydej(req.url ?? "/", res);
   if (req.method !== "POST" || !CESTY.includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }

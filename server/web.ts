@@ -60,6 +60,7 @@ export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
     const obsah = await readFile(soubor);
     res.writeHead(200, {
       "content-type": TYPY[extname(soubor)] ?? "application/octet-stream",
+      "content-length": obsah.length,
       // Soubory v /assets mají otisk v názvu, mohou se držet v mezipaměti napořád.
       "cache-control": rel.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
       "x-content-type-options": "nosniff",
