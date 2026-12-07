@@ -13950,6 +13950,1002 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "frame",
+                  "id": "r9GBk",
+                  "name": "Feedback Panel",
+                  "width": "fill_container",
+                  "fill": "$brand",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 32,
+                  "padding": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "XHLrR",
+                      "name": "Panel Head Copy",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "FmM2Q",
+                          "name": "Panel Title",
+                          "fill": "#FFFFFF",
+                          "content": "Pomohla vám kontrola?",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 26,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ztF7p",
+                          "name": "Panel Desc",
+                          "fill": "$onBrand",
+                          "content": "Pár kliknutí nám řekne, jestli máme službu rozšířit. Odpovědi nespojujeme s vaší smlouvou.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 15
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WaKfZ",
+                      "name": "Panel Columns",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "T5WDk",
+                          "name": "Rating Column",
+                          "width": 320,
+                          "height": 409,
+                          "fill": "#164A39",
+                          "cornerRadius": 10,
+                          "layout": "vertical",
+                          "gap": 16,
+                          "padding": 24,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "C5is09",
+                              "name": "Col Head",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "LVs0e",
+                                  "name": "Col Num",
+                                  "width": 22,
+                                  "height": 22,
+                                  "fill": "$lime",
+                                  "cornerRadius": 11,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "X05hFe",
+                                      "name": "Num",
+                                      "fill": "$brand",
+                                      "content": "1",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 11,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "R44WT4",
+                                  "name": "Col Title",
+                                  "fill": "#FFFFFF",
+                                  "content": "Jak jste spokojeni?",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jmmTx",
+                              "name": "Rating Scale",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "n27NI",
+                                  "name": "Rate 1",
+                                  "width": "fill_container",
+                                  "height": 44,
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "MbFaq",
+                                      "name": "Rate Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "1",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 16,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Meh5f",
+                                  "name": "Rate 2",
+                                  "width": "fill_container",
+                                  "height": 44,
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "pB71a",
+                                      "name": "Rate Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "2",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 16,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "m4qQC",
+                                  "name": "Rate 3",
+                                  "width": "fill_container",
+                                  "height": 44,
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "YWybk",
+                                      "name": "Rate Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "3",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 16,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "uR2cc",
+                                  "name": "Rate 4",
+                                  "width": "fill_container",
+                                  "height": 44,
+                                  "fill": "$lime",
+                                  "cornerRadius": 8,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "LLKfR",
+                                      "name": "Rate Label",
+                                      "fill": "$brand",
+                                      "content": "4",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 16,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "a1iRhh",
+                                  "name": "Rate 5",
+                                  "width": "fill_container",
+                                  "height": 44,
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "XuD1w",
+                                      "name": "Rate Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "5",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 16,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xH3x1",
+                              "name": "Scale Ends",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hx6Vr",
+                                  "name": "End Low",
+                                  "fill": "#8FB3A2",
+                                  "content": "Vůbec",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 12
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zGGaI",
+                                  "name": "End High",
+                                  "fill": "#8FB3A2",
+                                  "content": "Velmi",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 12
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "d10IG3",
+                              "name": "Thanks",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "eJqoS",
+                                  "name": "Check",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$lime"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "U1SMW",
+                                  "name": "Thanks Label",
+                                  "fill": "$lime",
+                                  "content": "Díky za hodnocení",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DQpj2",
+                          "name": "Interest Column",
+                          "width": "fill_container",
+                          "height": 409,
+                          "fill": "#164A39",
+                          "cornerRadius": 10,
+                          "layout": "vertical",
+                          "gap": 16,
+                          "padding": 24,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "onrJj",
+                              "name": "Col Head",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "lbv4B",
+                                  "name": "Col Num",
+                                  "width": 22,
+                                  "height": 22,
+                                  "fill": "$lime",
+                                  "cornerRadius": 11,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "CAnye",
+                                      "name": "Num",
+                                      "fill": "$brand",
+                                      "content": "2",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 11,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "JlBOY",
+                                  "name": "Col Title",
+                                  "fill": "#FFFFFF",
+                                  "content": "Co dalšího byste chtěli zkontrolovat?",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "yvZLF",
+                              "name": "Chip Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "GEQ8u",
+                                  "name": "Chip",
+                                  "width": "fill_container",
+                                  "fill": "#1E5A45",
+                                  "cornerRadius": 8,
+                                  "stroke": "$lime",
+                                  "strokeWidth": 1,
+                                  "gap": 8,
+                                  "padding": [
+                                    10,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "XO7Ze",
+                                      "name": "Checkbox",
+                                      "width": 16,
+                                      "height": 16,
+                                      "fill": "$lime",
+                                      "cornerRadius": 4,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "f4dXE",
+                                          "name": "Tick",
+                                          "width": 12,
+                                          "height": 12,
+                                          "icon": "check",
+                                          "library": "lucide",
+                                          "fill": "$brand"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "M2S1c",
+                                      "name": "Chip Label",
+                                      "fill": "#FFFFFF",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Pojištění domácnosti",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "PxijP",
+                                  "name": "Chip",
+                                  "width": "fill_container",
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "gap": 8,
+                                  "padding": [
+                                    10,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "n7NDC5",
+                                      "name": "Checkbox",
+                                      "width": 16,
+                                      "height": 16,
+                                      "cornerRadius": 4,
+                                      "stroke": "#5E8A78",
+                                      "strokeWidth": 1.5,
+                                      "justifyContent": "center",
+                                      "alignItems": "center"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "T3Ll1",
+                                      "name": "Chip Label",
+                                      "fill": "#FFFFFF",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Pojištění nemovitosti",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HGFJs",
+                              "name": "Chip Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "B9SMaM",
+                                  "name": "Chip",
+                                  "width": "fill_container",
+                                  "fill": "#1E5A45",
+                                  "cornerRadius": 8,
+                                  "stroke": "$lime",
+                                  "strokeWidth": 1,
+                                  "gap": 8,
+                                  "padding": [
+                                    10,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "zTQPh",
+                                      "name": "Checkbox",
+                                      "width": 16,
+                                      "height": 16,
+                                      "fill": "$lime",
+                                      "cornerRadius": 4,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "iKOVY",
+                                          "name": "Tick",
+                                          "width": 12,
+                                          "height": 12,
+                                          "icon": "check",
+                                          "library": "lucide",
+                                          "fill": "$brand"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "PQ1e2",
+                                      "name": "Chip Label",
+                                      "fill": "#FFFFFF",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Povinné ručení a havarijní",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "B72KuM",
+                                  "name": "Chip",
+                                  "width": "fill_container",
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "gap": 8,
+                                  "padding": [
+                                    10,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "LwQk1",
+                                      "name": "Checkbox",
+                                      "width": 16,
+                                      "height": 16,
+                                      "cornerRadius": 4,
+                                      "stroke": "#5E8A78",
+                                      "strokeWidth": 1.5,
+                                      "justifyContent": "center",
+                                      "alignItems": "center"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "LIsE7",
+                                      "name": "Chip Label",
+                                      "fill": "#FFFFFF",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Cestovní pojištění",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XLSye",
+                              "name": "Chip Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "W0qQW",
+                                  "name": "Chip",
+                                  "width": "fill_container",
+                                  "fill": "#1E5A45",
+                                  "cornerRadius": 8,
+                                  "stroke": "$lime",
+                                  "strokeWidth": 1,
+                                  "gap": 8,
+                                  "padding": [
+                                    10,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "LCZwS",
+                                      "name": "Checkbox",
+                                      "width": 16,
+                                      "height": 16,
+                                      "fill": "$lime",
+                                      "cornerRadius": 4,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "xcaai",
+                                          "name": "Tick",
+                                          "width": 12,
+                                          "height": 12,
+                                          "icon": "check",
+                                          "library": "lucide",
+                                          "fill": "$brand"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Apmtw",
+                                      "name": "Chip Label",
+                                      "fill": "#FFFFFF",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Výpis z účtu – kolik platím za pojištění",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "t2W1CG",
+                                  "name": "Chip",
+                                  "width": "fill_container",
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "gap": 8,
+                                  "padding": [
+                                    10,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "i73po",
+                                      "name": "Checkbox",
+                                      "width": 16,
+                                      "height": 16,
+                                      "cornerRadius": 4,
+                                      "stroke": "#5E8A78",
+                                      "strokeWidth": 1.5,
+                                      "justifyContent": "center",
+                                      "alignItems": "center"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "YgBbG",
+                                      "name": "Chip Label",
+                                      "fill": "#FFFFFF",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Penzijní spoření",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "m4zIU",
+                              "name": "Email Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "I0ydY",
+                                  "name": "Email Input",
+                                  "width": "fill_container",
+                                  "height": 44,
+                                  "fill": "#0F3F30",
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "a63N6m",
+                                      "name": "Placeholder",
+                                      "fill": "#7FA594",
+                                      "content": "E-mail, až to spustíme (nepovinné)",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "H6XKBy",
+                                  "name": "Send Interest",
+                                  "height": 44,
+                                  "fill": "$lime",
+                                  "cornerRadius": 8,
+                                  "padding": [
+                                    0,
+                                    18
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "XrvAu",
+                                      "name": "Btn Label",
+                                      "fill": "$brand",
+                                      "content": "Odeslat",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "KuKqi",
+                              "name": "Email Note",
+                              "fill": "#8FB3A2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "E-mail ukládáme odděleně od kontroly a použijeme ho jen pro tuto zprávu.",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Geist",
+                              "fontSize": 12
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pdW2d",
+                          "name": "Share Column",
+                          "width": 280,
+                          "height": 409,
+                          "fill": "#164A39",
+                          "cornerRadius": 10,
+                          "layout": "vertical",
+                          "gap": 16,
+                          "padding": 24,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Kz5gX",
+                              "name": "Col Head",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "MoV7F",
+                                  "name": "Col Num",
+                                  "width": 22,
+                                  "height": 22,
+                                  "fill": "$lime",
+                                  "cornerRadius": 11,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "O5XKjR",
+                                      "name": "Num",
+                                      "fill": "$brand",
+                                      "content": "3",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 11,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "U6d7YS",
+                                  "name": "Col Title",
+                                  "fill": "#FFFFFF",
+                                  "content": "Pošlete to dál",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ossyu",
+                              "name": "Share Desc",
+                              "fill": "$onBrand",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Znáte někoho, kdo má životní pojistku a neví, co kryje?",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Geist",
+                              "fontSize": 14
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MZGui",
+                              "name": "Copy Link",
+                              "width": "fill_container",
+                              "height": 44,
+                              "fill": "#FFFFFF",
+                              "cornerRadius": 8,
+                              "gap": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "mTC75",
+                                  "name": "Link",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "link",
+                                  "library": "lucide",
+                                  "fill": "$brand"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "knqPg",
+                                  "name": "Copy Label",
+                                  "fill": "$brand",
+                                  "content": "Zkopírovat odkaz",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ocCzV",
+                              "name": "Share Buttons",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "VghMq",
+                                  "name": "Share E-mail",
+                                  "width": "fill_container",
+                                  "height": 40,
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "gap": 6,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "UMYDr",
+                                      "name": "Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "mail",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "ZfJ51",
+                                      "name": "Share Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "E-mail",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 13,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "AgHX0",
+                                  "name": "Share Zpráva",
+                                  "width": "fill_container",
+                                  "height": 40,
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "gap": 6,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "y3LIM",
+                                      "name": "Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "message-circle",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Qq4AJ",
+                                      "name": "Share Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "Zpráva",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 13,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "z5ctS",
+                                  "name": "Share Sdílet",
+                                  "width": "fill_container",
+                                  "height": 40,
+                                  "cornerRadius": 8,
+                                  "stroke": "$brandLine",
+                                  "strokeWidth": 1,
+                                  "gap": 6,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "Z2Wht",
+                                      "name": "Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "share-2",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "N6odR",
+                                      "name": "Share Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "Sdílet",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 13,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "a0dQG",
+                              "name": "Share Note",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "eIUop",
+                                  "name": "Lock",
+                                  "width": 12,
+                                  "height": 12,
+                                  "icon": "lock",
+                                  "library": "lucide",
+                                  "fill": "$lime"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "rgHcV",
+                                  "name": "Note Label",
+                                  "fill": "#8FB3A2",
+                                  "content": "Sdílíte jen odkaz, ne svůj výsledek.",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 12
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
