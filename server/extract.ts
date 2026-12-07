@@ -4,7 +4,11 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { ZbyleUdajeSchema, type TypUdaje } from "../src/jadro/uniky";
 import { ContractSchema, type Contract } from "../src/zivotni/schema";
+
+/** Smlouva a k ní kontrola, jestli v textu nezůstal osobní údaj. */
+const VystupSchema = ContractSchema.extend({ zbyleOsobniUdaje: ZbyleUdajeSchema });
 
 export const VYCHOZI_MODEL = "claude-sonnet-5-5";
 
@@ -36,11 +40,14 @@ Pravidla:
 - klesajici je true jen u pojištění, jehož částka se během trvání postupně snižuje. Jednorázové snížení po dosažení určitého věku se nepočítá.
 - Když pojištění invalidity neuvádí stupně, dej invaliditaStupne [3].
 - doba je pojistná doba daného pojištění tak, jak ji smlouva uvádí: počet let ("27 let"), věk ("do 65 let") nebo datum konce ("do 31. 12. 2054"). Když ji smlouva u pojištění neuvádí, dej null.
+- Do zbyleOsobniUdaje zapiš každý osobní údaj fyzické osoby, který v textu zůstal čitelný: jméno (i poradce nebo zprostředkovatele), adresu bydliště, rodné číslo, datum narození, telefon, e-mail, číslo účtu nebo číslo smlouvy. Uveď jen typ a popisek nebo nadpis, u kterého údaj stojí. Samotný údaj ani jeho část nikdy neopisuj. Značky v hranatých závorkách, věk, pohlaví a údaje pojišťovny nebo jiných firem osobní údaje nejsou. Když nic nezbylo, vrať prázdné pole.
 - Tabulky modelového vývoje hodnoty pojištění po letech ignoruj. U pojištění se spořicí nebo investiční složkou je typProduktu "investicni" nebo "kapitalove".`;
 
 export interface Rozpoznani {
   /** null, když model odmítl nebo nevrátil platnou strukturu. */
   contract: Contract | null;
+  /** Osobní údaje, které v textu podle modelu zůstaly: typ a popisek, nikdy hodnota. */
+  udaje: { typ: TypUdaje; popisek: string | null }[];
   model: string;
   vstupniTokeny: number;
   vystupniTokeny: number;
@@ -55,11 +62,13 @@ export async function rozpoznej(text: string, model = VYCHOZI_MODEL): Promise<Ro
       : {}),
     system: SYSTEM,
     messages: [{ role: "user", content: text }],
-    output_config: { effort: "medium", format: betaZodOutputFormat(ContractSchema) },
+    output_config: { effort: "medium", format: betaZodOutputFormat(VystupSchema) },
   });
   const ok = response.stop_reason !== "refusal" && response.parsed_output;
+  const { zbyleOsobniUdaje = [], ...contract } = ok ? response.parsed_output! : ({} as Partial<typeof VystupSchema._output>);
   return {
-    contract: ok ? response.parsed_output : null,
+    contract: ok ? (contract as Contract) : null,
+    udaje: zbyleOsobniUdaje,
     model: response.model,
     vstupniTokeny: response.usage.input_tokens,
     vystupniTokeny: response.usage.output_tokens,

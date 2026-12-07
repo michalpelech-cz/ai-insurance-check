@@ -9,6 +9,7 @@ import { rozpoznej, VYCHOZI_MODEL } from "./extract";
 import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
 import { ulozStatistiku } from "./statistiky";
+import { ulozHlaseni, ulozNalezyModelu } from "./uniky";
 import { ulozKeSchvaleni } from "./uloziste";
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -34,13 +35,17 @@ createServer(async (req, res) => {
     res.writeHead(kod, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify(telo));
   };
-  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika"].includes(req.url ?? "")) {
+  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik"].includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }
 
   try {
     if (req.url === "/api/statistika") {
       const ok = await ulozStatistiku(JSON.parse(await precti(req, 40_000)));
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+    }
+    if (req.url === "/api/unik") {
+      const ok = await ulozHlaseni(JSON.parse(await precti(req, 3000)));
       return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
     }
     if (req.url === "/api/ohlas") {
@@ -65,9 +70,11 @@ createServer(async (req, res) => {
     if (typeof text !== "string" || text.trim().length < 50) {
       return odpovez(400, { chyba: "Chybí text smlouvy." });
     }
-    const { contract } = await rozpoznej(text, MODEL);
+    const { contract, udaje } = await rozpoznej(text, MODEL);
     if (!contract) return odpovez(502, { chyba: "Smlouvu se nepodařilo rozpoznat." });
-    odpovez(200, contract);
+    // Když si model všiml zbylého osobního údaje, uložíme jen typ a popisek a řekneme to uživateli.
+    const zbyleUdaje = await ulozNalezyModelu(udaje, contract.pojistovna, contract.produkt).catch(() => []);
+    odpovez(200, { ...contract, zbyleUdaje });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return odpovez(429, { chyba: "Služba je přetížená, zkuste to za chvíli." });
     if (e instanceof Anthropic.AuthenticationError) return odpovez(500, { chyba: "Server nemá platný API klíč." });

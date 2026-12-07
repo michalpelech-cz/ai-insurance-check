@@ -67,6 +67,29 @@ Jak ověřit, že levnější model čte smlouvy stejně dobře:
 
 Skript pošle text postupně všem třem modelům a u každého vypíše rozdíly proti správnému výsledku, dobu, počet tokenů a odhad ceny. Konkrétní modely lze vyjmenovat za cestami k souborům.
 
+## Učení z chyb anonymizace
+
+Když anonymizace v prohlížeči nějaký osobní údaj přehlédne, dozvíme se o tom ze tří míst.
+Nikdy se neukládá údaj sám, jen jeho typ, tvar (`Aaaa Aaaaaaaa`, `999999/9999`), popisek,
+u kterého stál, a pojišťovna.
+
+1. **Pojistka před odesláním (krok 2).** Po anonymizaci projde text druhá, hrubší kontrola
+   (`podezrelaMista` v `src/jadro/uniky.ts`). Nic nemaže, jen nad textem upozorní, kolik míst
+   stojí za kontrolu, a umí je zvýraznit.
+2. **Uživatel (krok 2).** Po každém použití „Skrýt další údaj“ se aplikace zeptá, co to bylo,
+   a po kliknutí odešle hlášení. Tlačítko „Nahlásit problém“ pošle typ údaje a krátkou poznámku;
+   server z ní odstraní čísla a e-maily.
+3. **AI (krok 3).** Model při čtení smlouvy vrací i seznam osobních údajů, které v textu zůstaly
+   (typ a popisek, ne hodnotu). Server ho uloží a uživateli se v kroku 3 zobrazí upozornění.
+   V tu chvíli už údaj do AI odešel; slouží to k opravě, ne k ochraně té jedné smlouvy.
+
+Hlášení se připisují do `data/uniky/hlaseni.jsonl` (proměnná `UNIKY`). Když je nastavená
+`UNIKY_WEBHOOK` (například příchozí webhook Slacku), přijde o každém hlášení hned zpráva.
+Souhrn podle pojišťovny a typu údaje vypíše `npm run uniky`.
+
+Postup opravy: podle tvaru a popisku napsat vymyšlený řádek, který chybu napodobí, přidat ho
+do `tests/redact.test.ts`, opravit pravidlo v `src/jadro/redact.ts`. Test v sadě zůstává.
+
 ## Anonymní statistiky
 
 V kroku 4 je přepínač „Přispět anonymně do statistik“. Je zapnutý, uživatel ho může vypnout

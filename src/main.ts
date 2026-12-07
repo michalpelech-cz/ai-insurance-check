@@ -4,6 +4,7 @@ import { redact } from "./jadro/redact";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./zivotni/demo";
 import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
 import { krokDotaznik, krokSmlouva, krokVysledek } from "./zivotni/kroky";
+import { TYPY_UDAJU, type TypUdaje } from "./jadro/uniky";
 import { ContractSchema, type Contract } from "./zivotni/schema";
 import { zaznamStatistiky } from "./zivotni/statistika";
 
@@ -21,10 +22,12 @@ interface Stav {
   report: Report | null;
   /** Odeslat anonymní souhrn do statistik? Zapnuto, dokud to uživatel v kroku 4 nevypne. */
   prispet: boolean;
+  /** Typy osobních údajů, kterých si v odeslaném textu všimla AI. */
+  udaje: TypUdaje[];
   /** Souhrn se za jednu smlouvu posílá nejvýš jednou. */
   odeslano: boolean;
 }
-const prazdny = (): Stav => ({ text: null, contract: null, profil: null, report: null, prispet: true, odeslano: false });
+const prazdny = (): Stav => ({ text: null, contract: null, profil: null, report: null, prispet: true, odeslano: false, udaje: [] });
 
 let stav = prazdny();
 let krok = 1;
@@ -110,7 +113,7 @@ function vykresli() {
       odeslat: analyzuj,
     });
   } else if (krok === 3) {
-    krokSmlouva(kam, stav.contract!, () => jdi(4));
+    krokSmlouva(kam, stav.contract!, stav.udaje, () => jdi(4));
   } else if (krok === 4) {
     krokDotaznik(kam, stav.contract!, stav.profil, stav.prispet, (profil, prispet) => {
       stav.profil = profil;
@@ -148,6 +151,7 @@ async function analyzuj() {
     const data = await res.json().catch(() => null);
     if (!res.ok) throw new Error(data?.chyba ?? "Rozpoznání selhalo. Zkuste to prosím znovu.");
     stav.contract = ContractSchema.parse(data);
+    stav.udaje = (Array.isArray(data.zbyleUdaje) ? data.zbyleUdaje : []).filter((x: unknown): x is TypUdaje => typeof x === "string" && x in TYPY_UDAJU);
     stav.profil = null;
     stav.report = null;
     analyzuje = false;

@@ -12,3 +12,6 @@ data/ohlasy/
 
 # Anonymní souhrny kontrol pro statistiky
 data/statistiky/
+
+# Hlášení o chybách anonymizace
+data/uniky/

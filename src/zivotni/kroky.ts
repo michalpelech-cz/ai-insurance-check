@@ -4,6 +4,7 @@ import { evaluate, type AdultProfile, type Finding, type Profile, type Report, t
 import { MAX_ZNAKU_PODMINEK, naZaznam, PodminkySchema, typySmlouvy, vypadaJakoSmlouva } from "./podminky";
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
+import { TYPY_UDAJU, type TypUdaje } from "../jadro/uniky";
 import { rozdelRozpocet, souhrn } from "./souhrn";
 import { zaznamStatistiky } from "./statistika";
 
@@ -63,7 +64,7 @@ function nesjednana(o: Person): string[] {
   return chybi;
 }
 
-export function krokSmlouva(kam: HTMLElement, c: Contract, pokracovat: () => void) {
+export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], pokracovat: () => void) {
   let upravy = false;
 
   const radek = (p: Coverage, i: number, j: number) => {
@@ -108,9 +109,20 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, pokracovat: () => voi
                 }</p>`
               : ""
           }
-          <p class="note">AI vidělo jen parametry smlouvy, bez jmen a rodných čísel.${
-            maDite ? " Děti zatím jen vypisujeme, hodnotíme dospělé." : ""
-          }</p>
+          ${
+            udaje.length
+              ? `<p class="leak-note" role="status">${ikona("circle-alert", 18)}<span>${t(
+                  `V odeslaném textu si AI všimla údaje, který anonymizace přehlédla (${udaje.map((u) => TYPY_UDAJU[u].toLowerCase()).join(", ")}). Do výsledku se nedostal a neuložili jsme ho. Zapsali jsme si jen, o jaký typ údaje šlo a kde ve smlouvě stál, abychom to opravili.`,
+                )}</span></p>`
+              : ""
+          }
+          ${
+            udaje.length && !maDite
+              ? ""
+              : `<p class="note">${udaje.length ? "" : "AI vidělo jen parametry smlouvy, bez jmen a rodných čísel."}${
+                  maDite ? " Děti zatím jen vypisujeme, hodnotíme dospělé." : ""
+                }</p>`
+          }
           <div class="step-actions-col">
             <button type="button" class="btn primary full" id="pokracovat">Údaje sedí, pokračovat${ikona("arrow-right")}</button>
             <button type="button" class="btn secondary full" id="opravit">${
