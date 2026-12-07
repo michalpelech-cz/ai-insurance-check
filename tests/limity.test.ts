@@ -26,3 +26,19 @@ describe("limit požadavků", () => {
     expect(povol(req("4.4.4.4"), "drobne", 100).ok).toBe(false);
   });
 });
+
+describe("adresa za proxy", () => {
+  it("bere adresu od konce hlavičky, podvržený začátek ignoruje", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    process.env.ZA_PROXY = "1";
+    const { povol: zaProxy } = await import("../server/limity");
+    delete process.env.ZA_PROXY;
+    const pozadavek = (xff: string) =>
+      ({ headers: { "x-forwarded-for": xff }, socket: { remoteAddress: "10.0.0.1" } }) as unknown as IncomingMessage;
+    // Útočník střídá vymyšlené adresy na začátku, proxy vždy připíše tu skutečnou.
+    for (let i = 0; i < 3; i++) expect(zaProxy(pozadavek(`9.9.9.${i}, 5.5.5.5`), "extract", i).ok).toBe(true);
+    expect(zaProxy(pozadavek("9.9.9.99, 5.5.5.5"), "extract", 10).ok).toBe(false);
+    expect(zaProxy(pozadavek("6.6.6.6"), "extract", 10).ok).toBe(true);
+  });
+});

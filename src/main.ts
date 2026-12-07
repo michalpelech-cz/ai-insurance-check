@@ -155,7 +155,7 @@ async function analyzuj() {
     const data = await res.json().catch(() => null);
     if (!res.ok) throw new Error(data?.chyba ?? "Rozpoznání selhalo. Zkuste to prosím znovu.");
     stav.contract = ContractSchema.parse(data);
-    stav.udaje = (Array.isArray(data.zbyleUdaje) ? data.zbyleUdaje : []).filter((x: unknown): x is TypUdaje => typeof x === "string" && x in TYPY_UDAJU);
+    stav.udaje = (Array.isArray(data.zbyleUdaje) ? data.zbyleUdaje : []).filter((x: unknown): x is TypUdaje => typeof x === "string" && Object.hasOwn(TYPY_UDAJU, x));
     stav.profil = null;
     stav.report = null;
     analyzuje = false;

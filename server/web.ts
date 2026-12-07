@@ -5,7 +5,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import type { ServerResponse } from "node:http";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 
 const KOREN = resolve("dist");
 const TYPY: Record<string, string> = {
@@ -23,14 +23,36 @@ const TYPY: Record<string, string> = {
   ".xml": "application/xml; charset=utf-8",
 };
 
+/** Stránka smí načítat a kam posílat data jen z vlastní adresy; cizí skripty prohlížeč nespustí. */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 export const maWeb = () => existsSync(join(KOREN, "index.html"));
 
 export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
-  let rel = decodeURIComponent(cesta.split("?")[0]);
+  let rel: string;
+  try {
+    rel = decodeURIComponent(cesta.split("?")[0]);
+  } catch {
+    // Vadně zakódovaná adresa.
+    res.writeHead(400, { "content-type": "text/plain; charset=utf-8" }).end("Neplatná adresa.");
+    return;
+  }
   // Kroky kontroly jsou jedna stránka; adresu /kontrola obslouží index.html.
   if (rel === "/" || rel === "/kontrola") rel = "/index.html";
   const soubor = normalize(join(KOREN, rel));
-  if (!soubor.startsWith(KOREN)) {
+  if (!soubor.startsWith(KOREN + sep) || rel.includes("\0")) {
     res.writeHead(403).end();
     return;
   }
@@ -43,6 +65,9 @@ export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
       "x-content-type-options": "nosniff",
       "referrer-policy": "no-referrer",
       "x-frame-options": "DENY",
+      "strict-transport-security": "max-age=31536000",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+      ...(soubor.endsWith(".html") ? { "content-security-policy": CSP } : {}),
     });
     res.end(obsah);
   } catch {

@@ -17,16 +17,23 @@ const LIMITY: Record<Druh, [hodina: number, den: number]> = {
 };
 /** Nejvýš tolik volání modelu denně za všechny uživatele dohromady. */
 const DENNI_STROP = Number(process.env.DENNI_STROP ?? 300);
-/** Za reverzní proxy (hosting, Cloudflare) je skutečná adresa v hlavičce; bez proxy se jí nesmí věřit. */
-const ZA_PROXY = process.env.ZA_PROXY === "1";
+/**
+ * Počet důvěryhodných proxy před serverem (1 = jen hosting, 2 = Cloudflare a hosting).
+ * Každá proxy připíše na konec hlavičky X-Forwarded-For adresu, od které požadavek dostala;
+ * začátek hlavičky si může vymyslet odesílatel, proto se adresa bere od konce.
+ */
+const ZA_PROXY = Math.max(0, Math.floor(Number(process.env.ZA_PROXY ?? 0)) || 0);
 
 const casy = new Map<string, number[]>();
 let volaniModelu: number[] = [];
 
 function adresa(req: IncomingMessage): string {
   const hlavicka = req.headers["x-forwarded-for"];
-  const prvni = (Array.isArray(hlavicka) ? hlavicka[0] : hlavicka)?.split(",")[0].trim();
-  return (ZA_PROXY && prvni) || req.socket.remoteAddress || "?";
+  const retez = (Array.isArray(hlavicka) ? hlavicka.join(",") : (hlavicka ?? ""))
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
+  return (ZA_PROXY > 0 && retez[retez.length - ZA_PROXY]) || req.socket.remoteAddress || "?";
 }
 
 export type Verdikt = { ok: true } | { ok: false; kod: 429 | 503; chyba: string };

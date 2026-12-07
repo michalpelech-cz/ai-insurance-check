@@ -27,26 +27,53 @@ function precti(req: import("node:http").IncomingMessage, limit = MAX_BODY): Pro
     let data = "";
     req.on("data", (c) => {
       data += c;
-      if (data.length > limit) reject(new Error("too_large"));
+      if (data.length > limit) {
+        // Zbytek příliš velkého těla se už nečte, aby nezabíral paměť.
+        req.removeAllListeners("data");
+        req.resume();
+        reject(new Error("too_large"));
+      }
     });
     req.on("end", () => resolve(data));
     req.on("error", reject);
   });
 }
 
-createServer(async (req, res) => {
+const CESTY = ["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik", "/api/krok"];
+
+createServer((req, res) => {
+  // Žádná chyba při obsluze nesmí shodit celý server.
+  obsluz(req, res).catch((e) => {
+    nahlasChybu(e, req.url?.split("?")[0] ?? "");
+    if (!res.headersSent) res.writeHead(500, { "content-type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ chyba: "Chyba serveru." }));
+  });
+}).listen(PORT, () => console.log(`API běží na http://localhost:${PORT}, model ${MODEL}`));
+
+async function obsluz(req: import("node:http").IncomingMessage, res: import("node:http").ServerResponse) {
   const odpovez = (kod: number, telo: unknown) => {
-    res.writeHead(kod, { "content-type": "application/json; charset=utf-8" });
+    res.writeHead(kod, {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    });
     res.end(JSON.stringify(telo));
   };
   if (req.method === "GET" && !req.url?.startsWith("/api/") && maWeb()) return vydej(req.url ?? "/", res);
-  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik", "/api/krok"].includes(req.url ?? "")) {
+  if (req.method !== "POST" || !CESTY.includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }
+  // Jen JSON: cizí stránka tak nemůže požadavek poslat prostým formulářem z prohlížeče návštěvníka.
+  if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) return odpovez(415, { chyba: "Neplatný požadavek." });
 
   const druh = req.url === "/api/extract" ? "extract" : req.url === "/api/podminky" ? "podminky" : "drobne";
-  const limit = povol(req, druh);
-  if (!limit.ok) return odpovez(limit.kod, { chyba: limit.chyba });
+  /** Započítá požadavek do limitů; u volání modelu až po kontrole vstupu, aby nesmysly nevyčerpaly denní strop. */
+  const prekrocen = () => {
+    const limit = povol(req, druh);
+    if (!limit.ok) odpovez(limit.kod, { chyba: limit.chyba });
+    return !limit.ok;
+  };
+  if (druh === "drobne" && prekrocen()) return;
 
   try {
     if (req.url === "/api/krok") {
@@ -74,6 +101,7 @@ createServer(async (req, res) => {
       const platne = (Array.isArray(typy) ? typy : []).filter((t): t is TypSekce =>
         (TYPY_SEKCI as readonly unknown[]).includes(t),
       );
+      if (prekrocen()) return;
       const podminky = await prectiPodminky(text, platne, MODEL);
       if (!podminky) return odpovez(502, { chyba: "Podmínky se nepodařilo přečíst." });
       if (podminky.jsouToPodminky) await ulozKeSchvaleni(podminky, text);
@@ -83,6 +111,7 @@ createServer(async (req, res) => {
     if (typeof text !== "string" || text.trim().length < 50) {
       return odpovez(400, { chyba: "Chybí text smlouvy." });
     }
+    if (prekrocen()) return;
     const { contract, udaje } = await rozpoznej(text, MODEL);
     if (!contract) return odpovez(502, { chyba: "Smlouvu se nepodařilo rozpoznat." });
     // Když si model všiml zbylého osobního údaje, uložíme jen typ a popisek a řekneme to uživateli.
@@ -98,4 +127,4 @@ createServer(async (req, res) => {
     const zprava = e instanceof Error && e.message === "too_large" ? "Text je příliš dlouhý." : "Neplatný požadavek.";
     odpovez(400, { chyba: zprava });
   }
-}).listen(PORT, () => console.log(`API běží na http://localhost:${PORT}, model ${MODEL}`));
+}

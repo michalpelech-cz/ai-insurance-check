@@ -20,7 +20,7 @@ export async function ulozOhlas(telo: unknown): Promise<boolean> {
     return true;
   }
   if (t.typ === "zajem") {
-    const temata = (Array.isArray(t.temata) ? t.temata : []).filter((x): x is Tema => typeof x === "string" && x in TEMATA);
+    const temata = (Array.isArray(t.temata) ? t.temata : []).filter((x): x is Tema => typeof x === "string" && Object.hasOwn(TEMATA, x));
     const email = typeof t.email === "string" && jeEmail(t.email.trim()) ? t.email.trim() : null;
     if (!temata.length && !email) return false;
     if (temata.length) await pripis("zajem", { temata });
