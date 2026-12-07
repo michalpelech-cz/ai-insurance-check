@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-07T15:39:25.146Z",
+        "reason": "design decision: kontrola-pojisteni.pen brief specifies Geist Mono for contract/data text; implemented per design"
+      }
+    ]
+  }
+}
