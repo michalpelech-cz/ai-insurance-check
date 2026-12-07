@@ -5,7 +5,9 @@
 import { createServer } from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
 import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/podminky";
+import { nahlasChybu } from "./chyby";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
+import { povol } from "./limity";
 import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
 import { ulozStatistiku } from "./statistiky";
@@ -38,6 +40,10 @@ createServer(async (req, res) => {
   if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik"].includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }
+
+  const druh = req.url === "/api/extract" ? "extract" : req.url === "/api/podminky" ? "podminky" : "drobne";
+  const limit = povol(req, druh);
+  if (!limit.ok) return odpovez(limit.kod, { chyba: limit.chyba });
 
   try {
     if (req.url === "/api/statistika") {
@@ -76,6 +82,9 @@ createServer(async (req, res) => {
     const zbyleUdaje = await ulozNalezyModelu(udaje, contract.pojistovna, contract.produkt).catch(() => []);
     odpovez(200, { ...contract, zbyleUdaje });
   } catch (e) {
+    // Chyby vstupu od uživatele nehlásíme; všechno ostatní ano (bez těla požadavku).
+    const vstup = e instanceof SyntaxError || (e instanceof Error && e.message === "too_large");
+    if (!vstup) nahlasChybu(e, req.url ?? "");
     if (e instanceof Anthropic.RateLimitError) return odpovez(429, { chyba: "Služba je přetížená, zkuste to za chvíli." });
     if (e instanceof Anthropic.AuthenticationError) return odpovez(500, { chyba: "Server nemá platný API klíč." });
     if (e instanceof Anthropic.APIError) return odpovez(502, { chyba: "Rozpoznání selhalo." });

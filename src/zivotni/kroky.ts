@@ -120,7 +120,7 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
             udaje.length && !maDite
               ? ""
               : `<p class="note">${udaje.length ? "" : "AI vidělo jen parametry smlouvy, bez jmen a rodných čísel."}${
-                  maDite ? " Děti zatím jen vypisujeme, hodnotíme dospělé." : ""
+                  maDite ? " U dětí hodnotíme jen závažná onemocnění a trvalé následky úrazu." : ""
                 }</p>`
           }
           <div class="step-actions-col">
@@ -579,6 +579,9 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         <div class="panel"><h2>Z čeho hodnocení vychází</h2><ul>${report.predpoklady.map((p) => `<li>${t(p)}</li>`).join("")}</ul></div>
         ${podminkyHtml(c)}
       </div>
+      <p class="disclaimer">${ikona("circle-alert", 18)}<span>${t(
+        "Orientační výpočet, ne finanční poradenství ani doporučení ke konkrétní smlouvě. Vychází jen z údajů ve smlouvě a z vašich odpovědí; nezná váš zdravotní stav, další smlouvy ani přesné znění pojistných podmínek. Uvedené ceny jsou odhad. Než smlouvu změníte nebo zrušíte, poraďte se s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.",
+      )}</span></p>
       <div class="step-actions">
         <span>Smlouva a odpovědi se smažou po zavření okna.</span>
         <button type="button" class="btn secondary" id="dalsi">Zkontrolovat další smlouvu${ikona("rotate-ccw")}</button>

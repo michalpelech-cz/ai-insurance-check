@@ -40,6 +40,7 @@ function statickaStranka(): Plugin {
 
 export default defineConfig({
   plugins: [statickaStranka()],
+  build: { rollupOptions: { input: ["index.html", "soukromi.html"] } },
   server: {
     proxy: { "/api": "http://localhost:8787" },
   },

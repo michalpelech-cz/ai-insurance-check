@@ -44,9 +44,30 @@ npm test
 
 Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlouva.
 
+## Ochrana proti zneužití a hlášení chyb
+
+- `server/limity.ts` omezuje počet požadavků z jedné adresy (výchozí: 6 smluv za hodinu a 15 za den,
+  pojistné podmínky 3 za hodinu) a drží denní strop volání modelu za celý server (výchozí 300).
+  Hodnoty jdou změnit proměnnými `LIMIT_SMLUV_HODINA`, `LIMIT_SMLUV_DEN` a `DENNI_STROP`.
+  Adresy jsou jen v paměti, nikam se nezapisují.
+- Když server běží za proxy hostingu, je potřeba nastavit `ZA_PROXY=1`, jinak by všichni uživatelé
+  sdíleli jeden limit.
+- Vedle toho nastavte měsíční limit útraty přímo v Claude Console; to je jediná pojistka, kterou
+  nejde obejít chybou v našem kódu.
+- S proměnnou `SENTRY_DSN` server hlásí chyby do Sentry (`server/chyby.ts`). Posílá se jen chyba,
+  bez těla požadavku, hlaviček a adresy uživatele.
+
+## Odložené úkoly
+
+- Webhook pro hlášení úniků do Slacku: kód je hotový, stačí vytvořit příchozí webhook a nastavit `UNIKY_WEBHOOK`.
+- Čtení fotek a skenů smluv (OCR v prohlížeči).
+- Skutečné PDF reportu ke stažení místo tisku z prohlížeče.
+- Trvalé úložiště místo souborů v `data/`, pokud hosting nebude mít trvalý disk.
+- Stránku `soukromi.html` a odpovědi v častých otázkách projít s právníkem před veřejným spuštěním.
+
 ## Co tato verze neumí
 
-- Nečte naskenované smlouvy.
+- Nečte naskenované smlouvy ani fotky.
 - Výluky a omezení z pojistných podmínek ukazuje jen u produktů v `data/produkty` (zatím Generali Bel Mondo 20, verze 0006). U ostatních hodnotí jen výši a strukturu krytí.
 - Neporovnává ceny s jinými pojišťovnami.
 
