@@ -46,6 +46,12 @@ const CITLIVE_POPISKY = [
 const POPISEK_JMENA = /jm[ée]no|p[řr][íi]jmen[íi]|obchodn[íi] firma/i;
 /** Řádek typu "1. pojištěná osoba   Jan Novák": jméno se nahradí, řádek zůstane. */
 const POPISEK_OSOBY = /^\s*\d+\.\s*poji[šs]t[ěe]n[áaýy] osoba/i;
+/**
+ * Řádek typu "Pojistník: Jan Novák, nar. …" nebo "Pojištěný č. 1: Jan Novák".
+ * Jméno za dvojtečkou se nahradí značkou všude v dokumentu, řádek zůstane.
+ */
+const ROLE_OSOBY =
+  /^\s*(?:pojistn[íi]k|poji[šs]t[ěe]n[áaýy](?: osoba)?|opr[áa]vn[ěe]n[áa] osoba|obmy[šs]len[áaýy](?: osoba)?|z[áa]konn[ýy] z[áa]stupce|pl[áa]tce)(?:\s*(?:[čc]\.)?\s*\d+)?\s*:\s*(.+)$/iu;
 const DATUM_NAROZENI = /datum narozen[íi]/i;
 /** Samotný rok narození se nahradí věkem, aby ho model nepočítal k datu dokumentu. */
 const ROK_NAROZENI = /rok narozen[íi]:?\s*((?:19|20)\d{2})\b/gi;
@@ -107,6 +113,18 @@ function jmenoZRadku(radek: string): string | null {
   return jeJmeno ? sloupce[1] : null;
 }
 
+/** Jméno za popiskem role: dvě až čtyři slova s velkým písmenem před čárkou nebo mezerou ve sloupcích. */
+function jmenoZaRoli(radek: string): string | null {
+  const m = radek.match(ROLE_OSOBY);
+  if (!m) return null;
+  const kandidat = m[1].split(/,|\s{2,}|\(/)[0].trim();
+  const slova = kandidat.split(/\s+/).filter(Boolean);
+  const tituly = /^(ing|mgr|bc|mudr|judr|rndr|phdr|paeddr|mvdr|doc|prof|ph\.?d|csc|mba|dis)\.?$/i;
+  const jmena = slova.filter((x) => !tituly.test(x));
+  if (jmena.length < 2 || jmena.length > 4) return null;
+  return jmena.every((x) => /^\p{Lu}[\p{L}'-]+$/u.test(x)) ? jmena.join(" ") : null;
+}
+
 export function redact(vstup: string, dnes: Date = new Date()): RedactionResult {
   const odstraneno: Record<string, number> = {};
   const pricti = (druh: string, n = 1) => {
@@ -129,8 +147,9 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
   const celaJmena: string[] = [];
   const casti = new Set<string>();
   for (const r of radky) {
-    if (!POPISEK_JMENA.test(r) && !POPISEK_OSOBY.test(r)) continue;
-    const jmeno = jmenoZRadku(r);
+    const zaRoli = jmenoZaRoli(r);
+    if (!zaRoli && !POPISEK_JMENA.test(r) && !POPISEK_OSOBY.test(r)) continue;
+    const jmeno = zaRoli ?? jmenoZRadku(r);
     if (!jmeno) continue;
     if (!celaJmena.includes(jmeno)) celaJmena.push(jmeno);
     for (const slovo of jmeno.split(/[\s,]+/)) {
@@ -139,7 +158,14 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
     }
   }
   const hranice = (vzor: string) => new RegExp(`(?<![\\p{L}])(${vzor})(?![\\p{L}])`, "giu");
-  const castiRe = casti.size ? hranice([...casti].map(escapeRegExp).join("|")) : null;
+  // Příjmení se v textu objevují i skloňovaná ("pro Novákovou", "s Novákem").
+  const sTvary = (cast: string) =>
+    /ová$/.test(cast)
+      ? `${escapeRegExp(cast.slice(0, -1))}(?:á|é|ou)`
+      : cast.length >= 5
+        ? `${escapeRegExp(cast)}(?:ovi|em|ou|a|u|e)?`
+        : escapeRegExp(cast);
+  const castiRe = casti.size ? hranice([...casti].map(sTvary).join("|")) : null;
   const maRodnaCisla = radky.some((r) => {
     const m = r.match(RC);
     return !!m && vekZRodnehoCisla(+m[1], +m[2], +m[3], m[4].length, dnes) !== null;
@@ -186,7 +212,7 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
     const info = rc && vekZRodnehoCisla(+rc[1], +rc[2], +rc[3], rc[4].length, dnes);
     if (info) {
       pricti("rodná čísla");
-      if (/rodn/i.test(r)) vystup.push(`[Osoba: ${info.pohlavi}, věk ${info.vek} let]`);
+      if (/rodn|r\.\s?[čc]\./i.test(r)) vystup.push(`[Osoba: ${info.pohlavi}, věk ${info.vek} let]`);
       continue;
     }
     if (DATUM_NAROZENI.test(r)) {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/demo";
-import { evaluate } from "../src/evaluate";
-import { souhrn } from "../src/souhrn";
+import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/zivotni/demo";
+import { evaluate } from "../src/zivotni/evaluate";
+import { souhrn } from "../src/zivotni/souhrn";
 
 const report = evaluate(DEMO_CONTRACT, DEMO_PROFILE);
 const s = souhrn(report, DEMO_CONTRACT.pojistneMesicne);
@@ -46,7 +46,7 @@ describe("souhrn", () => {
   });
 });
 
-import { rozdelRozpocet } from "../src/souhrn";
+import { rozdelRozpocet } from "../src/zivotni/souhrn";
 
 describe("rozdelRozpocet", () => {
   it("nepřekročí částku, která je k dispozici", () => {

@@ -7,8 +7,8 @@
  * druhý zkontrolovaný správný výsledek (tlačítko "Stáhnout jako JSON" v kroku 3).
  */
 import { readFileSync } from "node:fs";
-import { porovnej } from "../src/porovnani";
-import { nactiSmlouvu } from "../src/schema";
+import { porovnej } from "../src/zivotni/porovnani";
+import { nactiSmlouvu } from "../src/zivotni/schema";
 import { rozpoznej } from "../server/extract";
 
 /** Ceny v USD za milion tokenů (vstup, výstup), stav k listopadu 2026. */

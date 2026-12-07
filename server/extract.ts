@@ -4,7 +4,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { ContractSchema, type Contract } from "../src/schema";
+import { ContractSchema, type Contract } from "../src/zivotni/schema";
 
 export const VYCHOZI_MODEL = "claude-sonnet-5-5";
 
@@ -35,6 +35,7 @@ Pravidla:
 - Když smlouva neuvádí datum konce pojištění, ale uvádí počátek a pojistné doby v letech, dopočítej konecPojisteni jako počátek plus nejdelší pojistná doba mínus jeden den. Jinak je konecPojisteni null.
 - klesajici je true jen u pojištění, jehož částka se během trvání postupně snižuje. Jednorázové snížení po dosažení určitého věku se nepočítá.
 - Když pojištění invalidity neuvádí stupně, dej invaliditaStupne [3].
+- doba je pojistná doba daného pojištění tak, jak ji smlouva uvádí: počet let ("27 let"), věk ("do 65 let") nebo datum konce ("do 31. 12. 2054"). Když ji smlouva u pojištění neuvádí, dej null.
 - Tabulky modelového vývoje hodnoty pojištění po letech ignoruj. U pojištění se spořicí nebo investiční složkou je typProduktu "investicni" nebo "kapitalove".`;
 
 export interface Rozpoznani {

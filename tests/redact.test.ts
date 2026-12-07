@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { redact, vekZRodnehoCisla } from "../src/redact";
+import { redact, vekZRodnehoCisla } from "../src/jadro/redact";
 
 const SMLOUVA = `POJISTNÁ SMLOUVA Rizikové životní pojištění
 Číslo pojistné smlouvy 1234567890
@@ -148,3 +148,30 @@ describe("data narození mimo hlavičku", () => {
   });
 });
 
+
+describe("jména za popiskem role", () => {
+  const text = [
+    "POJISTNÁ SMLOUVA",
+    "Pojistník: Jana Nováková, nar. 12. 4. 1986, r. č. 865412/0123",
+    "Pojištěný č. 1: Jana Nováková   Vstupní věk: 38 let",
+    "Pojištěný 2: Ing. Petr Svoboda",
+    "Pojištění pro případ smrti    2 016 669 Kč",
+    "Invalidita III. stupně    766 669 Kč",
+    "Kontaktní osoba pro Novákovou je uvedena výše.",
+    "Oprávněná osoba: Marie Nováková",
+  ].join("\n");
+  const { text: out } = redact(text, new Date(2026, 11, 7));
+
+  it("nahradí jména značkami a nenechá je nikde v textu", () => {
+    expect(out).not.toMatch(/Nováková|Novákovou|Jana|Svoboda|Petr|Marie/);
+    expect(out).toContain("Pojištěný č. 1: [OSOBA 1]");
+    expect(out).toContain("Pojištěný 2: Ing. [OSOBA 2]");
+  });
+  it("z řádku s rodným číslem nechá jen věk a pohlaví", () => {
+    expect(out).toContain("[Osoba: žena, věk 40 let]");
+    expect(out).not.toMatch(/865412|1986/);
+  });
+  it("ponechá údaje o pojištění", () => {
+    expect(out).toContain("2 016 669 Kč");
+  });
+});

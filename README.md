@@ -4,12 +4,19 @@ Webová aplikace, která vyhodnotí smlouvu životního pojištění podle situa
 
 ## Jak to funguje
 
-1. Uživatel nahraje PDF smlouvy. Text se z něj vytáhne v prohlížeči (`src/pdf.ts`).
-2. V prohlížeči se odstraní osobní údaje (`src/redact.ts`). Z rodného čísla zůstane jen věk a pohlaví.
+1. Uživatel nahraje PDF smlouvy. Text se z něj vytáhne v prohlížeči (`src/jadro/pdf.ts`).
+2. V prohlížeči se odstraní osobní údaje (`src/jadro/redact.ts`). Z rodného čísla zůstane jen věk a pohlaví.
 3. Uživatel vidí text, který se má odeslat, a může ho upravit.
-4. Anonymizovaný text jde na `/api/extract` (`server/index.ts`), kde ho model převede do struktury `src/schema.ts`.
+4. Anonymizovaný text jde na `/api/extract` (`server/index.ts`), kde ho model převede do struktury `src/zivotni/schema.ts`.
 5. Uživatel zkontroluje rozpoznané částky a vyplní krátký dotazník.
-6. Vyhodnocení (`src/evaluate.ts`) proběhne v prohlížeči. Dotazník se nikam neodesílá.
+6. Vyhodnocení (`src/zivotni/evaluate.ts`) proběhne v prohlížeči. Dotazník se nikam neodesílá.
+
+## Uspořádání kódu
+
+- `src/jadro/` je společné pro každý typ dokumentu: čtení PDF, anonymizace, náhled odesílaného textu, pomocné funkce.
+- `src/zivotni/` je modul životního pojištění: struktura smlouvy, otázky, pravidla hodnocení a obrazovky kroků 3–5.
+- `index.html` je statická homepage (obsah pro vyhledávače) a kostra kroků; `src/main.ts` přepíná kroky přes History API a drží stav jen v paměti stránky.
+- Vzhled vychází z `design/kontrola-pojisteni.pen`.
 
 ## Spuštění
 
@@ -31,7 +38,7 @@ Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlo
 
 ## Údržba
 
-Parametry státních dávek v `src/params.ts` platí pro rok 2026 a je potřeba je jednou ročně aktualizovat.
+Parametry státních dávek v `src/zivotni/params.ts` platí pro rok 2026 a je potřeba je jednou ročně aktualizovat.
 
 ## Volba modelu a porovnání modelů
 

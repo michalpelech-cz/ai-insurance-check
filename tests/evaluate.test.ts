@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/demo";
-import { nactiSmlouvu } from "../src/schema";
-import { evaluate, invalidniDuchod, kapitalizace } from "../src/evaluate";
+import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/zivotni/demo";
+import { nactiSmlouvu } from "../src/zivotni/schema";
+import { evaluate, invalidniDuchod, kapitalizace } from "../src/zivotni/evaluate";
 
 const najdi = (osoba: string, riziko: string, profile = DEMO_PROFILE) => {
   const n = evaluate(DEMO_CONTRACT, profile).nalezy.find((x) => x.osoba === osoba && x.riziko === riziko);

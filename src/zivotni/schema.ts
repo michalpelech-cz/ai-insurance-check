@@ -26,6 +26,10 @@ export const CoverageSchema = z.object({
     .array(z.number())
     .describe("Stupně invalidity, při kterých pojištění plní: podmnožina [1,2,3]; jinak []"),
   pojistneMesicne: z.number().nullable().describe("Měsíční pojistné za toto pojištění po slevě v Kč"),
+  doba: z
+    .string()
+    .nullable()
+    .describe("Pojistná doba tohoto pojištění krátce podle smlouvy, např. '27 let', 'do 65 let' nebo 'do 31. 12. 2054'; null když ji smlouva neuvádí"),
 });
 
 export const PersonSchema = z.object({
@@ -55,10 +59,16 @@ export type Contract = z.infer<typeof ContractSchema>;
  * neexistovala, doplní hodnotou null.
  */
 export function nactiSmlouvu(data: unknown): Contract {
-  const d = structuredClone(data) as { pocatekPojisteni?: unknown; osoby?: { pojisteni?: { rocniPokles?: unknown }[] }[] };
+  const d = structuredClone(data) as {
+    pocatekPojisteni?: unknown;
+    osoby?: { pojisteni?: { rocniPokles?: unknown; doba?: unknown }[] }[];
+  };
   if (d && typeof d === "object") {
     d.pocatekPojisteni ??= null;
-    for (const o of d.osoby ?? []) for (const c of o.pojisteni ?? []) c.rocniPokles ??= null;
+    for (const o of d.osoby ?? []) for (const c of o.pojisteni ?? []) {
+      c.rocniPokles ??= null;
+      c.doba ??= null;
+    }
   }
   return ContractSchema.parse(d);
 }

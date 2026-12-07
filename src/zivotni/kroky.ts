@@ -1,0 +1,492 @@
+import { $, cislo, esc, ikona, kc, stahni, t, tisice } from "../jadro/dom";
+import { evaluate, type AdultProfile, type Finding, type Profile, type Report, type StatusPrijmu } from "./evaluate";
+import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
+import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
+import { rozdelRozpocet, souhrn } from "./souhrn";
+
+const DATABAZE = Object.values(
+  import.meta.glob<ProductRecord>("../../data/produkty/*.json", { eager: true, import: "default" }),
+);
+
+const kdoJe = (o: Person) => `${o.role === "dite" ? "dítě" : "dospělý"}${o.vek !== null ? `, ${o.vek} let` : ""}`;
+
+// ---------- Krok 3: přehled plnění ----------
+
+const TYPY: Record<Coverage["typ"], string> = {
+  smrt: "smrt",
+  invalidita: "invalidita",
+  zavazna_onemocneni: "závažná onemocnění",
+  pracovni_neschopnost: "pracovní neschopnost",
+  trvale_nasledky: "trvalé následky úrazu",
+  denni_odskodne: "denní odškodné",
+  hospitalizace: "hospitalizace",
+  jine: "nehodnotí se",
+};
+const FORMA: Record<Coverage["jednotka"], string> = {
+  jednorazove: "jednorázově",
+  denni: "denní dávka",
+  mesicni: "měsíční renta",
+};
+const JEDNOTKA: Record<Coverage["jednotka"], string> = { jednorazove: "Kč", denni: "Kč / den", mesicni: "Kč / měsíc" };
+
+/** Jak pojištění vstupuje do hodnocení; uživatel podle toho pozná špatné zařazení. */
+function kryti(p: Coverage): string {
+  const casti: string[] = [];
+  if (p.kryjeSmrt) casti.push("smrt");
+  if (p.invaliditaStupne.length) {
+    casti.push(`invalidita ${p.invaliditaStupne.map((x) => ["I.", "II.", "III."][x - 1]).join(", ")} st.`);
+  }
+  return casti.length ? casti.join(" + ") : TYPY[p.typ];
+}
+
+function klesani(p: Coverage, pocatek: string | null): string {
+  if (!p.klesajici) return "";
+  if (!p.rocniPokles) return "klesající částka";
+  const dnes = aktualniCastka(p, pocatek, new Date());
+  return `klesá o ${kc(p.rocniPokles)} ročně${dnes !== p.castka ? `, dnes ${kc(dnes)}` : ""}`;
+}
+
+/** Hlavní rizika, která dospělý ve smlouvě nemá vůbec. */
+function nesjednana(o: Person): string[] {
+  if (o.role !== "dospely") return [];
+  const ma = (test: (p: Coverage) => boolean) => o.pojisteni.some(test);
+  const chybi: string[] = [];
+  if (!ma((p) => p.kryjeSmrt)) chybi.push("Smrt");
+  for (const s of [3, 2, 1]) {
+    if (!ma((p) => p.invaliditaStupne.includes(s))) chybi.push(`Invalidita ${["I.", "II.", "III."][s - 1]} stupně`);
+  }
+  if (!ma((p) => p.typ === "zavazna_onemocneni")) chybi.push("Závažná onemocnění");
+  if (!ma((p) => p.typ === "pracovni_neschopnost")) chybi.push("Pracovní neschopnost");
+  return chybi;
+}
+
+export function krokSmlouva(kam: HTMLElement, c: Contract, pokracovat: () => void) {
+  let upravy = false;
+
+  const radek = (p: Coverage, i: number, j: number) => {
+    // Zařazení ukazujeme jen tam, kde není zřejmé z názvu pojištění.
+    const zarazeni = kryti(p);
+    const pod = [p.nazev.toLowerCase().startsWith(zarazeni) ? "" : zarazeni, klesani(p, c.pocatekPojisteni)]
+      .filter(Boolean)
+      .join(" · ");
+    const vstup = (pole: string, hodnota: number | null, popis: string) =>
+      `<input type="text" inputmode="numeric" data-o="${i}" data-p="${j}" data-pole="${pole}" value="${tisice(hodnota)}" aria-label="${esc(popis)}: ${esc(p.nazev)}" />`;
+    return `<div class="ct-row">
+      <div><span class="ct-name">${t(p.nazev)}</span><span class="ct-sub">${esc(pod)}</span></div>
+      <div data-th="Pojistná částka" class="${upravy ? "cell-input" : ""}">${
+        upravy ? vstup("castka", p.castka, "Pojistná částka") : `<span class="ct-amount">${kc(p.castka, JEDNOTKA[p.jednotka])}</span>`
+      }</div>
+      <div data-th="Doba">${p.doba ? t(p.doba) : "—"}</div>
+      <div data-th="Forma plnění">${FORMA[p.jednotka]}</div>
+      <div data-th="Pojistné" class="${upravy ? "cell-input" : ""}">${
+        upravy
+          ? vstup("pojistneMesicne", p.pojistneMesicne, "Měsíční pojistné")
+          : p.pojistneMesicne !== null
+            ? `${kc(p.pojistneMesicne)}`
+            : "—"
+      }</div>
+    </div>`;
+  };
+
+  const vykresli = () => {
+    const maDite = c.osoby.some((o) => o.role === "dite");
+    const meta = [c.pojistovna, c.produkt].filter(Boolean).join(" · ");
+    kam.innerHTML = `
+      <section class="step two-col">
+        <div class="step-left">
+          <div class="header-copy">
+            <h1>Přehled plnění</h1>
+            <p class="lead">Takhle AI přečetla vaši smlouvu. Zkontrolujte, že sedí s papírem, a pokračujte.</p>
+          </div>
+          ${
+            meta || c.pojistneMesicne
+              ? `<p class="contract-meta">${meta ? `<b>${t(meta)}</b>` : ""}${
+                  c.pojistneMesicne ? `Celkové pojistné ${kc(c.pojistneMesicne)} měsíčně` : ""
+                }</p>`
+              : ""
+          }
+          <p class="note">AI vidělo jen parametry smlouvy, bez jmen a rodných čísel.${
+            maDite ? " Děti zatím jen vypisujeme, hodnotíme dospělé." : ""
+          }</p>
+          <div class="step-actions-col">
+            <button type="button" class="btn primary full" id="pokracovat">Údaje sedí, pokračovat${ikona("arrow-right")}</button>
+            <button type="button" class="btn secondary full" id="opravit">${
+              upravy ? `Hotovo${ikona("check")}` : `Opravit údaj${ikona("pencil")}`
+            }</button>
+            ${import.meta.env.DEV ? `<button type="button" class="dev-link" id="stahnout-json">Stáhnout jako JSON</button>` : ""}
+          </div>
+        </div>
+        <div class="coverage-table">
+          <div class="ct-row ct-head"><div>Riziko</div><div>Pojistná částka</div><div>Doba</div><div>Forma plnění</div><div>Pojistné / měs.</div></div>
+          ${c.osoby
+            .map(
+              (o, i) => `
+              <div class="ct-person"><b>${t(o.oznaceni)}</b><span>· ${t(kdoJe(o))}</span></div>
+              ${o.pojisteni.map((p, j) => radek(p, i, j)).join("")}
+              ${nesjednana(o)
+                .map(
+                  (n) => `<div class="ct-row"><div><span class="ct-name">${t(n)}</span></div>
+                    <div data-th="Pojistná částka"><span class="ct-amount">—</span></div><div data-th="Doba">—</div><div data-th="Forma plnění">nesjednáno</div><div data-th="Pojistné">—</div></div>`,
+                )
+                .join("")}`,
+            )
+            .join("")}
+        </div>
+      </section>`;
+
+    $("pokracovat").addEventListener("click", pokracovat);
+    $("opravit").addEventListener("click", () => {
+      upravy = !upravy;
+      vykresli();
+      if (upravy) kam.querySelector<HTMLInputElement>("input[data-pole]")?.focus();
+    });
+    document
+      .getElementById("stahnout-json")
+      ?.addEventListener("click", () => stahni("smlouva.json", JSON.stringify(c, null, 2)));
+    kam.querySelectorAll<HTMLInputElement>("input[data-pole]").forEach((inp) =>
+      inp.addEventListener("change", () => {
+        const p = c.osoby[+inp.dataset.o!].pojisteni[+inp.dataset.p!];
+        const v = cislo(inp.value);
+        if (Number.isNaN(v)) {
+          inp.value = tisice(inp.dataset.pole === "castka" ? p.castka : p.pojistneMesicne);
+          return;
+        }
+        if (inp.dataset.pole === "castka") p.castka = v ?? 0;
+        else p.pojistneMesicne = v;
+        inp.value = tisice(v);
+      }),
+    );
+  };
+  vykresli();
+}
+
+// ---------- Krok 4: situace domácnosti ----------
+
+const STATUSY: [StatusPrijmu, string][] = [
+  ["zamestnanec", "Zaměstnanec"],
+  ["osvc", "OSVČ"],
+  ["rodicovska", "Mateřská / rodičovská"],
+  ["bez_prijmu", "Bez příjmu"],
+];
+
+export function krokDotaznik(
+  kam: HTMLElement,
+  c: Contract,
+  predvyplneno: Profile | null,
+  vyhodnotit: (profil: Profile) => void,
+) {
+  const dospeli = c.osoby.filter((o) => o.role === "dospely");
+  const vekyDeti = c.osoby.filter((o) => o.role === "dite" && o.vek !== null).map((o) => o.vek!);
+  const nejmladsi = vekyDeti.length ? Math.min(...vekyDeti) : null;
+
+  const pole = (id: string, popis: string, hodnota: number | null | undefined, jednotka: string, napoveda = "") => `
+    <div class="field" data-pole="${id}">
+      <label for="${id}">${t(popis)}</label>
+      <div class="input"><input type="text" inputmode="numeric" id="${id}" value="${tisice(hodnota)}" placeholder="—" autocomplete="off" /><span class="unit">${jednotka}</span></div>
+      ${napoveda ? `<span class="hint">${t(napoveda)}</span>` : ""}
+    </div>`;
+  const vyber = (id: string, popis: string, moznosti: [string, string][], vybrano: string) => `
+    <div class="field" data-pole="${id}">
+      <label for="${id}">${t(popis)}</label>
+      <div class="input"><select id="${id}">${moznosti
+        .map(([v, text]) => `<option value="${v}" ${v === vybrano ? "selected" : ""}>${text}</option>`)
+        .join("")}</select>${ikona("chevron-down")}</div>
+    </div>`;
+
+  kam.innerHTML = `
+    <section class="step on-surface">
+      <div class="header-copy">
+        <h1>Kolik byste skutečně potřebovali?</h1>
+        <p class="lead">${
+          dospeli.length > 1 ? "Pár otázek o každém dospělém a o domácnosti." : "Devět otázek o příjmu a domácnosti."
+        } Odpovědi zůstávají ve vašem prohlížeči a nikam se neodesílají.</p>
+      </div>
+      <details class="why">
+        <summary>${ikona("lightbulb", 18)}<b>Proč to potřebujeme vědět</b><span class="teaser">· bez toho nejde smlouvu posoudit</span>
+          <span class="lbl closed">Zobrazit</span><span class="lbl opened">Skrýt</span>${ikona("chevron-down", 18, "closed")}${ikona("chevron-up", 18, "opened")}</summary>
+        <div class="why-body">
+          <p>${t("Kvalitu smlouvy nejde posoudit bez znalosti vaší situace. Stejná pojistka může jedné domácnosti stačit a druhou nechat bez peněz. Vaše odpovědi nám řeknou, kolik byste při vážné události skutečně potřebovali.")}</p>
+          <div class="why-example">
+            <span class="lbl">Příklad</span>
+            <span class="intro">${t("Pojištění závažných onemocnění na 230 000 Kč:")}</span>
+            <div><span>Bez dluhů, bez dětí</span><b class="yes">stačí</b></div>
+            <div><span>Hypotéka a dvě děti</span><b class="no">nestačí</b></div>
+          </div>
+        </div>
+      </details>
+      ${dospeli
+        .map((o, i) => {
+          const p = predvyplneno?.dospeli[i];
+          return `<div class="group">
+            <div class="group-label">
+              <h2>${t(o.oznaceni)}</h2>
+              <span class="who">${t(kdoJe(o))}</span>
+              <p class="why-text">${t(
+                i === 0
+                  ? "Z příjmu spočítáme, o kolik peněz byste přišli při nemoci nebo invaliditě a kolik by z toho doplatil stát."
+                  : "Každý dospělý má jiný příjem i jiný nárok na dávky od státu, proto se ptáme zvlášť.",
+              )}</p>
+            </div>
+            <div class="fields">
+              ${vyber(`status-${i}`, "Zdroj příjmu", STATUSY, p?.status ?? "zamestnanec")}
+              ${pole(`prijem-${i}`, "Čistý měsíční příjem", p?.prijem, "Kč", "Na rodičovské uveďte očekávaný příjem po návratu.")}
+              ${pole(`vek-${i}`, "Věk", o.vek, "let")}
+              ${pole(`vz-${i}`, "OSVČ: vyměřovací základ", p?.vymerovaciZaklad, "Kč", "Nepovinné. Bez něj použijeme odhad.")}
+              ${vyber(`nem-${i}`, "OSVČ: nemocenské pojištění", [["ne", "Ne"], ["ano", "Ano"]], p?.nemocenske ? "ano" : "ne")}
+            </div>
+          </div>`;
+        })
+        .join("")}
+      <div class="group">
+        <div class="group-label">
+          <h2>Domácnost</h2>
+          <p class="why-text">${t("Výdaje a dluhy ukazují, kolik domácnost potřebuje, aby vyšla. Úspory část výpadku pokryjí a věk dětí určuje, jak dlouho by vás rodina potřebovala.")}</p>
+        </div>
+        <div class="fields">
+          ${pole("vydaje", "Měsíční výdaje vč. splátek", predvyplneno?.vydaje, "Kč")}
+          ${pole("splatky", "Z toho splátky úvěrů", predvyplneno?.splatky, "Kč")}
+          ${pole("dluhy", "Zbývající dluhy celkem", predvyplneno?.dluhy, "Kč")}
+          ${pole("rezervy", "Úspory a investice", predvyplneno?.rezervy, "Kč")}
+          ${pole("dite", "Věk nejmladšího dítěte", predvyplneno ? predvyplneno.vekNejmladsihoDitete : nejmladsi, "let", "Bez dětí nechte prázdné.")}
+        </div>
+      </div>
+      <div class="form-footer">
+        <span class="form-error" id="chyba-dotaznik" role="alert"></span>
+        <button type="button" class="btn primary large" id="vyhodnotit">Vyhodnotit smlouvu${ikona("arrow-right")}</button>
+      </div>
+    </section>`;
+
+  // Pole pro OSVČ jsou aktivní jen u OSVČ.
+  dospeli.forEach((_, i) => {
+    const prepni = () => {
+      const osvc = $<HTMLSelectElement>(`status-${i}`).value === "osvc";
+      for (const id of [`vz-${i}`, `nem-${i}`]) {
+        $<HTMLInputElement>(id).disabled = !osvc;
+        kam.querySelector(`[data-pole="${id}"]`)!.classList.toggle("off", !osvc);
+      }
+    };
+    $(`status-${i}`).addEventListener("change", prepni);
+    prepni();
+  });
+  kam.querySelectorAll<HTMLInputElement>(".fields input").forEach((inp) =>
+    inp.addEventListener("blur", () => {
+      const v = cislo(inp.value);
+      if (v !== null && !Number.isNaN(v)) inp.value = tisice(v);
+    }),
+  );
+
+  $("vyhodnotit").addEventListener("click", () => {
+    const spatne: string[] = [];
+    const hodnota = (id: string, povinne = false) => {
+      const v = cislo($<HTMLInputElement>(id).value);
+      const chyba = Number.isNaN(v) || (povinne && !v);
+      kam.querySelector(`[data-pole="${id}"]`)!.classList.toggle("invalid", chyba);
+      if (chyba) spatne.push(id);
+      return Number.isNaN(v) ? null : v;
+    };
+    const profil: Profile = {
+      dospeli: dospeli.map((o, i): AdultProfile => {
+        const status = $<HTMLSelectElement>(`status-${i}`).value as StatusPrijmu;
+        const vek = hodnota(`vek-${i}`, true);
+        if (vek) o.vek = vek;
+        return {
+          status,
+          prijem: hodnota(`prijem-${i}`, status !== "bez_prijmu") ?? 0,
+          vymerovaciZaklad: status === "osvc" ? hodnota(`vz-${i}`) : null,
+          nemocenske: status === "osvc" && $<HTMLSelectElement>(`nem-${i}`).value === "ano",
+        };
+      }),
+      vydaje: hodnota("vydaje", true) ?? 0,
+      splatky: hodnota("splatky") ?? 0,
+      dluhy: hodnota("dluhy") ?? 0,
+      rezervy: hodnota("rezervy") ?? 0,
+      vekNejmladsihoDitete: hodnota("dite"),
+    };
+    if (spatne.length) {
+      $("chyba-dotaznik").textContent = "Doplňte nebo opravte zvýrazněná pole. Do polí patří jen čísla.";
+      $(spatne[0]).focus();
+      return;
+    }
+    vyhodnotit(profil);
+  });
+}
+
+// ---------- Krok 5: výsledek ----------
+
+const POPISKY = { ok: "V pořádku", hrana: "Na hraně", nedostatecne: "Nedostatečné", info: "Informace" };
+const TRIDA = { ok: "ok", hrana: "edge", nedostatecne: "bad", info: "" };
+const V_CENE = "v ceně navýšení jiného stupně";
+
+function nalezHtml(n: Finding): string {
+  const podil = (x: number) => (n.optimum > 0 ? Math.min(100, (x / n.optimum) * 100).toFixed(2) : "0");
+  const j = n.jednotka === "Kč/den" ? "Kč / den" : n.jednotka;
+  const vpravo =
+    n.optimum <= 0
+      ? "není potřeba"
+      : n.minimum > 0
+        ? `min. ${kc(n.minimum, j)} · opt. ${kc(n.optimum, j)}`
+        : `opt. ${kc(n.optimum, j)}`;
+  const doplneni =
+    n.stav === "nedostatecne"
+      ? ` K minimu chybí ${kc(n.minimum - n.ma, j)}${
+          n.cenaDoplneni === 0
+            ? ", doplní ho navýšení jiného stupně"
+            : n.cenaDoplneni !== null
+              ? `, doplnění vyjde zhruba na ${kc(n.cenaDoplneni)} měsíčně`
+              : ""
+        }.`
+      : "";
+  return `<div class="result ${TRIDA[n.stav]}">
+    <div class="result-copy">
+      <div class="title-row"><h4>${t(n.riziko)}</h4><span class="badge ${TRIDA[n.stav]}">${POPISKY[n.stav]}</span></div>
+      <p>${t(n.text)}${doplneni}</p>
+    </div>
+    <div class="bar-col">
+      <div class="bar"><i class="have" style="width: ${podil(n.ma)}%"></i>${
+        n.minimum > 0 && n.optimum > 0 ? `<i class="min" style="left: ${podil(n.minimum)}%"></i>` : ""
+      }</div>
+      <div class="bar-nums"><b>Máte ${kc(n.ma, j)}</b><span>${vpravo}</span></div>
+    </div>
+  </div>`;
+}
+
+function podminkyHtml(c: Contract): string {
+  const zaznam = najdiProdukt(c, DATABAZE);
+  if (!zaznam) {
+    return `<div class="panel"><h2>Pojistné podmínky</h2><p>${t("Podmínky tohoto produktu zatím v databázi nemáme, výluky a omezení proto report neukazuje.")}</p></div>`;
+  }
+  const p = podminkyProSmlouvu(c, zaznam);
+  return `<div class="panel wide"><h2>Co říkají pojistné podmínky</h2>
+    <p>${t(`${p.produkt}, verze ${p.verze}. Ověřte, že vaše smlouva odkazuje na stejnou verzi.`)}</p>
+    ${p.poznamky
+      .map(
+        (n) => `<h3>${t(n.nadpis)}</h3>
+          ${n.dobre.length ? `<ul>${n.dobre.map((x) => `<li>${t(x)}</li>`).join("")}</ul>` : ""}
+          ${n.pozor.length ? `<p><strong>Na co si dát pozor:</strong></p><ul>${n.pozor.map((x) => `<li>${t(x)}</li>`).join("")}</ul>` : ""}`,
+      )
+      .join("")}
+  </div>`;
+}
+
+export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dalsi: () => void) {
+  const pocet = (s: string) => report.nalezy.filter((n) => n.stav === s).length;
+  const osoby = [...new Set(report.nalezy.map((n) => n.osoba))];
+  const s = souhrn(report, c.pojistneMesicne);
+  const zmena = (x: number | null) =>
+    x === null ? "cenu určí pojišťovna" : x === 0 ? V_CENE : `${x > 0 ? "+" : "−"}${kc(Math.abs(x))} měsíčně`;
+  const nutne = s.kroky.filter((k) => k.druh === "navysit" || k.druh === "zrusit");
+  const keZvazeni = s.kroky.filter((k) => k.druh === "zvazit");
+  const tvarUprav = (n: number) => (n === 1 ? "úprava" : n >= 2 && n <= 4 ? "úpravy" : "úprav");
+
+  const poUpravach = s.novePojistne;
+  const lzeRozdelit = poUpravach !== null && rozdelRozpocet(report.nalezy, 1e9).polozky.length > 0;
+  const vychoziRozpocet = Math.max(c.pojistneMesicne ?? 0, poUpravach ?? 0);
+
+  kam.innerHTML = `
+    <section class="step">
+      <div class="header-copy"><h1>Jak na tom vaše smlouva je</h1></div>
+      <div class="verdict-row">
+        <div class="verdict-card">
+          <h2>${t(s.veta)}</h2>
+          <div class="counts">
+            <div class="ok"><b>${pocet("ok")}</b>V pořádku</div>
+            <div class="edge"><b>${pocet("hrana")}</b>Na hraně</div>
+            <div class="bad"><b>${pocet("nedostatecne")}</b>Nedostatečné</div>
+          </div>
+        </div>
+        <div class="fix-card">
+          <span class="fix-eyebrow">Navrhované úpravy</span>
+          <h2>${nutne.length ? `${nutne.length} ${tvarUprav(nutne.length)} za celou smlouvu` : "Žádná úprava není nutná"}</h2>
+          ${
+            nutne.length
+              ? `<div class="fix-list">${nutne
+                  .map((k) => `<span>${t(k.text)} <span class="price">(${zmena(k.mesicne)})</span></span>`)
+                  .join("")}</div>
+                 <p class="fix-total">${
+                   s.bilance !== null
+                     ? `<b>Dopad na pojistné: ${zmena(s.bilance)}</b>${
+                         s.novePojistne !== null && c.pojistneMesicne
+                           ? `z ${kc(c.pojistneMesicne)} na zhruba ${kc(s.novePojistne)}`
+                           : ""
+                       }`
+                     : t("Celkový dopad na pojistné neumíme spočítat, protože smlouva neuvádí ceny jednotlivých pojištění.")
+                 }</p>`
+              : `<div class="fix-list"><span>${t("Všechna hodnocená rizika pokrývají aspoň nezbytné minimum.")}</span></div>`
+          }
+        </div>
+      </div>
+      ${
+        lzeRozdelit
+          ? `<div class="panel no-print-empty">
+               <h2>Kam dát další peníze</h2>
+               <p>${t("Zadejte, kolik chcete za pojištění platit celkem. Částku nad nutné úpravy rozdělíme mezi rizika, kde krytí nejvíc zaostává za plnou náhradou příjmu.")}</p>
+               <div class="budget-row">
+                 <div class="field"><label for="rozpocet">Měsíční pojistné celkem</label>
+                   <div class="input"><input type="text" inputmode="numeric" id="rozpocet" value="${tisice(vychoziRozpocet)}" autocomplete="off" /><span class="unit">Kč</span></div></div>
+                 <div id="rozpocet-vysledek"></div>
+               </div>
+             </div>`
+          : keZvazeni.length
+            ? `<div class="panel"><h2>Ke zvážení</h2>
+                 <p>${t("Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.")}</p>
+                 <ul>${keZvazeni.map((k) => `<li>${t(k.text)} <span class="price">(${zmena(k.mesicne)})</span></li>`).join("")}</ul></div>`
+            : ""
+      }
+      ${osoby
+        .map(
+          (o) => `<div class="detail-card">
+            <div class="detail-head">
+              <h3>Podrobné hodnocení · ${t(o)}</h3>
+              <div class="legend"><span><i class="sw have"></i>Máte</span><span><i class="sw min"></i>Minimum</span><span><i class="sw opt"></i>Optimum</span></div>
+            </div>
+            ${report.nalezy
+              .filter((n) => n.osoba === o)
+              .map(nalezHtml)
+              .join("")}
+          </div>`,
+        )
+        .join("")}
+      <div class="notes">
+        ${
+          report.varovani.length
+            ? `<div class="panel"><h2>Na co si dát pozor</h2><ul>${report.varovani.map((v) => `<li>${t(v)}</li>`).join("")}</ul></div>`
+            : ""
+        }
+        <div class="panel"><h2>Z čeho hodnocení vychází</h2><ul>${report.predpoklady.map((p) => `<li>${t(p)}</li>`).join("")}</ul></div>
+        ${podminkyHtml(c)}
+      </div>
+      <div class="step-actions">
+        <span>Smlouva a odpovědi se smažou po zavření okna.</span>
+        <button type="button" class="btn secondary" id="dalsi">Zkontrolovat další smlouvu${ikona("rotate-ccw")}</button>
+        <button type="button" class="btn primary" id="pdf">Stáhnout report (PDF)${ikona("download")}</button>
+      </div>
+    </section>`;
+
+  $("dalsi").addEventListener("click", dalsi);
+  $("pdf").addEventListener("click", () => window.print());
+
+  if (lzeRozdelit && poUpravach !== null) {
+    const vstup = $<HTMLInputElement>("rozpocet");
+    const prekresli = () => {
+      const cil = cislo(vstup.value) || 0;
+      const volne = cil - poUpravach;
+      const { polozky, vycerpano } = rozdelRozpocet(report.nalezy, volne);
+      $("rozpocet-vysledek").innerHTML =
+        volne < 0
+          ? `<p>Samotné nutné úpravy vyjdou na zhruba ${kc(poUpravach)} měsíčně, tedy o ${kc(-volne)} víc.</p>`
+          : !polozky.length
+            ? `<p>Po nutných úpravách zbývá ${kc(volne)} měsíčně, což na další krok navýšení nestačí.</p>`
+            : `<ul>${polozky
+                .map(
+                  (p) =>
+                    `<li>${t(p.osoba)}: ${t(p.riziko)} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="price">(${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})</span></li>`,
+                )
+                .join("")}</ul>
+               <p><strong>Pojistné po všech úpravách: zhruba ${kc(poUpravach + vycerpano)} měsíčně.</strong></p>`;
+    };
+    vstup.addEventListener("input", prekresli);
+    prekresli();
+  }
+}
+
+export { evaluate };

@@ -3,23 +3,382 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kontrola životního pojištění</title>
+    <title>Kontrola životního pojištění online – anonymně a bez registrace</title>
+    <meta
+      name="description"
+      content="Nahrajte smlouvu životního pojištění a zjistěte, která rizika máte krytá dobře a kde chybí peníze. Osobní údaje se odstraní ve vašem prohlížeči, do AI jde jen anonymní text. Bez registrace."
+    />
     <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Michal Pelech",
+            "taxID": "76565076",
+            "email": "info@michalpelech.cz"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Je kontrola opravdu anonymní?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ano. Osobní údaje se ze smlouvy odstraní přímo ve vašem prohlížeči. Než text odešlete, můžete ho celý prohledat. Vaše odpovědi o příjmu a dluzích se nikam neposílají."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Co přesně se posílá do AI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Jen text smlouvy po odstranění osobních údajů: názvy pojištění, pojistné částky, pojistné a pojistné doby. Z rodného čísla zůstane pouze věk a pohlaví, protože bez nich nejde krytí posoudit. Přesné znění uvidíte předem a odešle se až po vašem kliknutí."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Ukládáte moji smlouvu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ne. Soubor se čte ve vašem prohlížeči a na server se vůbec nenahrává. Anonymní text server předá AI a neukládá ho ani nezapisuje do záznamů. Po zavření okna z kontroly nezůstane nic."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Funguje to i s fotkou smlouvy z mobilu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Zatím ne. Aplikace čte PDF, které vám pojišťovna poslala e-mailem nebo které si stáhnete z klientského portálu. Čtení skenů a fotek připravujeme."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Co když AI smlouvu přečte špatně?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ve třetím kroku uvidíte tabulku všeho, co AI ve smlouvě našla. Porovnejte ji se smlouvou a chybné částky opravte. Hodnocení se počítá až z údajů, které potvrdíte."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Mohu zkontrolovat smlouvu s více pojištěnými?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ano. Tabulka ukáže každou osobu zvlášť. Hodnotíme všechny dospělé, pojištění dětí zatím jen vypisujeme."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Nahrazuje kontrola finančního poradce?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ne. Výsledek je orientační rozbor podle obecných pravidel. Před změnou smlouvy se poraďte s odborníkem a starou smlouvu nerušte, dokud není nová přijatá."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "DefinedTermSet",
+            "name": "Slovníček životního pojištění",
+            "hasDefinedTerm": [
+              { "@type": "DefinedTerm", "name": "Pojistná částka", "description": "Kolik pojišťovna vyplatí, když nastane pojistná událost." },
+              { "@type": "DefinedTerm", "name": "Pojistná doba", "description": "Jak dlouho pojištění trvá. Ideálně do konce pracovního života." },
+              { "@type": "DefinedTerm", "name": "Invalidita I.–III. stupně", "description": "Míra poklesu pracovní schopnosti: 35–49 %, 50–69 %, 70 % a více." },
+              { "@type": "DefinedTerm", "name": "Klesající pojistná částka", "description": "Částka se každý rok snižuje, typicky souběžně se splácením hypotéky." },
+              { "@type": "DefinedTerm", "name": "Výluka", "description": "Situace, kdy pojišťovna neplní, i když se událost stala." },
+              { "@type": "DefinedTerm", "name": "Čekací doba", "description": "Období od začátku pojištění, kdy se na některá rizika ještě neplní." }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Kontrola životního pojištění</h1>
-        <p class="lead">Nahrajte smlouvu, popište svoji situaci a zjistíte, kde je krytí v pořádku a kde chybí.</p>
-        <p class="privacy">Soubor se čte ve vašem prohlížeči. Jména, rodná čísla, adresy a kontakty se odstraní dřív, než cokoli odejde, a odesílaný text si můžete předem prohlédnout.</p>
+    <div id="landing">
+      <header class="nav wrap">
+        <a class="logo" href="/"><span class="logo-mark"><i data-i="shield-check" data-s="16"></i></span>Revize pojistky</a>
+        <nav class="nav-links" aria-label="Hlavní">
+          <a href="#jak-to-funguje">Jak to funguje</a>
+          <a href="#pruvodce">Průvodce</a>
+          <a href="#caste-otazky">Časté otázky</a>
+          <span class="privacy-pill"><i data-i="lock" data-s="14"></i>Bez registrace · anonymně</span>
+        </nav>
       </header>
-      <section id="krok-nahrani" class="card"></section>
-      <section id="krok-nahled" class="card" hidden></section>
-      <section id="krok-smlouva" class="card" hidden></section>
-      <section id="krok-dotaznik" class="card" hidden></section>
-      <section id="krok-report" class="card" hidden></section>
-      <footer>Výsledek je informativní rozbor, ne finanční poradenství. Před změnou smlouvy se poraďte s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.</footer>
-    </main>
+
+      <main>
+        <section class="hero wrap" id="nahrat">
+          <div class="hero-copy">
+            <h1>Zjistěte, jestli vás<br />vaše pojistka <span>opravdu ochrání.</span></h1>
+            <p class="hero-lead">Nahrajte smlouvu a za pár minut uvidíte, která rizika jsou krytá dobře, která na hraně a kde vám chybí peníze. Osobní údaje se z dokumentu odstraní přímo ve vašem prohlížeči.</p>
+            <ol class="steps-inline">
+              <li><span>1</span>Nahrání</li>
+              <li><span>2</span>Anonymizace</li>
+              <li><span>3</span>Analýza AI</li>
+              <li><span>4</span>Vaše situace</li>
+              <li><span>5</span>Výsledek</li>
+            </ol>
+          </div>
+          <div class="upload-card">
+            <div class="dropzone" id="dropzone">
+              <i data-i="file-up" data-s="28"></i>
+              <p class="dz-title" id="dz-title">Přetáhněte sem smlouvu</p>
+              <p class="dz-hint">PDF od pojišťovny, max. 20 MB</p>
+              <button type="button" class="btn primary large" id="vybrat">Vybrat soubor</button>
+              <input type="file" id="soubor" accept="application/pdf,.pdf" hidden />
+              <p class="dz-error" id="chyba-nahrani" role="alert"></p>
+            </div>
+            <div class="redaction-preview">
+              <p class="rp-title">Co se odešle do AI</p>
+              <div class="rp-row"><span>Jana Nováková</span><i data-i="arrow-right" data-s="14"></i><span class="to">[JMÉNO]</span></div>
+              <div class="rp-row"><span>r. č. 865412/0123</span><i data-i="arrow-right" data-s="14"></i><span class="to">[RODNÉ ČÍSLO]</span></div>
+              <div class="rp-row"><span class="keep">Invalidita III. st. 766 669 Kč</span><i data-i="arrow-right" data-s="14"></i><span class="same">beze změny</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section surface wrap" id="jak-to-funguje">
+          <div class="section-head">
+            <div class="head-copy">
+              <p class="eyebrow">Jak to funguje</p>
+              <h2>Pět kroků. Osobní údaje přitom neopustí váš počítač.</h2>
+            </div>
+            <p class="head-side">Na každém kroku vidíte, kdo pracuje: vy, aplikace ve vašem prohlížeči, nebo AI. AI dostane jedině anonymní text smlouvy.</p>
+          </div>
+          <ol class="steps-flow">
+            <li class="flow-step">
+              <div class="step-top"><span class="step-no">01</span><span class="actor-chip"><i data-i="user" data-s="13"></i>Vy</span></div>
+              <div class="step-body"><h3>Nahrajete smlouvu</h3><p>Přetáhnete PDF smlouvy. Soubor se načte jen do vašeho prohlížeče.</p></div>
+              <div class="artifact"><span class="file-row"><i data-i="file-text" data-s="16"></i>smlouva.pdf</span></div>
+              <div class="where"><i data-i="lock" data-s="13"></i>Ve vašem prohlížeči</div>
+            </li>
+            <li class="flow-step tint">
+              <div class="step-top"><span class="step-no">02</span><span class="actor-chip"><i data-i="monitor" data-s="13"></i>Aplikace</span></div>
+              <div class="step-body"><h3>Odstraní osobní údaje</h3><p>Vymaže jména, rodná čísla, data narození, adresy, kontakty a čísla účtů. Text si pak prohledáte a sami odešlete.</p></div>
+              <div class="artifact"><span class="a-label">Jana Nováková</span><span class="a-token">→ [JMÉNO]</span></div>
+              <div class="where"><i data-i="lock" data-s="13"></i>Ve vašem prohlížeči</div>
+            </li>
+            <li class="flow-step dark">
+              <div class="step-top"><span class="step-no">03</span><span class="actor-chip"><i data-i="cpu" data-s="13"></i>AI</span></div>
+              <div class="step-body"><h3>Rozpozná rizika a částky</h3><p>Z anonymního textu vyčte jednotlivá rizika, pojistné částky, doby a formu plnění. Údaje můžete opravit.</p></div>
+              <div class="artifact"><span class="a-label">Invalidita III.</span><span class="a-value">766 669 Kč</span></div>
+              <div class="where"><i data-i="server" data-s="13"></i>Jen anonymní text</div>
+            </li>
+            <li class="flow-step">
+              <div class="step-top"><span class="step-no">04</span><span class="actor-chip"><i data-i="user" data-s="13"></i>Vy</span></div>
+              <div class="step-body"><h3>Popíšete svou situaci</h3><p>Devět krátkých otázek o příjmu, výdajích, dluzích, úsporách a dětech. Podle nich víme, co domácnost potřebuje.</p></div>
+              <div class="artifact"><span class="a-label">Čistý příjem</span><span class="a-value">42 000 Kč</span></div>
+              <div class="where"><i data-i="lock" data-s="13"></i>Neodesílá se</div>
+            </li>
+            <li class="flow-step tint">
+              <div class="step-top"><span class="step-no">05</span><span class="actor-chip"><i data-i="monitor" data-s="13"></i>Aplikace</span></div>
+              <div class="step-body"><h3>Vyhodnotí pokrytí</h3><p>Porovná každé riziko s minimem a optimem pro vaši domácnost. Uvidíte, co je v pořádku, co na hraně a kde chybí peníze.</p></div>
+              <div class="artifact"><span class="a-badges"><b class="ok">2</b><b class="edge">4</b><b class="bad">1</b></span><span class="a-note">v pořádku · na hraně · chybí</span></div>
+              <div class="where"><i data-i="lock" data-s="13"></i>Ve vašem prohlížeči</div>
+            </li>
+          </ol>
+          <div class="never-sent">
+            <i data-i="shield-off" data-s="20"></i>
+            <p>Do AI nikdy nejde:</p>
+            <ul>
+              <li>jméno</li>
+              <li>rodné číslo</li>
+              <li>adresa</li>
+              <li>číslo účtu</li>
+              <li>e-mail a telefon</li>
+              <li>váš příjem a dluhy</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section tint wrap" id="co-dostanete">
+          <div class="section-head">
+            <div class="head-copy">
+              <p class="eyebrow">Co dostanete</p>
+              <h2>Jasný verdikt ke každému riziku</h2>
+            </div>
+            <p class="head-side">Ukázka výsledku pro jednu domácnost. Uvidíte, co máte, kolik je minimum, aby domácnost vyšla s penězi, a kolik by plně nahradilo příjem.</p>
+          </div>
+          <div class="detail-card">
+            <div class="detail-head">
+              <h3>Ukázka · Pojištěný 1</h3>
+              <div class="legend"><span><i class="sw have"></i>Máte</span><span><i class="sw min"></i>Minimum</span><span><i class="sw opt"></i>Optimum</span></div>
+            </div>
+            <div class="result bad">
+              <div class="result-copy">
+                <div class="title-row"><h4>Závažná onemocnění</h4><span class="badge bad">Nedostatečné</span></div>
+                <p>Chybí 70 000 Kč. Minimum = půl roku příjmu, optimum = dva roky léčby.</p>
+              </div>
+              <div class="bar-col">
+                <div class="bar"><i class="have" style="width: 19.17%"></i><i class="min" style="left: 25%"></i></div>
+                <div class="bar-nums"><b>Máte 230 000 Kč</b><span>min. 300 000 Kč · opt. 1 200 000 Kč</span></div>
+              </div>
+            </div>
+            <div class="result edge">
+              <div class="result-copy">
+                <div class="title-row"><h4>Invalidita III. stupně</h4><span class="badge edge">Na hraně</span></div>
+                <p>Stát by vyplácel cca 26 989 Kč měsíčně. Domácnost by to ustála, plná náhrada příjmu do 65 let by vyžadovala 5,7 mil.</p>
+              </div>
+              <div class="bar-col">
+                <div class="bar"><i class="have" style="width: 13.45%"></i></div>
+                <div class="bar-nums"><b>Máte 766 669 Kč</b><span>opt. 5 700 000 Kč</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section surface wrap split" id="pruvodce">
+          <div class="guide-intro">
+            <p class="eyebrow">Průvodce</p>
+            <h2>Jak poznat kvalitní životní pojištění</h2>
+            <p class="head-side">Dobrá smlouva neznamená co nejvíc připojištění. Znamená, že vás podrží při událostech, které by domácnost finančně nezvládla.</p>
+          </div>
+          <ol class="guide-points">
+            <li><span class="point-no">01</span><div><h3>Kryje velká rizika, ne drobnosti</h3><p>Základ tvoří invalidita, závažná onemocnění a smrt, pokud na vašem příjmu někdo závisí. Denní odškodné nebo pobyt v nemocnici jsou doplněk, ne jádro.</p></div></li>
+            <li><span class="point-no">02</span><div><h3>Částky odpovídají vašemu příjmu a dluhům</h3><p>Pojistná částka se odvíjí od toho, kolik domácnost měsíčně potřebuje a kolik zbývá splatit. Univerzální „správné číslo“ neexistuje.</p></div></li>
+            <li><span class="point-no">03</span><div><h3>Invalidita je krytá od nižších stupňů</h3><p>Invalidita I. a II. stupně je častější než III. stupeň. Smlouva, která plní jen při nejtěžší invaliditě, nechává velkou mezeru.</p></div></li>
+            <li><span class="point-no">04</span><div><h3>Pojistná doba sahá do konce pracovního života</h3><p>Pojištění by mělo trvat, dokud jste závislí na příjmu z práce, typicky do 60–65 let. Krátká doba znamená dražší nové pojištění ve vyšším věku.</p></div></li>
+            <li><span class="point-no">05</span><div><h3>Víte, jak se částka v čase mění</h3><p>Klesající pojistná částka dává smysl u hypotéky. U invalidity a nemocí obvykle chcete částku stálou.</p></div></li>
+            <li><span class="point-no">06</span><div><h3>Znáte výluky a čekací doby</h3><p>Podívejte se, kdy pojišťovna neplní a od kdy pojištění skutečně platí. Tyto podmínky rozhodují víc než cena.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="section bg wrap" id="castky">
+          <div class="section-head">
+            <div class="head-copy">
+              <p class="eyebrow">Orientační částky</p>
+              <h2>Jak vysoké má být pojistné plnění?</h2>
+            </div>
+            <p class="head-side">Pravidla, podle kterých počítáme i my. Přesná čísla pro vaši domácnost spočítá kontrola.</p>
+          </div>
+          <div class="amounts-table">
+            <table>
+              <thead>
+                <tr><th scope="col">Riziko</th><th scope="col">Minimum: domácnost vyjde</th><th scope="col">Optimum: plná náhrada příjmu</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Invalidita (III., II., I. st.)</th><td data-th="Minimum">Pokryje rozdíl mezi výdaji domácnosti a invalidním důchodem, dokud se nesplatí dluhy</td><td data-th="Optimum">Nahradí ušlý příjem až do 65 let s ohledem na stupeň invalidity</td></tr>
+                <tr><th scope="row">Závažná onemocnění</th><td data-th="Minimum">Půl roku čistého příjmu</td><td data-th="Optimum">Dva roky příjmu na léčbu a rekonvalescenci</td></tr>
+                <tr><th scope="row">Smrt</th><td data-th="Minimum">Splatí dluhy, pokud na vás někdo závisí</td><td data-th="Optimum">Zajistí rodinu, dokud nejmladší dítě nebude samostatné</td></tr>
+                <tr><th scope="row">Pracovní neschopnost</th><td data-th="Minimum">Doplní rozdíl mezi nemocenskou a výdaji</td><td data-th="Optimum">Doplní nemocenskou do výše čistého příjmu</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Orientační pravidla, ne finanční poradenství.</p>
+        </section>
+
+        <section class="section surface wrap" id="slovnicek">
+          <div class="section-head">
+            <div class="head-copy">
+              <p class="eyebrow">Slovníček</p>
+              <h2>Pojmy, které ve smlouvě potkáte</h2>
+            </div>
+          </div>
+          <dl class="glossary">
+            <div><dt>Pojistná částka</dt><dd>Kolik pojišťovna vyplatí, když nastane pojistná událost.</dd></div>
+            <div><dt>Pojistná doba</dt><dd>Jak dlouho pojištění trvá. Ideálně do konce pracovního života.</dd></div>
+            <div><dt>Invalidita I.–III. stupně</dt><dd>Míra poklesu pracovní schopnosti: 35–49 %, 50–69 %, 70 % a více.</dd></div>
+            <div><dt>Klesající pojistná částka</dt><dd>Částka se každý rok snižuje, typicky souběžně se splácením hypotéky.</dd></div>
+            <div><dt>Výluka</dt><dd>Situace, kdy pojišťovna neplní, i když se událost stala.</dd></div>
+            <div><dt>Čekací doba</dt><dd>Období od začátku pojištění, kdy se na některá rizika ještě neplní.</dd></div>
+          </dl>
+        </section>
+
+        <section class="section tint wrap split" id="caste-otazky">
+          <div class="faq-intro">
+            <p class="eyebrow">Časté otázky</p>
+            <h2>Než nahrajete smlouvu</h2>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary><h3>Je kontrola opravdu anonymní?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
+              <p>Ano. Osobní údaje se ze smlouvy odstraní přímo ve vašem prohlížeči. Než text odešlete, můžete ho celý prohledat. Vaše odpovědi o příjmu a dluzích se nikam neposílají.</p>
+            </details>
+            <details>
+              <summary><h3>Co přesně se posílá do AI?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
+              <p>Jen text smlouvy po odstranění osobních údajů: názvy pojištění, pojistné částky, pojistné a pojistné doby. Z rodného čísla zůstane pouze věk a pohlaví, protože bez nich nejde krytí posoudit. Přesné znění uvidíte předem a odešle se až po vašem kliknutí.</p>
+            </details>
+            <details>
+              <summary><h3>Ukládáte moji smlouvu?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
+              <p>Ne. Soubor se čte ve vašem prohlížeči a na server se vůbec nenahrává. Anonymní text server předá AI a neukládá ho ani nezapisuje do záznamů. Po zavření okna z kontroly nezůstane nic.</p>
+            </details>
+            <details>
+              <summary><h3>Funguje to i s fotkou smlouvy z mobilu?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
+              <p>Zatím ne. Aplikace čte PDF, které vám pojišťovna poslala e-mailem nebo které si stáhnete z klientského portálu. Čtení skenů a fotek připravujeme.</p>
+            </details>
+            <details>
+              <summary><h3>Co když AI smlouvu přečte špatně?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
+              <p>Ve třetím kroku uvidíte tabulku všeho, co AI ve smlouvě našla. Porovnejte ji se smlouvou a chybné částky opravte. Hodnocení se počítá až z údajů, které potvrdíte.</p>
+            </details>
+            <details>
+              <summary><h3>Mohu zkontrolovat smlouvu s více pojištěnými?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
+              <p>Ano. Tabulka ukáže každou osobu zvlášť. Hodnotíme všechny dospělé, pojištění dětí zatím jen vypisujeme.</p>
+            </details>
+            <details>
+              <summary><h3>Nahrazuje kontrola finančního poradce?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
+              <p>Ne. Výsledek je orientační rozbor podle obecných pravidel. Před změnou smlouvy se poraďte s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="final-cta wrap">
+          <div class="cta-copy">
+            <h2>Máte smlouvu po ruce?</h2>
+            <p>Kontrola zabere pár minut. Bez registrace a bez osobních údajů.</p>
+          </div>
+          <a class="cta-button" href="#nahrat">Nahrát smlouvu<i data-i="arrow-up-right" data-s="18"></i></a>
+        </section>
+      </main>
+
+      <footer class="footer wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="logo"><span class="logo-mark"><i data-i="shield-check" data-s="16"></i></span>Revize pojistky</span>
+            <p class="footer-privacy"><i data-i="lock" data-s="14"></i>Nic neukládáme. Po zavření okna z vaší smlouvy nezůstane nic.</p>
+          </div>
+          <address class="operator">
+            <span class="op-label">Provozovatel</span>
+            <span class="op-name">Michal Pelech</span>
+            <span>IČ: 76565076</span>
+            <a href="mailto:info@michalpelech.cz">info@michalpelech.cz</a>
+          </address>
+        </div>
+        <div class="footer-bottom">
+          <span>Orientační hodnocení, nenahrazuje finanční poradenství.</span>
+          <span>© 2026 Michal Pelech</span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="app" hidden>
+      <header class="focus-bar">
+        <a class="logo" href="/" id="domu"><span class="logo-mark"><i data-i="shield-check" data-s="16"></i></span>Revize pojistky</a>
+        <ol class="stepper" id="stepper"></ol>
+        <div class="bar-actions">
+          <a class="help-link" href="/#jak-to-funguje" target="_blank" rel="noopener"><i data-i="circle-question-mark" data-s="16"></i>Jak to funguje</a>
+          <button type="button" class="cancel-button" id="zrusit"><i data-i="trash-2" data-s="14"></i>Zrušit a smazat</button>
+        </div>
+      </header>
+      <p class="privacy-strip"><i data-i="lock" data-s="13"></i><span id="privacy-text"></span></p>
+      <main id="krok" tabindex="-1"></main>
+      <footer class="focus-footer">
+        <span>Orientační hodnocení, nenahrazuje finanční poradenství.</span>
+        <span>Provozovatel: Michal Pelech · IČ: 76565076 · info@michalpelech.cz</span>
+      </footer>
+    </div>
+
+    <dialog id="odchod" class="dialog" aria-labelledby="odchod-nadpis">
+      <span class="warn-icon"><i data-i="triangle-alert" data-s="20"></i></span>
+      <h2 id="odchod-nadpis">Opravdu odejít?</h2>
+      <p>Vaši smlouvu ani odpovědi nikde neukládáme. Když stránku zavřete nebo obnovíte, budete muset začít znovu.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger-outline" id="odejit">Odejít a smazat</button>
+        <button type="button" class="btn primary" id="zustat">Zůstat</button>
+      </div>
+    </dialog>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

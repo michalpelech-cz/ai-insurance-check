@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_CONTRACT } from "../src/demo";
-import { porovnej } from "../src/porovnani";
+import { DEMO_CONTRACT } from "../src/zivotni/demo";
+import { porovnej } from "../src/zivotni/porovnani";
 
 describe("porovnej", () => {
   it("stejné smlouvy nemají žádný rozdíl", () => {
