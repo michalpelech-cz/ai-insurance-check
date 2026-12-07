@@ -3,3 +3,6 @@ dist
 .env
 *.pdf
 vzorky/
+
+# Přehledy podmínek nahrané uživateli, čekají na ruční kontrolu
+data/ke-schvaleni/

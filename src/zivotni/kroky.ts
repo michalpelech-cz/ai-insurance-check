@@ -360,7 +360,7 @@ function podminkyHtml(c: Contract): string {
     return `<div class="panel wide no-print" id="podminky">
       <h2>Zpřesněte výsledek pojistnými podmínkami</h2>
       <p>${t("Podmínky tohoto produktu zatím v databázi nemáme, výluky a omezení proto report neukazuje. Pokud je máte v PDF (pojišťovna je posílá spolu se smlouvou), nahrajte je a doplníme, kdy pojišťovna plní a kdy ne.")}</p>
-      <p>${t("Pojistné podmínky jsou obecný dokument bez vašich údajů. Jejich text se odešle AI ke čtení, nikam se neukládá. Smlouvu sem nenahrávejte.")}</p>
+      <p>${t("Pojistné podmínky jsou obecný dokument bez vašich údajů. Jejich text se odešle AI ke čtení. Samotný dokument neukládáme; uložíme jen přehled výluk, který z něj vznikne, aby ho po naší kontrole mohli využít další lidé se stejným produktem. Smlouvu sem nenahrávejte.")}</p>
       <div class="upload-row">
         <button type="button" class="btn secondary" id="nahrat-podminky">Nahrát pojistné podmínky (PDF)</button>
         <input type="file" id="soubor-podminek" accept="application/pdf,.pdf" hidden />

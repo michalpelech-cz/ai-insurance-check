@@ -7,6 +7,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/podminky";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
 import { prectiPodminky } from "./podminky";
+import { ulozKeSchvaleni } from "./uloziste";
 
 const PORT = Number(process.env.PORT ?? 8787);
 const MAX_BODY = 300_000;
@@ -47,6 +48,7 @@ createServer(async (req, res) => {
       );
       const podminky = await prectiPodminky(text, platne, MODEL);
       if (!podminky) return odpovez(502, { chyba: "Podmínky se nepodařilo přečíst." });
+      if (podminky.jsouToPodminky) await ulozKeSchvaleni(podminky, text);
       return odpovez(200, podminky);
     }
     const { text } = JSON.parse(await precti(req)) as { text?: unknown };

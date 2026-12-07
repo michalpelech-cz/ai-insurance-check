@@ -55,8 +55,30 @@ export function typySmlouvy(c: Contract): TypSekce[] {
   return TYPY_SEKCI.filter((t) => ma[t]);
 }
 
+const bezDiakritiky = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const OBECNA_SLOVA = new Set([
+  "pojistovna", "pojisteni", "zivotni", "rizikove", "investicni", "kapitalove", "ceska", "a", "s", "as", "pro", "na",
+  "zvlastni", "vseobecne", "pojistne", "podminky", "produkt",
+]);
+
+/**
+ * Klíčová slova, podle kterých se záznam páruje se smlouvou: první výrazné
+ * slovo pojišťovny a výrazná slova názvu produktu. Null, když název produktu
+ * nic výrazného neobsahuje a záznam by se pároval s čímkoli.
+ */
+export function klicoveShody(pojistovna: string, produkt: string): ProductRecord["shoda"] | null {
+  const slova = (text: string) =>
+    bezDiakritiky(text)
+      .split(/[^a-z0-9.]+/)
+      .map((x) => x.replace(/^\.+|\.+$/g, ""))
+      .filter((x) => x && !OBECNA_SLOVA.has(x.replace(/\./g, "")));
+  const p = slova(pojistovna)[0];
+  const nazev = slova(produkt).filter((x) => x !== p);
+  return p && nazev.length ? { pojistovna: [p], produkt: [nazev.join(" ")] } : null;
+}
+
 /** Převede podmínky přečtené modelem na stejný záznam, jaký má databáze produktů. */
-export function naZaznam(p: Podminky, c: Contract): ProductRecord {
+export function naZaznam(p: Podminky, c?: Contract): ProductRecord {
   const pojisteni: ProductRecord["pojisteni"] = {};
   for (const s of p.sekce) {
     const { typ, omezeni, ...pole } = s;
@@ -65,12 +87,14 @@ export function naZaznam(p: Podminky, c: Contract): ProductRecord {
       omezeni,
     };
   }
+  const pojistovna = p.pojistovna ?? c?.pojistovna ?? "Pojišťovna neuvedena";
+  const produkt = p.produkt ?? c?.produkt ?? "produkt neuveden";
   return {
-    pojistovna: p.pojistovna ?? c.pojistovna ?? "Pojišťovna neuvedena",
-    produkt: p.produkt ?? c.produkt ?? "produkt neuveden",
-    shoda: { pojistovna: [], produkt: [] },
+    pojistovna,
+    produkt,
+    shoda: (p.pojistovna && p.produkt && klicoveShody(p.pojistovna, p.produkt)) || { pojistovna: [], produkt: [] },
     verzePodminek: p.verze,
-    obecne: Object.fromEntries(p.obecne.map((v, i) => [String(i), v])),
+    obecne: Object.fromEntries(p.obecne.map((v, i) => [`bod${i + 1}`, v])),
     pojisteni,
   };
 }

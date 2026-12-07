@@ -13,7 +13,13 @@ Webová aplikace, která vyhodnotí smlouvu životního pojištění podle situa
 
 ## Pojistné podmínky
 
-Výluky a omezení bere report z databáze `data/produkty/`. Když v ní produkt není, může uživatel v kroku 5 nahrát PDF pojistných podmínek. Text se vytáhne v prohlížeči, odmítne se dokument s rodným číslem (smlouva) a zbytek jde na `/api/podminky` (`server/podminky.ts`), kde ho model převede do struktury `src/zivotni/podminky.ts`. Výsledek je označený jako neověřený a nikam se neukládá.
+Výluky a omezení bere report z databáze `data/produkty/`. Když v ní produkt není, může uživatel v kroku 5 nahrát PDF pojistných podmínek. Text se vytáhne v prohlížeči, odmítne se dokument s rodným číslem (smlouva) a zbytek jde na `/api/podminky` (`server/podminky.ts`), kde ho model převede do struktury `src/zivotni/podminky.ts`. Výsledek je ve výsledku označený jako neověřený.
+
+Server přehled (ne text dokumentu) uloží do `data/ke-schvaleni/` (mimo git; složku lze změnit proměnnou `PODMINKY_KE_SCHVALENI`). Ostatním uživatelům se nabídne až po ruční kontrole:
+
+1. Otevřete soubor a porovnejte body s podmínkami, opravte chyby.
+2. Zkontrolujte `shoda` (klíčová slova pojišťovny a produktu bez diakritiky, podle kterých se záznam páruje se smlouvou) a doplňte `overeno` datem kontroly.
+3. Přesuňte soubor do `data/produkty/`, commitněte a nasaďte.
 
 ## Uspořádání kódu
 

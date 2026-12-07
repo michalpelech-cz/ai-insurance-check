@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_CONTRACT } from "../src/zivotni/demo";
-import { naZaznam, typySmlouvy, vypadaJakoSmlouva, type Podminky } from "../src/zivotni/podminky";
-import { podminkyProSmlouvu } from "../src/zivotni/produkty";
+import { klicoveShody, naZaznam, typySmlouvy, vypadaJakoSmlouva, type Podminky } from "../src/zivotni/podminky";
+import { najdiProdukt, podminkyProSmlouvu } from "../src/zivotni/produkty";
 
 const PODMINKY: Podminky = {
   jsouToPodminky: true,
@@ -58,5 +58,20 @@ describe("nahrané pojistné podmínky", () => {
   it("pozná, že uživatel nahrál smlouvu místo podmínek", () => {
     expect(vypadaJakoSmlouva("Pojistník: r. č. 865412/0123")).toBe(true);
     expect(vypadaJakoSmlouva("Článek 12/2024 se použije obdobně. Tel. 241 114 114.")).toBe(false);
+  });
+
+  it("odvodí klíčová slova pro párování se smlouvou", () => {
+    expect(klicoveShody("Generali Česká pojišťovna a.s.", "Rizikové životní pojištění Bel Mondo 20")).toEqual({
+      pojistovna: ["generali"],
+      produkt: ["bel mondo 20"],
+    });
+    expect(klicoveShody("ČSOB Pojišťovna", "Životní pojištění")).toBeNull();
+  });
+
+  it("uložený záznam se spáruje se smlouvou stejného produktu", () => {
+    const zaznam = naZaznam({ ...PODMINKY, pojistovna: "Simplea pojišťovna, a.s.", produkt: "Simplea 2.0" });
+    const smlouva = { ...DEMO_CONTRACT, pojistovna: "Simplea pojišťovna", produkt: "Životní pojištění Simplea 2.0" };
+    expect(najdiProdukt(smlouva, [zaznam])).toBe(zaznam);
+    expect(najdiProdukt(DEMO_CONTRACT, [zaznam])).toBeNull();
   });
 });
