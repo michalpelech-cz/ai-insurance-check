@@ -99,7 +99,7 @@ dojdou na server.
 
 ## PDF report
 
-Tlačítko „Stáhnout report (PDF)“ sestaví soubor přímo v prohlížeči (`src/zivotni/report-pdf.ts`,
+Tlačítko „Stáhnout výsledek (PDF)“ sestaví soubor přímo v prohlížeči (`src/zivotni/report-pdf.ts`,
 knihovna pdf-lib). Na server se kvůli němu nic neposílá. Knihovna a písma Geist
 (`src/jadro/pisma/`, licence OFL) se načtou až při prvním kliknutí. Texty sdílí s obrazovkou přes
 `src/zivotni/report-texty.ts`, takže se report a výsledek na webu nerozejdou.

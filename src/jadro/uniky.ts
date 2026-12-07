@@ -113,9 +113,9 @@ export const TYPY_PO_SKRYTI: [TypUdaje, string][] = [
 
 /** Jiné problémy s anonymizovaným textem, které může uživatel nahlásit. */
 export const PROBLEMY = {
-  zakryto_zbytecne: ["Zakryli jsme něco zbytečně", "Třeba název produktu nebo částku, kterou potřebujete vyhodnotit."],
+  zakryto_zbytecne: ["Odstranili jsme něco zbytečně", "Třeba název produktu nebo částku, kterou potřebujete vyhodnotit."],
   udaj_nezakryty: ["Osobní údaj zůstal nezakrytý", "Skryjte ho v textu, my se dozvíme jen typ údaje."],
-  necitelny_text: ["Text je nečitelný nebo rozházený", "Například u fotky nebo skenu smlouvy."],
+  necitelny_text: ["Text je nečitelný nebo rozházený", "Například tabulky, ve kterých se rozpadly sloupce."],
   chybi_cast: ["Chybí část smlouvy", "Některé strany nebo tabulky se nenačetly."],
   jine: ["Něco jiného", ""],
 } as const;

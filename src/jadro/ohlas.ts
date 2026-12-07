@@ -17,16 +17,16 @@ export function ohlasHtml(): string {
     </div>
     <div class="fb-cols">
       <div class="fb-col rating">
-        ${cislo(1, "Jak jste spokojeni?")}
-        <div class="rating-scale" role="group" aria-label="Spokojenost od 1 do 5">
+        ${cislo(1, "Jak hodnotíte kontrolu?")}
+        <div class="rating-scale" role="group" aria-label="Hodnocení od 1 do 5">
           ${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-znamka="${n}" aria-pressed="false">${n}</button>`).join("")}
         </div>
-        <div class="scale-ends"><span>Vůbec</span><span>Velmi</span></div>
+        <div class="scale-ends"><span>Špatně</span><span>Výborně</span></div>
         <p class="fb-status" id="stav-hodnoceni" role="status"></p>
       </div>
       <form class="fb-col interest" id="zajem" novalidate>
-        ${cislo(2, "Co dalšího byste chtěli zkontrolovat?")}
-        <p>Všechno by fungovalo stejně jako tato kontrola: anonymně, bez osobních údajů.</p>
+        ${cislo(2, "Co dalšího vám máme pomoct zkontrolovat?")}
+        <p>Fungovalo by to stejně jako tato kontrola: bez účtu, anonymně.</p>
         <div class="chips">
           ${Object.entries(TEMATA)
             .map(
@@ -39,12 +39,12 @@ export function ohlasHtml(): string {
           <input type="email" id="zajem-email" placeholder="E-mail, až to spustíme (nepovinné)" aria-label="E-mail (nepovinné)" autocomplete="email" />
           <button type="submit">Odeslat</button>
         </div>
-        <p class="fb-note">E-mail ukládáme odděleně od kontroly a použijeme ho jen pro tuto zprávu.</p>
+        <p class="fb-note">Odesláním souhlasíte s použitím e-mailu jen pro tuto zprávu. E-mail uložíme odděleně od kontroly nejdéle na dva roky.</p>
         <p class="fb-status" id="stav-zajmu" role="status"></p>
       </form>
       <div class="fb-col share">
         ${cislo(3, "Pošlete to dál")}
-        <p>Znáte někoho, kdo má životní pojistku a neví, co kryje?</p>
+        <p>Znáte někoho, kdo má životní pojištění a neví, co kryje?</p>
         <button type="button" class="copy-link" id="kopirovat">${ikona("link")}<span>Zkopírovat odkaz</span></button>
         <div class="share-buttons">
           <a id="sdilet-email">${ikona("mail", 14)}E-mail</a>
@@ -98,7 +98,7 @@ export function ohlasChovani() {
 
   // 3) Sdílí se jen adresa homepage.
   const odkaz = `${location.origin}/`;
-  const text = "Zkontroluj si životní pojistku. Je to anonymní a bez registrace:";
+  const text = "Zkontroluj si životní pojištění. Je to anonymní a bez registrace:";
   $<HTMLAnchorElement>("sdilet-email").href =
     `mailto:?subject=${encodeURIComponent("Kontrola životního pojištění")}&body=${encodeURIComponent(`${text} ${odkaz}`)}`;
   $<HTMLAnchorElement>("sdilet-zprava").href = `sms:?&body=${encodeURIComponent(`${text} ${odkaz}`)}`;

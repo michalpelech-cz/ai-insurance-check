@@ -334,6 +334,13 @@ button {
   line-height: 1.45;
   color: var(--muted);
 }
+.dz-promise {
+  max-width: 340px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
 .dz-error {
   font-size: 13px;
   font-weight: 500;
@@ -610,7 +617,19 @@ button {
 .never-sent > .ik {
   color: var(--accent);
 }
+.ns-rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ns-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 .never-sent p {
+  flex: 0 0 200px;
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
@@ -2757,7 +2776,14 @@ button {
     flex-basis: 100%;
   }
   .never-sent {
+    align-items: flex-start;
+  }
+  .ns-row {
     flex-wrap: wrap;
+    gap: 8px;
+  }
+  .never-sent p {
+    flex-basis: 100%;
   }
   .never-sent ul {
     flex-basis: 100%;

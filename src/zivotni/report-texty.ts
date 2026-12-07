@@ -2,13 +2,13 @@ import { kc } from "../jadro/dom";
 import type { Finding } from "./evaluate";
 
 /** Texty společné pro výsledek na obrazovce a pro PDF report. */
-export const POPISKY = { ok: "V pořádku", hrana: "Na hraně", nedostatecne: "Nedostatečné", info: "Informace" } as const;
-export const V_CENE = "v ceně navýšení jiného stupně";
+export const POPISKY = { ok: "V pořádku", hrana: "Na hraně", nedostatecne: "Pod minimem", info: "Informace" } as const;
+export const V_CENE = "bez příplatku, součást navýšení jiného stupně";
 
 export const textZmeny = (x: number | null) =>
   x === null ? "cenu určí pojišťovna" : x === 0 ? V_CENE : `${x > 0 ? "+" : "−"}${kc(Math.abs(x))} měsíčně`;
 
-export const tvarUprav = (n: number) => (n === 1 ? "úprava" : n >= 2 && n <= 4 ? "úpravy" : "úprav");
+export const tvarZmen = (n: number) => (n === 1 ? "změna krytí" : n >= 2 && n <= 4 ? "změny krytí" : "změn krytí");
 
 /** Popisky k jednomu hodnocenému riziku: jednotka, text u stupnice a věta o tom, kolik chybí. */
 export function popisNalezu(n: Finding) {
@@ -33,4 +33,4 @@ export function popisNalezu(n: Finding) {
 }
 
 export const UPOZORNENI =
-  "Orientační výpočet, ne finanční poradenství ani doporučení ke konkrétní smlouvě. Vychází jen z údajů ve smlouvě a z vašich odpovědí; nezná váš zdravotní stav, další smlouvy ani přesné znění pojistných podmínek. Uvedené ceny jsou odhad. Než smlouvu změníte nebo zrušíte, poraďte se s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.";
+  "Orientační hodnocení, ne finanční poradenství ani doporučení ke konkrétní smlouvě. Vychází jen z údajů ve smlouvě a z vašich odpovědí a nezná váš zdravotní stav, další smlouvy ani přesné znění pojistných podmínek. Uvedené ceny jsou odhad. Než smlouvu změníte nebo zrušíte, poraďte se s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.";

@@ -113,26 +113,26 @@ export function krokNahled(
           <span class="hs-done">${ikona("circle-check")}Skryto.</span>
           <span class="hs-ask">O jaký údaj šlo?</span>
           <div class="hs-chips">${TYPY_PO_SKRYTI.map(([k, popis]) => `<button type="button" data-typ="${k}">${popis}</button>`).join("")}</div>
-          <span class="hs-hint">Posíláme jen typ a tvar údaje</span>
+          <span class="hs-hint">Odešleme jen typ údaje a jeho tvar (např. „Aaaa Aaaaaaaa“), ne samotný údaj.</span>
           <button type="button" class="hs-skip" data-typ="">Přeskočit</button>
         </div>
         <div class="document-wrap">
           <div class="document-body" id="dokument" tabindex="0" aria-label="Text, který se odešle"></div>
-          <button type="button" class="selection-popover" id="skryt-vyber" hidden>${ikona("eye-off", 14)}Skrýt údaj</button>
+          <button type="button" class="selection-popover" id="skryt-vyber" hidden>${ikona("eye-off", 14)}Skrýt označené</button>
         </div>
         <div class="viewer-footer">
           <span class="footer-note">${ikona("lock")}<span>Odejde jen tento text. Originál smlouvy zůstane u vás.</span></span>
-          <button type="button" class="btn primary" id="odeslat">Odeslat k vyhodnocení${ikona("arrow-right")}</button>
+          <button type="button" class="btn primary" id="odeslat">Odeslat AI ke čtení${ikona("arrow-right")}</button>
         </div>
       </div>
-      <p class="report-row">${ikona("flag", 14)}<span>Zakryli jsme něco zbytečně, nebo je text nečitelný?</span>
+      <p class="report-row">${ikona("flag", 14)}<span>Odstranili jsme něco zbytečně, nebo je text nečitelný?</span>
         <button type="button" class="link-btn" id="nahlasit">Nahlásit jiný problém</button>
         <span class="report-state" id="hlaseni-stav" role="status"></span></p>
       <dialog class="dialog report-dialog" id="problem" aria-labelledby="problem-nadpis">
         <form method="dialog" id="problem-form">
           <div class="rd-head">
             <div><h2 id="problem-nadpis">Nahlásit jiný problém</h2>
-              <p>Vyberte, čeho se problém týká. Posíláme jen vaši volbu, žádný text smlouvy.</p></div>
+              <p>Vyberte, čeho se problém týká. Pošleme vaši volbu a odhad pojišťovny, žádný text smlouvy.</p></div>
             <button type="button" class="rd-close" id="problem-zavrit" aria-label="Zavřít">${ikona("x", 18)}</button>
           </div>
           <div class="rd-options">${(Object.entries(PROBLEMY) as [Problem, readonly [string, string]][])

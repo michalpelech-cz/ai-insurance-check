@@ -65,14 +65,14 @@ export function souhrn(report: Report, soucasnePojistne: number | null): Souhrn 
   for (const n of nedostatky) {
     kroky.push({
       druh: "navysit",
-      text: `${n.osoba}: ${n.riziko} – navýšit o ${castka(n.minimum - n.ma, n.jednotka)}`,
+      text: `${n.osoba}: ${n.riziko} – do minima chybí ${castka(n.minimum - n.ma, n.jednotka)}`,
       mesicne: n.cenaDoplneni,
     });
   }
   for (const u of report.uspory) {
     kroky.push({
       druh: "zrusit",
-      text: `${u.osoba}: zrušit ${u.nazev}`,
+      text: `${u.osoba}: ${u.nazev} – pojištění s malým užitkem`,
       mesicne: -u.pojistne,
     });
   }
@@ -97,7 +97,7 @@ export function souhrn(report: Report, soucasnePojistne: number | null): Souhrn 
       ? `Smlouva má ${nedostatky.length === 1 ? "jednu vážnou mezeru" : `vážné mezery (${nedostatky.length})`}: při některých událostech by domácnost nevyšla s penězi.`
       : verdikt === "mezery"
         ? "Smlouva pokrývá to nezbytné. U některých rizik ale nenahradí celý příjem."
-        : "Smlouva je vzhledem k vaší situaci nastavená dobře.";
+        : "Podle našich pravidel jsou všechna hodnocená rizika v pořádku.";
 
   return {
     verdikt,

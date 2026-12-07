@@ -7,7 +7,7 @@ import { PDFDocument, rgb, type PDFFont, type PDFPage, type RGB } from "pdf-lib"
 import { kc, mezery } from "../jadro/dom";
 import type { Finding, Report } from "./evaluate";
 import type { ConditionNote } from "./produkty";
-import { popisNalezu, POPISKY, textZmeny, tvarUprav, UPOZORNENI, V_CENE } from "./report-texty";
+import { popisNalezu, POPISKY, textZmeny, tvarZmen, UPOZORNENI, V_CENE } from "./report-texty";
 import type { Contract } from "./schema";
 import { souhrn, type Prideleni } from "./souhrn";
 
@@ -196,7 +196,7 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   const keZvazeni = s.kroky.filter((k) => k.druh === "zvazit");
   {
     const vnitrni = OBSAH - 36;
-    const titulek = nutne.length ? `${nutne.length} ${tvarUprav(nutne.length)} za celou smlouvu` : "Žádná úprava není nutná";
+    const titulek = nutne.length ? `${nutne.length} ${tvarZmen(nutne.length)}` : "Žádná změna krytí není nutná";
     const polozky = nutne.length
       ? nutne.map((k) => zalom(`${k.text} (${textZmeny(k.mesicne)})`, S.text, vnitrni - 12))
       : [zalom("Všechna hodnocená rizika pokrývají aspoň nezbytné minimum.", S.text, vnitrni - 12)];
@@ -238,18 +238,18 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
 
   // ---------- Další peníze / ke zvážení ----------
   if (data.rozpocet?.polozky.length) {
-    nadpis("Kam dát další peníze");
-    odstavec(`Při celkovém pojistném ${kc(data.rozpocet.celkem)} měsíčně doporučujeme částku nad nutné úpravy rozdělit takto:`, S.tlumeny);
+    nadpis("Rozdělení dalšího rozpočtu");
+    odstavec(`Při celkovém pojistném ${kc(data.rozpocet.celkem)} měsíčně vychází rozdělení částky nad nutné změny takto:`, S.tlumeny);
     y += 6;
     odrazky(
       data.rozpocet.polozky.map(
         (p) =>
-          `${p.osoba}: ${p.riziko} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} (${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})`,
+          `${p.osoba}: ${p.riziko} – o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} (${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})`,
       ),
     );
   } else if (keZvazeni.length) {
     nadpis("Ke zvážení");
-    odstavec("Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.", S.tlumeny);
+    odstavec("Tyto změny nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.", S.tlumeny);
     y += 6;
     odrazky(keZvazeni.map((k) => `${k.text} (${textZmeny(k.mesicne)})`));
   }

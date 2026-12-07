@@ -9,7 +9,7 @@ import { aktualniCastka, type Contract, type Coverage, type Person } from "./sch
 import { TYPY_UDAJU, type TypUdaje } from "../jadro/uniky";
 import type { DataReportu } from "./report-pdf";
 import { stahniReport } from "./report-stazeni";
-import { popisNalezu, POPISKY, textZmeny, tvarUprav, UPOZORNENI, V_CENE } from "./report-texty";
+import { popisNalezu, POPISKY, textZmeny, tvarZmen, UPOZORNENI, V_CENE } from "./report-texty";
 import { rozdelRozpocet, souhrn } from "./souhrn";
 import { zaznamStatistiky } from "./statistika";
 
@@ -131,8 +131,8 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
       <section class="step two-col">
         <div class="step-left">
           <div class="header-copy">
-            <h1>Přehled plnění</h1>
-            <p class="lead">Takhle AI přečetla vaši smlouvu. Zkontrolujte, že sedí s papírem, a pokračujte.</p>
+            <h1>Co AI přečetla ze smlouvy</h1>
+            <p class="lead">Porovnejte částky se smlouvou a případné chyby opravte. Pak pokračujte.</p>
           </div>
           ${
             meta || c.pojistneMesicne
@@ -151,7 +151,7 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
           ${
             udaje.length && !maDite
               ? ""
-              : `<p class="note">${udaje.length ? "" : "AI vidělo jen parametry smlouvy, bez jmen a rodných čísel."}${
+              : `<p class="note">${udaje.length ? "" : "AI viděla jen parametry smlouvy, tedy pojištění, částky a doby."}${
                   maDite ? " U dětí hodnotíme jen závažná onemocnění a trvalé následky úrazu." : ""
                 }</p>`
           }
@@ -233,20 +233,18 @@ export function krokDotaznik(
     <section class="step on-surface">
       <div class="header-copy">
         <h1>Kolik byste skutečně potřebovali?</h1>
-        <p class="lead">${
-          dospeli.length > 1 ? "Pár otázek o každém dospělém a o domácnosti." : "Devět otázek o příjmu a domácnosti."
-        } Odpovědi se do AI neposílají.</p>
+        <p class="lead">Několik otázek o příjmu a domácnosti. Odpovědi se do AI neposílají.</p>
       </div>
       <details class="why">
         <summary>${ikona("lightbulb", 18)}<b>Proč to potřebujeme vědět</b><span class="teaser">· bez toho nejde smlouvu posoudit</span>
           <span class="lbl closed">Zobrazit</span><span class="lbl opened">Skrýt</span>${ikona("chevron-down", 18, "closed")}${ikona("chevron-up", 18, "opened")}</summary>
         <div class="why-body">
-          <p>${t("Kvalitu smlouvy nejde posoudit bez znalosti vaší situace. Stejná pojistka může jedné domácnosti stačit a druhou nechat bez peněz. Vaše odpovědi nám řeknou, kolik byste při vážné události skutečně potřebovali.")}</p>
+          <p>${t("Kvalitu smlouvy nejde posoudit bez znalosti vaší situace. Stejné pojištění může jedné domácnosti stačit a druhou nechat bez peněz. Vaše odpovědi nám řeknou, kolik byste při vážné události skutečně potřebovali.")}</p>
           <div class="why-example">
             <span class="lbl">Příklad</span>
-            <span class="intro">${t("Pojištění závažných onemocnění na 230 000 Kč:")}</span>
-            <div><span>Bez dluhů, bez dětí</span><b class="yes">stačí</b></div>
-            <div><span>Hypotéka a dvě děti</span><b class="no">nestačí</b></div>
+            <span class="intro">${t("Pojištění smrti na 1 000 000 Kč:")}</span>
+            <div><span>Nikdo na vás nezávisí</span><b class="yes">nemusí být potřeba</b></div>
+            <div><span>Partner, dvě děti a hypotéka</span><b class="no">nemusí stačit</b></div>
           </div>
         </div>
       </details>
@@ -260,7 +258,7 @@ export function krokDotaznik(
               <span class="who">${t(kdoJe(o))}</span>
               <p class="why-text">${t(
                 i === 0
-                  ? "Z příjmu spočítáme, o kolik peněz byste přišli při nemoci nebo invaliditě a kolik by z toho doplatil stát."
+                  ? "Z příjmu spočítáme, o kolik peněz byste přišli při nemoci nebo invaliditě a kolik by z toho pokryly státní dávky."
                   : "Každý dospělý má jiný příjem i jiný nárok na dávky od státu, proto se ptáme zvlášť.",
               )}</p>
             </div>
@@ -268,7 +266,7 @@ export function krokDotaznik(
               ${vyber(`status-${i}`, "Zdroj příjmu", STATUSY, p?.status ?? "zamestnanec")}
               ${pole(`prijem-${i}`, "Čistý měsíční příjem", p?.prijem, "Kč", true, "Na rodičovské uveďte očekávaný příjem po návratu.")}
               ${pole(`vek-${i}`, "Věk", o.vek, "let", true)}
-              ${pole(`vz-${i}`, "OSVČ: vyměřovací základ", p?.vymerovaciZaklad, "Kč", false, "Bez něj použijeme odhad.")}
+              ${pole(`vz-${i}`, "OSVČ: vyměřovací základ", p?.vymerovaciZaklad, "Kč", false, "Nevíte? Nechte prázdné, použijeme odhad.")}
               ${vyber(`nem-${i}`, "OSVČ: nemocenské pojištění", [["ne", "Ne"], ["ano", "Ano"]], p?.nemocenske ? "ano" : "ne")}
             </div>
           </div>`;
@@ -277,7 +275,7 @@ export function krokDotaznik(
       <div class="group">
         <div class="group-label">
           <h2>Domácnost</h2>
-          <p class="why-text">${t("Výdaje a dluhy ukazují, kolik domácnost potřebuje, aby vyšla. Úspory část výpadku pokryjí a věk dětí určuje, jak dlouho by vás rodina potřebovala.")}</p>
+          <p class="why-text">${t("Výdaje a dluhy ukazují, kolik domácnost potřebuje, aby vyšla. Věk dětí určuje, jak dlouho by vás rodina potřebovala. Úspory zohledníme u pracovní neschopnosti.")}</p>
         </div>
         <div class="fields">
           ${pole("vydaje", "Měsíční výdaje vč. splátek", predvyplneno?.vydaje, "Kč", true)}
@@ -293,7 +291,7 @@ export function krokDotaznik(
           <span class="track" aria-hidden="true"></span>
           <span class="switch-text">
             <b>Přispět anonymně do statistik</b>
-            <span>${t("Uložíme jen hrubý souhrn: pojišťovnu, produkt, zaokrouhlené částky a pásma věku, příjmu a výdajů. Žádné jméno ani přesné údaje. Z těchto dat vznikají přehledy o tom, jak jsou lidé v Česku pojištění. Můžete to vypnout.")}</span>
+            <span>${t("Uložíme jen hrubý souhrn: pojišťovnu, produkt, zaokrouhlené částky a pásma věku, příjmu, výdajů, dluhů a úspor. Žádné jméno ani přesné údaje. Můžete to vypnout.")}</span>
           </span>
         </label>
         <details class="stat-preview" id="stat-detail">
@@ -420,9 +418,9 @@ function podminkyHtml(c: Contract): string {
   const zaznam = zDatabaze ?? NAHRANE.get(c);
   if (!zaznam) {
     return `<div class="panel wide no-print" id="podminky">
-      <h2>Zpřesněte výsledek pojistnými podmínkami</h2>
-      <p>${t("Podmínky tohoto produktu zatím v databázi nemáme, výluky a omezení proto report neukazuje. Pokud je máte v PDF (pojišťovna je posílá spolu se smlouvou), nahrajte je a doplníme, kdy pojišťovna plní a kdy ne.")}</p>
-      <p>${t("Pojistné podmínky jsou obecný dokument bez vašich údajů. Jejich text se odešle AI ke čtení. Samotný dokument neukládáme; uložíme jen přehled výluk, který z něj vznikne, aby ho po naší kontrole mohli využít další lidé se stejným produktem. Smlouvu sem nenahrávejte.")}</p>
+      <h2>Doplňte výluky z pojistných podmínek</h2>
+      <p>${t("Podmínky tohoto produktu zatím v databázi nemáme, výluky a omezení proto výsledek neukazuje. Pokud je máte v PDF (pojišťovna je posílá spolu se smlouvou), nahrajte je a doplníme, kdy pojišťovna plní a kdy ne.")}</p>
+      <p>${t("Pojistné podmínky bývají obecný dokument bez vašich údajů. Jejich text se odešle AI ke čtení. Samotný dokument neukládáme; uložíme jen přehled výluk, který z něj vznikne, aby ho po naší kontrole mohli využít další lidé se stejným produktem. Smlouvu sem nenahrávejte.")}</p>
       <div class="upload-row">
         <button type="button" class="btn secondary" id="nahrat-podminky">Nahrát pojistné podmínky (PDF)</button>
         <input type="file" id="soubor-podminek" accept="application/pdf,.pdf" hidden />
@@ -489,7 +487,7 @@ function nahraniPodminek(c: Contract) {
     } catch (e) {
       chyba(
         e instanceof TypeError
-          ? "Server není dostupný. Zkontrolujte připojení a zkuste to znovu."
+          ? "Nepodařilo se spojit se službou. Zkontrolujte připojení a zkuste to znovu."
           : "Podmínky se nepodařilo přečíst. Zkuste to prosím znovu.",
       );
     }
@@ -510,19 +508,19 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
 
   kam.innerHTML = `
     <section class="step">
-      <div class="header-copy"><h1>Jak na tom vaše smlouva je</h1></div>
+      <div class="header-copy"><h1>Jak je na tom vaše smlouva</h1></div>
       <div class="verdict-row">
         <div class="verdict-card">
           <h2>${t(s.veta)}</h2>
           <div class="counts">
             <div class="ok"><b>${pocet("ok")}</b>V pořádku</div>
             <div class="edge"><b>${pocet("hrana")}</b>Na hraně</div>
-            <div class="bad"><b>${pocet("nedostatecne")}</b>Nedostatečné</div>
+            <div class="bad"><b>${pocet("nedostatecne")}</b>Pod minimem</div>
           </div>
         </div>
         <div class="fix-card">
-          <span class="fix-eyebrow">Navrhované úpravy</span>
-          <h2>${nutne.length ? `${nutne.length} ${tvarUprav(nutne.length)} za celou smlouvu` : "Žádná úprava není nutná"}</h2>
+          <span class="fix-eyebrow">Co by krytí doplnilo</span>
+          <h2>${nutne.length ? `${nutne.length} ${tvarZmen(nutne.length)}` : "Žádná změna krytí není nutná"}</h2>
           ${
             nutne.length
               ? `<div class="fix-list">${nutne
@@ -544,8 +542,8 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
       ${
         lzeRozdelit
           ? `<div class="panel no-print-empty">
-               <h2>Kam dát další peníze</h2>
-               <p>${t("Zadejte, kolik chcete za pojištění platit celkem. Částku nad nutné úpravy rozdělíme mezi rizika, kde krytí nejvíc zaostává za plnou náhradou příjmu.")}</p>
+               <h2>Rozdělení dalšího rozpočtu</h2>
+               <p>${t("Zadejte, kolik chcete za pojištění platit celkem. Ukážeme, kam by šla částka nad rámec nutných změn, tedy tam, kde krytí nejvíc zaostává za plnou náhradou příjmu.")}</p>
                <div class="budget-row">
                  <div class="field"><label for="rozpocet">Měsíční pojistné celkem</label>
                    <div class="input"><input type="text" inputmode="numeric" id="rozpocet" value="${tisice(vychoziRozpocet)}" autocomplete="off" /><span class="unit">Kč</span></div></div>
@@ -554,7 +552,7 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
              </div>`
           : keZvazeni.length
             ? `<div class="panel"><h2>Ke zvážení</h2>
-                 <p>${t("Tyto úpravy nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.")}</p>
+                 <p>${t("Tyto změny nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.")}</p>
                  <ul>${keZvazeni.map((k) => `<li>${t(k.text)} <span class="price">(${zmena(k.mesicne)})</span></li>`).join("")}</ul></div>`
             : ""
       }
@@ -587,7 +585,7 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
       <div class="step-actions">
         <span>Smlouva a odpovědi se smažou po zavření okna.</span>
         <button type="button" class="btn secondary" id="dalsi">Zkontrolovat další smlouvu${ikona("rotate-ccw")}</button>
-        <button type="button" class="btn primary" id="pdf">Stáhnout report (PDF)${ikona("download")}</button>
+        <button type="button" class="btn primary" id="pdf">Stáhnout výsledek (PDF)${ikona("download")}</button>
       </div>
       <p class="form-error pdf-error" id="chyba-pdf" role="alert"></p>
       ${ohlasHtml()}
@@ -637,16 +635,16 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
       rozpocet = volne >= 0 && polozky.length ? { polozky, celkem: poUpravach + vycerpano } : null;
       $("rozpocet-vysledek").innerHTML =
         volne < 0
-          ? `<p>Samotné nutné úpravy vyjdou na zhruba ${kc(poUpravach)} měsíčně, tedy o ${kc(-volne)} víc.</p>`
+          ? `<p>Samotné nutné změny vyjdou na zhruba ${kc(poUpravach)} měsíčně, tedy o ${kc(-volne)} víc.</p>`
           : !polozky.length
-            ? `<p>Po nutných úpravách zbývá ${kc(volne)} měsíčně, což na další krok navýšení nestačí.</p>`
+            ? `<p>Po nutných změnách zbývá ${kc(volne)} měsíčně, což na další krok navýšení nestačí.</p>`
             : `<ul>${polozky
                 .map(
                   (p) =>
-                    `<li>${t(p.osoba)}: ${t(p.riziko)} – navýšit o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="price">(${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})</span></li>`,
+                    `<li>${t(p.osoba)}: ${t(p.riziko)} – o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="price">(${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})</span></li>`,
                 )
                 .join("")}</ul>
-               <p><strong>Pojistné po všech úpravách: zhruba ${kc(poUpravach + vycerpano)} měsíčně.</strong></p>`;
+               <p><strong>Pojistné po všech změnách: zhruba ${kc(poUpravach + vycerpano)} měsíčně.</strong></p>`;
     };
     vstup.addEventListener("input", prekresli);
     prekresli();

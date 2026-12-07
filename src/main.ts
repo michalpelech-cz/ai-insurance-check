@@ -39,13 +39,13 @@ const MAX_VELIKOST = 20 * 1024 * 1024;
 const KROKY: [string, string][] = [
   ["Nahrání", "Vy"],
   ["Anonymizace", "Aplikace"],
-  ["Analýza", "AI"],
+  ["Čtení smlouvy", "AI"],
   ["Vaše situace", "Vy"],
   ["Výsledek", "Aplikace"],
 ];
 const SOUKROMI: Record<number, string> = {
-  2: "Smlouva je jen v tomto okně prohlížeče. Po zavření nebo obnovení stránky se vše smaže.",
-  3: "Smlouva je jen v tomto okně prohlížeče. Po zavření nebo obnovení stránky se vše smaže.",
+  2: "Zatím nic neodešlo. Smlouva je jen v tomto okně a po zavření nebo obnovení stránky se smaže.",
+  3: "Anonymní text jsme poslali AI ke čtení. Samotná smlouva zůstává jen v tomto okně a po zavření se smaže.",
   4: "Odpovědi se do AI neposílají. Do statistik jde jen hrubý anonymní souhrn, který můžete vypnout.",
   5: "Výsledek neukládáme. Než okno zavřete, stáhněte si ho jako PDF.",
 };
@@ -153,7 +153,7 @@ async function analyzuj() {
       body: JSON.stringify({ text: stav.text }),
     });
     const data = await res.json().catch(() => null);
-    if (!res.ok) throw new Error(data?.chyba ?? "Rozpoznání selhalo. Zkuste to prosím znovu.");
+    if (!res.ok) throw new Error(data?.chyba ?? "Smlouvu se nepodařilo přečíst. Zkuste to znovu.");
     stav.contract = ContractSchema.parse(data);
     stav.udaje = (Array.isArray(data.zbyleUdaje) ? data.zbyleUdaje : []).filter((x: unknown): x is TypUdaje => typeof x === "string" && Object.hasOwn(TYPY_UDAJU, x));
     stav.profil = null;
@@ -164,7 +164,7 @@ async function analyzuj() {
     analyzuje = false;
     chybaAnalyzy =
       e instanceof TypeError
-        ? "Server pro rozpoznání není dostupný. Zkontrolujte připojení a zkuste to znovu."
+        ? "Nepodařilo se spojit se službou. Zkontrolujte připojení a zkuste to znovu."
         : e instanceof Error && e.name !== "ZodError"
           ? e.message
           : "Odpověď AI se nepodařilo zpracovat. Zkuste to prosím znovu.";
@@ -193,7 +193,7 @@ async function nactiSoubor(file: File) {
   if (!jePdf) {
     zaznamenej(/^image\//.test(file.type) ? "sken" : "jiny_format");
     chyba.textContent = /^image\//.test(file.type)
-      ? "Fotky a skeny zatím neumíme přečíst. Nahrajte prosím PDF od pojišťovny."
+      ? "Fotky a skeny zatím neumíme přečíst. Nahrajte prosím PDF smlouvy, které vám poslala pojišťovna nebo které si stáhnete z klientského portálu."
       : "Tento formát nepodporujeme. Nahrajte prosím smlouvu v PDF.";
     return;
   }
@@ -207,7 +207,7 @@ async function nactiSoubor(file: File) {
     const text = await extractText(await file.arrayBuffer());
     if (text.replace(/\s/g, "").length < 200) {
       zaznamenej("sken");
-      chyba.textContent = "V souboru není čitelný text. Jde nejspíš o naskenovanou smlouvu, tu zatím neumíme přečíst.";
+      chyba.textContent = "V souboru není čitelný text, nejspíš jde o sken. Zkuste PDF, které si stáhnete z klientského portálu pojišťovny nebo které vám poslala e-mailem.";
       return;
     }
     stav = { ...prazdny(), text: redact(text).text };
@@ -216,7 +216,7 @@ async function nactiSoubor(file: File) {
   } catch {
     chyba.textContent = "Soubor se nepodařilo přečíst. Zkuste jiné PDF.";
   } finally {
-    nadpis.textContent = "Přetáhněte sem smlouvu";
+    nadpis.textContent = "Nahrajte PDF smlouvy";
   }
 }
 

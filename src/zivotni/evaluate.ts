@@ -233,7 +233,7 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         optimum,
         pozustali
           ? `Pozůstalí by od státu dostávali odhadem ${kc(duchody)} měsíčně. Minimum pokrývá doplacení dluhů a chybějící příjem rodiny, optimum přidává dva roční příjmy.`
-          : "Na příjmu této osoby nikdo nezávisí, pojištění smrti není nutné.",
+          : "Podle vašich odpovědí na příjmu této osoby nikdo nezávisí, pojištění smrti proto nehodnotíme jako nutné.",
         sazba(osoba, (c) => c.kryjeSmrt),
       );
     }
@@ -329,8 +329,8 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         ma,
         minimum,
         optimum,
-        `Od státu by při nemoci přišlo odhadem ${kc(odStatuDen * 30)} měsíčně. Rezervy pokryjí zhruba ${Math.floor(mesiceRezerv)} měsíců výdajů${
-          mesiceRezerv >= 12 ? ", proto není toto pojištění nezbytné" : ""
+        `Od státu by při nemoci přišlo odhadem ${kc(odStatuDen * 30)} měsíčně. Úspory pokryjí zhruba ${Math.floor(mesiceRezerv)} měsíců výdajů${
+          mesiceRezerv >= 12 ? ", proto toto pojištění není nezbytné" : ""
         }.`,
         sazba(osoba, (c) => c.typ === "pracovni_neschopnost"),
         "Kč/den",

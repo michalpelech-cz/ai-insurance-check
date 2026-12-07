@@ -45,7 +45,7 @@ export function povol(req: IncomingMessage, druh: Druh, ted = Date.now()): Verdi
   const [zaHodinu, zaDen] = LIMITY[druh];
   if (moje.filter((t) => ted - t < HODINA).length >= zaHodinu || moje.length >= zaDen) {
     casy.set(klic, moje);
-    return { ok: false, kod: 429, chyba: "Příliš mnoho požadavků z vaší adresy. Zkuste to prosím později." };
+    return { ok: false, kod: 429, chyba: "Dosáhli jste limitu kontrol z jedné adresy. Zkuste to prosím později." };
   }
   if (druh !== "drobne") {
     volaniModelu = volaniModelu.filter((t) => ted - t < DEN);

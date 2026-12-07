@@ -64,7 +64,7 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
     return odpovez(404, { chyba: "not_found" });
   }
   // Jen JSON: cizí stránka tak nemůže požadavek poslat prostým formulářem z prohlížeče návštěvníka.
-  if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) return odpovez(415, { chyba: "Neplatný požadavek." });
+  if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) return odpovez(415, { chyba: "Odeslání se nepovedlo. Zkuste to prosím znovu." });
 
   const druh = req.url === "/api/extract" ? "extract" : req.url === "/api/podminky" ? "podminky" : "drobne";
   /** Započítá požadavek do limitů; u volání modelu až po kontrole vstupu, aby nesmysly nevyčerpaly denní strop. */
@@ -78,19 +78,19 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
   try {
     if (req.url === "/api/krok") {
       const ok = await ulozKrok(JSON.parse(await precti(req, 200)));
-      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Odeslání se nepovedlo. Zkuste to prosím znovu." });
     }
     if (req.url === "/api/statistika") {
       const ok = await ulozStatistiku(JSON.parse(await precti(req, 40_000)));
-      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Odeslání se nepovedlo. Zkuste to prosím znovu." });
     }
     if (req.url === "/api/unik") {
       const ok = await ulozHlaseni(JSON.parse(await precti(req, 3000)));
-      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Odeslání se nepovedlo. Zkuste to prosím znovu." });
     }
     if (req.url === "/api/ohlas") {
       const ok = await ulozOhlas(JSON.parse(await precti(req, 2000)));
-      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Odeslání se nepovedlo. Zkuste to prosím znovu." });
     }
     if (req.url === "/api/podminky") {
       const { text, typy } = JSON.parse(await precti(req, MAX_BODY_PODMINKY)) as { text?: unknown; typy?: unknown };
@@ -113,7 +113,7 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
     }
     if (prekrocen()) return;
     const { contract, udaje } = await rozpoznej(text, MODEL);
-    if (!contract) return odpovez(502, { chyba: "Smlouvu se nepodařilo rozpoznat." });
+    if (!contract) return odpovez(502, { chyba: "Smlouvu se nepodařilo přečíst. Zkuste to znovu." });
     // Když si model všiml zbylého osobního údaje, uložíme jen typ a popisek a řekneme to uživateli.
     const zbyleUdaje = await ulozNalezyModelu(udaje, contract.pojistovna, contract.produkt).catch(() => []);
     odpovez(200, { ...contract, zbyleUdaje });
@@ -122,9 +122,9 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
     const vstup = e instanceof SyntaxError || (e instanceof Error && e.message === "too_large");
     if (!vstup) nahlasChybu(e, req.url ?? "");
     if (e instanceof Anthropic.RateLimitError) return odpovez(429, { chyba: "Služba je přetížená, zkuste to za chvíli." });
-    if (e instanceof Anthropic.AuthenticationError) return odpovez(500, { chyba: "Server nemá platný API klíč." });
-    if (e instanceof Anthropic.APIError) return odpovez(502, { chyba: "Rozpoznání selhalo." });
-    const zprava = e instanceof Error && e.message === "too_large" ? "Text je příliš dlouhý." : "Neplatný požadavek.";
+    if (e instanceof Anthropic.AuthenticationError) return odpovez(500, { chyba: "Službu teď nelze použít. Zkuste to prosím později." });
+    if (e instanceof Anthropic.APIError) return odpovez(502, { chyba: req.url === "/api/podminky" ? "Podmínky se nepodařilo přečíst. Zkuste to prosím znovu." : "Smlouvu se nepodařilo přečíst. Zkuste to znovu." });
+    const zprava = e instanceof Error && e.message === "too_large" ? "Text smlouvy je příliš dlouhý. Nahrajte jen smlouvu, ne pojistné podmínky." : "Odeslání se nepovedlo. Zkuste to prosím znovu.";
     odpovez(400, { chyba: zprava });
   }
 }
