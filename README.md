@@ -1,4 +1,4 @@
-# Kontrola životního pojištění
+# Finkontrolka – kontrola životního pojištění
 
 Webová aplikace, která vyhodnotí smlouvu životního pojištění podle situace domácnosti.
 

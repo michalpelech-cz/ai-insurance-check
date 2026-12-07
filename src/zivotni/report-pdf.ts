@@ -70,6 +70,7 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
     [pisma.regular, pisma.medium, pisma.bold].map((p) => doc.embedFont(p, { subset: false })),
   );
   doc.setTitle("Kontrola životního pojištění");
+  doc.setAuthor("Finkontrolka");
   doc.setLanguage("cs");
   doc.setCreationDate(data.dnes);
 
@@ -154,8 +155,14 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   // ---------- Hlavička ----------
   novaStrana();
   obdelnik(0, 0, SIRKA, 78, B.brand);
-  radek("Revize pojistky", { font: bold, size: 15, color: B.white, lh: 18 }, OKRAJ, 24);
-  radek("Kontrola životního pojištění", { font: regular, size: 9.5, color: B.onBrand, lh: 12 }, OKRAJ, 46);
+  // Logo: svítící kontrolka a wordmark „fin“ + „kontrolka“.
+  page.drawCircle({ x: OKRAJ + 10, y: VYSKA - 32, size: 10, color: B.lime, opacity: 0.18 });
+  page.drawCircle({ x: OKRAJ + 10, y: VYSKA - 32, size: 6.5, color: B.lime, opacity: 0.25 });
+  page.drawCircle({ x: OKRAJ + 10, y: VYSKA - 32, size: 4.5, color: B.lime });
+  const stylLoga = { font: bold, size: 15, color: B.lime, lh: 18 };
+  radek("fin", stylLoga, OKRAJ + 28, 24);
+  radek("kontrolka", { ...stylLoga, color: B.white }, OKRAJ + 28 + sirkaTextu("fin", stylLoga), 24);
+  radek("Kontrola životního pojištění", { font: regular, size: 9.5, color: B.onBrand, lh: 12 }, OKRAJ + 28, 46);
   const datum = `${data.dnes.getDate()}. ${data.dnes.getMonth() + 1}. ${data.dnes.getFullYear()}`;
   const stylDatum = { font: regular, size: 9.5, color: B.onBrand, lh: 12 };
   radek(datum, stylDatum, SIRKA - OKRAJ - sirkaTextu(datum, stylDatum), 34);
@@ -176,8 +183,11 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   (["ok", "hrana", "nedostatecne"] as const).forEach((stav, i) => {
     const x = OKRAJ + i * (sirkaBoxu + 10);
     obdelnik(x, y, sirkaBoxu, 50, B.white, 8, B.line);
-    radek(String(pocet(stav)), { font: bold, size: 20, color: STAV[stav].barva, lh: 22 }, x + 14, y + 11);
-    radek(POPISKY[stav], S.maly, x + 14 + sirkaTextu(String(pocet(stav)), { ...S.h1, size: 20 }) + 8, y + 21);
+    // Kontrolka v barvě stavu, vedle ní počet.
+    page.drawCircle({ x: x + 19, y: VYSKA - y - 25, size: 7.5, color: STAV[stav].barva, opacity: 0.18 });
+    page.drawCircle({ x: x + 19, y: VYSKA - y - 25, size: 4, color: STAV[stav].barva });
+    radek(String(pocet(stav)), { font: bold, size: 20, color: B.ink, lh: 22 }, x + 34, y + 11);
+    radek(POPISKY[stav], S.maly, x + 34 + sirkaTextu(String(pocet(stav)), { ...S.h1, size: 20 }) + 8, y + 21);
   });
   y += 50 + 16;
 
