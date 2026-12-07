@@ -1855,188 +1855,436 @@
                 },
                 {
                   "type": "frame",
-                  "id": "crWxH",
-                  "name": "Never Sent",
+                  "id": "AjGMp",
+                  "name": "AI Visibility",
+                  "clip": true,
                   "width": "fill_container",
                   "cornerRadius": 12,
                   "stroke": "$line",
                   "strokeWidth": 1,
-                  "gap": 16,
-                  "padding": [
-                    20,
-                    24
-                  ],
-                  "alignItems": "center",
                   "children": [
                     {
-                      "type": "icon",
-                      "id": "uDcS4",
-                      "name": "Shield",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "shield-off",
-                      "library": "lucide",
-                      "fill": "$accent"
-                    },
-                    {
-                      "type": "text",
-                      "id": "JqqL8",
-                      "name": "Never Label",
-                      "fill": "$ink",
-                      "content": "Do AI nikdy nejde:",
-                      "lineHeight": 1.5,
-                      "fontFamily": "Geist",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    },
-                    {
                       "type": "frame",
-                      "id": "YnU25",
-                      "name": "Never Chips",
+                      "id": "G0tFTB",
+                      "name": "Co AI uvidí",
                       "width": "fill_container",
-                      "gap": 8,
+                      "height": 199,
+                      "fill": "$surface",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": [
+                        24,
+                        28
+                      ],
                       "children": [
                         {
                           "type": "frame",
-                          "id": "pR3W2",
-                          "name": "Chip",
-                          "fill": "$tint",
-                          "cornerRadius": 99,
-                          "padding": [
-                            6,
-                            12
-                          ],
+                          "id": "UuLH7",
+                          "name": "Half Head",
+                          "gap": 10,
+                          "alignItems": "center",
                           "children": [
                             {
-                              "type": "text",
-                              "id": "DB2oo",
-                              "name": "Chip Label",
-                              "fill": "$accent",
-                              "content": "jméno",
-                              "lineHeight": 1.5,
-                              "fontFamily": "Geist",
-                              "fontSize": 13,
-                              "fontWeight": "500"
+                              "type": "icon",
+                              "id": "WG5Kq",
+                              "name": "Head Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "eye",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FTpu9",
+                              "name": "Head Copy",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NLCwo",
+                                  "name": "Half Title",
+                                  "fill": "$ink",
+                                  "content": "Co AI uvidí",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "HvdeA",
+                                  "name": "Half Sub",
+                                  "fill": "$muted",
+                                  "content": "Jen text smlouvy bez osobních údajů",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 13
+                                }
+                              ]
                             }
                           ]
                         },
                         {
                           "type": "frame",
-                          "id": "J7aO55",
-                          "name": "Chip",
-                          "fill": "$tint",
-                          "cornerRadius": 99,
+                          "id": "Qe8Bl",
+                          "name": "Items",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 10,
                           "padding": [
-                            6,
-                            12
+                            4,
+                            0,
+                            0,
+                            0
                           ],
                           "children": [
                             {
-                              "type": "text",
-                              "id": "strl5",
-                              "name": "Chip Label",
-                              "fill": "$accent",
-                              "content": "rodné číslo",
-                              "lineHeight": 1.5,
-                              "fontFamily": "Geist",
-                              "fontSize": 13,
-                              "fontWeight": "500"
+                              "type": "frame",
+                              "id": "VL3pd",
+                              "name": "Item",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "sZrip",
+                                  "name": "Item Icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "XVWds",
+                                  "name": "Item Text",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Druhy pojištění a pojistné částky",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "R0vHWM",
+                              "name": "Item",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "DpiOv",
+                                  "name": "Item Icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "tyji6",
+                                  "name": "Item Text",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Pojistné doby a pojistné",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "K7zHR",
+                              "name": "Item",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "NfcMO",
+                                  "name": "Item Icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "RzSIc",
+                                  "name": "Item Text",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Věk a pohlaví pojištěných",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R3fZW",
+                      "name": "Co AI nikdy neuvidí",
+                      "width": "fill_container",
+                      "height": 199,
+                      "fill": "$tint",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": [
+                        24,
+                        28
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "LCiBU",
+                          "name": "Half Head",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "brhJU",
+                              "name": "Head Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "eye-off",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "SlYsA",
+                              "name": "Head Copy",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cme7T",
+                                  "name": "Half Title",
+                                  "fill": "$ink",
+                                  "content": "Co AI nikdy neuvidí",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mLgDo",
+                                  "name": "Half Sub",
+                                  "fill": "$muted",
+                                  "content": "Odstraní se, nebo vůbec neodejde",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 13
+                                }
+                              ]
                             }
                           ]
                         },
                         {
                           "type": "frame",
-                          "id": "P0L3Ew",
-                          "name": "Chip",
-                          "fill": "$tint",
-                          "cornerRadius": 99,
+                          "id": "a8SLe",
+                          "name": "Items",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 10,
                           "padding": [
-                            6,
-                            12
+                            4,
+                            0,
+                            0,
+                            0
                           ],
                           "children": [
                             {
-                              "type": "text",
-                              "id": "aoz9K",
-                              "name": "Chip Label",
-                              "fill": "$accent",
-                              "content": "adresa",
-                              "lineHeight": 1.5,
-                              "fontFamily": "Geist",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "NFcEV",
-                          "name": "Chip",
-                          "fill": "$tint",
-                          "cornerRadius": 99,
-                          "padding": [
-                            6,
-                            12
-                          ],
-                          "children": [
+                              "type": "frame",
+                              "id": "QW0F7",
+                              "name": "Item",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "fFmrt",
+                                  "name": "Item Icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "x",
+                                  "library": "lucide",
+                                  "fill": "$accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "N2omqR",
+                                  "name": "Item Text",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Jméno, rodné číslo a adresu",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "IdTVV",
+                                  "name": "Where Tag",
+                                  "fill": "$surface",
+                                  "cornerRadius": 99,
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "c2gnp",
+                                      "name": "Where Label",
+                                      "fill": "$muted",
+                                      "content": "odstraní se · krok 02",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
                             {
-                              "type": "text",
-                              "id": "ePwa4",
-                              "name": "Chip Label",
-                              "fill": "$accent",
-                              "content": "číslo účtu",
-                              "lineHeight": 1.5,
-                              "fontFamily": "Geist",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "c1QS7",
-                          "name": "Chip",
-                          "fill": "$tint",
-                          "cornerRadius": 99,
-                          "padding": [
-                            6,
-                            12
-                          ],
-                          "children": [
+                              "type": "frame",
+                              "id": "IE3Bi",
+                              "name": "Item",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "adJ68",
+                                  "name": "Item Icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "x",
+                                  "library": "lucide",
+                                  "fill": "$accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "oZm3h",
+                                  "name": "Item Text",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Číslo účtu, e-mail a telefon",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "hJEeN",
+                                  "name": "Where Tag",
+                                  "fill": "$surface",
+                                  "cornerRadius": 99,
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "LTroa",
+                                      "name": "Where Label",
+                                      "fill": "$muted",
+                                      "content": "odstraní se · krok 02",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
                             {
-                              "type": "text",
-                              "id": "lqsiF",
-                              "name": "Chip Label",
-                              "fill": "$accent",
-                              "content": "e-mail a telefon",
-                              "lineHeight": 1.5,
-                              "fontFamily": "Geist",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "VtNGv",
-                          "name": "Chip",
-                          "fill": "$tint",
-                          "cornerRadius": 99,
-                          "padding": [
-                            6,
-                            12
-                          ],
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "UugXK",
-                              "name": "Chip Label",
-                              "fill": "$accent",
-                              "content": "váš příjem a dluhy",
-                              "lineHeight": 1.5,
-                              "fontFamily": "Geist",
-                              "fontSize": 13,
-                              "fontWeight": "500"
+                              "type": "frame",
+                              "id": "RZGBs",
+                              "name": "Item",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "N0hRJ",
+                                  "name": "Item Icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "x",
+                                  "library": "lucide",
+                                  "fill": "$accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mCp5k",
+                                  "name": "Item Text",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Váš příjem, výdaje a dluhy",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "TML2r",
+                                  "name": "Where Tag",
+                                  "fill": "$surface",
+                                  "cornerRadius": 99,
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "JDSm7",
+                                      "name": "Where Label",
+                                      "fill": "$muted",
+                                      "content": "zůstanou u vás · krok 04",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         }
