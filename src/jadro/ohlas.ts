@@ -26,6 +26,7 @@ export function ohlasHtml(): string {
       </div>
       <form class="fb-col interest" id="zajem" novalidate>
         ${cislo(2, "Co dalšího byste chtěli zkontrolovat?")}
+        <p>Všechno by fungovalo stejně jako tato kontrola: anonymně, bez osobních údajů.</p>
         <div class="chips">
           ${Object.entries(TEMATA)
             .map(

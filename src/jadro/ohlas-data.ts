@@ -4,7 +4,7 @@ export const TEMATA = {
   nemovitost: "Pojištění nemovitosti",
   auto: "Povinné ručení a havarijní",
   cestovni: "Cestovní pojištění",
-  vypis: "Výpis z účtu – kolik platím za pojištění",
+  finance: "Komplexní analýza osobních financí",
   penze: "Penzijní spoření",
 } as const;
 export type Tema = keyof typeof TEMATA;
