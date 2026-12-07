@@ -127,6 +127,12 @@ knihovna pdf-lib). Na server se kvůli němu nic neposílá. Knihovna a písma G
 - Webhook pro hlášení úniků do Slacku: kód je hotový, stačí vytvořit příchozí webhook a nastavit `UNIKY_WEBHOOK`.
 - Čtení fotek a skenů smluv (OCR v prohlížeči).
 - Stránku `soukromi.html` a odpovědi v častých otázkách projít s právníkem před veřejným spuštěním.
+- Investiční pojištění: orientační naspořená hodnota. Dohodnutá podoba: (1) jistá čísla ze smlouvy –
+  kolik je dosud zaplaceno a kolik z toho šlo na rizika a kolik do investic; (2) orientační rozpětí
+  dnešní hodnoty s upozorněním, že neznáme poplatky, výnosy fondů ani změny v průběhu a že odkupné
+  bývá nižší; (3) pole „Hodnota z výpisu“, po jehož vyplnění se ukáže přesné srovnání zaplaceno ×
+  naspořeno. Model by musel nově číst investiční pojistné, mimořádné vklady a fondy (ověřit na
+  2–3 skutečných smlouvách). Bez doporučení typu „zrušte to“; texty dát právníkovi.
 
 ## Co tato verze neumí
 
