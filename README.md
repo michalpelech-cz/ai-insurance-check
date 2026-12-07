@@ -86,6 +86,13 @@ Jedna služba vydává web i API (`server/web.ts` vydává sestavenou složku `d
 Doménu je dobré vést přes Cloudflare (zapnutá proxy), který odfiltruje roboty a útoky dřív, než
 dojdou na server.
 
+## PDF report
+
+Tlačítko „Stáhnout report (PDF)“ sestaví soubor přímo v prohlížeči (`src/zivotni/report-pdf.ts`,
+knihovna pdf-lib). Na server se kvůli němu nic neposílá. Knihovna a písma Geist
+(`src/jadro/pisma/`, licence OFL) se načtou až při prvním kliknutí. Texty sdílí s obrazovkou přes
+`src/zivotni/report-texty.ts`, takže se report a výsledek na webu nerozejdou.
+
 ## Ochrana proti zneužití a hlášení chyb
 
 - `server/limity.ts` omezuje počet požadavků z jedné adresy (výchozí: 6 smluv za hodinu a 15 za den,
@@ -103,7 +110,6 @@ dojdou na server.
 
 - Webhook pro hlášení úniků do Slacku: kód je hotový, stačí vytvořit příchozí webhook a nastavit `UNIKY_WEBHOOK`.
 - Čtení fotek a skenů smluv (OCR v prohlížeči).
-- Skutečné PDF reportu ke stažení místo tisku z prohlížeče.
 - Stránku `soukromi.html` a odpovědi v častých otázkách projít s právníkem před veřejným spuštěním.
 
 ## Co tato verze neumí

@@ -5,6 +5,9 @@ import { MAX_ZNAKU_PODMINEK, naZaznam, PodminkySchema, typySmlouvy, vypadaJakoSm
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
 import { TYPY_UDAJU, type TypUdaje } from "../jadro/uniky";
+import type { DataReportu } from "./report-pdf";
+import { stahniReport } from "./report-stazeni";
+import { popisNalezu, POPISKY, textZmeny, tvarUprav, UPOZORNENI, V_CENE } from "./report-texty";
 import { rozdelRozpocet, souhrn } from "./souhrn";
 import { zaznamStatistiky } from "./statistika";
 
@@ -371,29 +374,11 @@ export function krokDotaznik(
 
 // ---------- Krok 5: výsledek ----------
 
-const POPISKY = { ok: "V pořádku", hrana: "Na hraně", nedostatecne: "Nedostatečné", info: "Informace" };
 const TRIDA = { ok: "ok", hrana: "edge", nedostatecne: "bad", info: "" };
-const V_CENE = "v ceně navýšení jiného stupně";
 
 function nalezHtml(n: Finding): string {
   const podil = (x: number) => (n.optimum > 0 ? Math.min(100, (x / n.optimum) * 100).toFixed(2) : "0");
-  const j = n.jednotka === "Kč/den" ? "Kč / den" : n.jednotka;
-  const vpravo =
-    n.optimum <= 0
-      ? "není potřeba"
-      : n.minimum > 0
-        ? `min. ${kc(n.minimum, j)} · opt. ${kc(n.optimum, j)}`
-        : `opt. ${kc(n.optimum, j)}`;
-  const doplneni =
-    n.stav === "nedostatecne"
-      ? ` K minimu chybí ${kc(n.minimum - n.ma, j)}${
-          n.cenaDoplneni === 0
-            ? ", doplní ho navýšení jiného stupně"
-            : n.cenaDoplneni !== null
-              ? `, doplnění vyjde zhruba na ${kc(n.cenaDoplneni)} měsíčně`
-              : ""
-        }.`
-      : "";
+  const { vpravo, doplneni, mate } = popisNalezu(n);
   return `<div class="result ${TRIDA[n.stav]}">
     <div class="result-copy">
       <div class="title-row"><h4>${t(n.riziko)}</h4><span class="badge ${TRIDA[n.stav]}">${POPISKY[n.stav]}</span></div>
@@ -403,7 +388,7 @@ function nalezHtml(n: Finding): string {
       <div class="bar"><i class="have" style="width: ${podil(n.ma)}%"></i>${
         n.minimum > 0 && n.optimum > 0 ? `<i class="min" style="left: ${podil(n.minimum)}%"></i>` : ""
       }</div>
-      <div class="bar-nums"><b>Máte ${kc(n.ma, j)}</b><span>${vpravo}</span></div>
+      <div class="bar-nums"><b>${mate}</b><span>${vpravo}</span></div>
     </div>
   </div>`;
 }
@@ -496,11 +481,9 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
   const pocet = (s: string) => report.nalezy.filter((n) => n.stav === s).length;
   const osoby = [...new Set(report.nalezy.map((n) => n.osoba))];
   const s = souhrn(report, c.pojistneMesicne);
-  const zmena = (x: number | null) =>
-    x === null ? "cenu určí pojišťovna" : x === 0 ? V_CENE : `${x > 0 ? "+" : "−"}${kc(Math.abs(x))} měsíčně`;
+  const zmena = textZmeny;
   const nutne = s.kroky.filter((k) => k.druh === "navysit" || k.druh === "zrusit");
   const keZvazeni = s.kroky.filter((k) => k.druh === "zvazit");
-  const tvarUprav = (n: number) => (n === 1 ? "úprava" : n >= 2 && n <= 4 ? "úpravy" : "úprav");
 
   const poUpravach = s.novePojistne;
   const lzeRozdelit = poUpravach !== null && rozdelRozpocet(report.nalezy, 1e9).polozky.length > 0;
@@ -580,20 +563,50 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         ${podminkyHtml(c)}
       </div>
       <p class="disclaimer">${ikona("circle-alert", 18)}<span>${t(
-        "Orientační výpočet, ne finanční poradenství ani doporučení ke konkrétní smlouvě. Vychází jen z údajů ve smlouvě a z vašich odpovědí; nezná váš zdravotní stav, další smlouvy ani přesné znění pojistných podmínek. Uvedené ceny jsou odhad. Než smlouvu změníte nebo zrušíte, poraďte se s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.",
+        UPOZORNENI,
       )}</span></p>
       <div class="step-actions">
         <span>Smlouva a odpovědi se smažou po zavření okna.</span>
         <button type="button" class="btn secondary" id="dalsi">Zkontrolovat další smlouvu${ikona("rotate-ccw")}</button>
         <button type="button" class="btn primary" id="pdf">Stáhnout report (PDF)${ikona("download")}</button>
       </div>
+      <p class="form-error pdf-error" id="chyba-pdf" role="alert"></p>
       ${ohlasHtml()}
     </section>`;
 
   $("dalsi").addEventListener("click", dalsi);
   nahraniPodminek(c);
   ohlasChovani();
-  $("pdf").addEventListener("click", () => window.print());
+  // Rozdělení rozpočtu, jak ho má uživatel právě zadané; přenáší se do PDF.
+  let rozpocet: DataReportu["rozpocet"] = null;
+  const tlacitko = $<HTMLButtonElement>("pdf");
+  const popisek = tlacitko.innerHTML;
+  tlacitko.addEventListener("click", async () => {
+    tlacitko.disabled = true;
+    tlacitko.textContent = "Připravuji PDF…";
+    $("chyba-pdf").textContent = "";
+    try {
+      const zDatabaze = najdiProdukt(c, DATABAZE);
+      const zaznam = zDatabaze ?? NAHRANE.get(c);
+      const p = zaznam ? podminkyProSmlouvu(c, zaznam) : null;
+      await stahniReport({
+        contract: c,
+        report,
+        rozpocet,
+        podminky: p && {
+          uvod: zDatabaze
+            ? `${p.produkt}, verze ${p.verze}. Ověřte, že vaše smlouva odkazuje na stejnou verzi.`
+            : `${p.produkt}${p.verze ? `, ${p.verze}` : ""}. Tento přehled vytvořila AI z dokumentu, který jste nahráli, a nikdo ho nekontroloval. Berte ho jako vodítko a důležité body si ověřte v uvedených článcích podmínek.`,
+          poznamky: p.poznamky,
+        },
+        dnes: new Date(),
+      });
+    } catch {
+      $("chyba-pdf").textContent = "PDF se nepodařilo vytvořit. Zkuste to znovu, nebo stránku vytiskněte do PDF z prohlížeče.";
+    }
+    tlacitko.disabled = false;
+    tlacitko.innerHTML = popisek;
+  });
 
   if (lzeRozdelit && poUpravach !== null) {
     const vstup = $<HTMLInputElement>("rozpocet");
@@ -601,6 +614,7 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
       const cil = cislo(vstup.value) || 0;
       const volne = cil - poUpravach;
       const { polozky, vycerpano } = rozdelRozpocet(report.nalezy, volne);
+      rozpocet = volne >= 0 && polozky.length ? { polozky, celkem: poUpravach + vycerpano } : null;
       $("rozpocet-vysledek").innerHTML =
         volne < 0
           ? `<p>Samotné nutné úpravy vyjdou na zhruba ${kc(poUpravach)} měsíčně, tedy o ${kc(-volne)} víc.</p>`

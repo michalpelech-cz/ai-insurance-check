@@ -2869,3 +2869,11 @@ button {
     flex-direction: column;
   }
 }
+
+.pdf-error {
+  margin: 0;
+  text-align: right;
+}
+.pdf-error:empty {
+  display: none;
+}
