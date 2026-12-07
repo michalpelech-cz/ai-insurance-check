@@ -187,7 +187,7 @@
                           "fill": "#FFFFFF",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "Zjistěte, jestli vás\nvaše pojistka",
+                          "content": "Stačí vám",
                           "lineHeight": 1.08,
                           "fontFamily": "Geist",
                           "fontSize": 54,
@@ -201,7 +201,7 @@
                           "fill": "$lime",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "opravdu ochrání.",
+                          "content": "životní pojištění?",
                           "lineHeight": 1.08,
                           "fontFamily": "Geist",
                           "fontSize": 54,
@@ -2327,7 +2327,7 @@
                                       "id": "xbLpE",
                                       "name": "Badge Label",
                                       "fill": "#C2412D",
-                                      "content": "Nedostatečné",
+                                      "content": "Pod minimem",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
                                       "fontSize": 12,
@@ -6393,7 +6393,8 @@
                       "content": "Zakryli jsme něco zbytečně, nebo je text nečitelný?",
                       "lineHeight": 1.4,
                       "fontFamily": "Geist",
-                      "fontSize": 13
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -7197,7 +7198,8 @@
                           "content": "Celkové pojistné 1 211 Kč měsíčně",
                           "lineHeight": 1.4,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -7398,7 +7400,8 @@
                           "content": "· dospělý, 38 let",
                           "lineHeight": 1.4,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -7513,7 +7516,8 @@
                                   "content": "Garde smrt 1. pojištěný – klesající pojistná částka",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -7604,7 +7608,8 @@
                                   "content": "Garde smrt 1. pojištěný – pevná pojistná částka",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -7678,7 +7683,8 @@
                                   "content": "Klesající částka · Invalidita 1+2+3 – klesající pojistná částka",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -7752,7 +7758,8 @@
                                   "content": "Klesající částka · Závažná onemocnění Premium – klesající pojistná částka",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -7882,7 +7889,8 @@
                                   "content": "Trvalé následky úrazu s progresí 850 % a pamětí min. ohodnocení 0,5 % – pevná…",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -7949,7 +7957,8 @@
                                   "content": "Trvalé následky úrazu s progresí 850 % a pamětí min. ohodnocení 10 % – pevná…",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8022,7 +8031,8 @@
                               "content": "Následky úrazu, karcinom in situ, závažné komplikace cukrovky",
                               "lineHeight": 1.4,
                               "fontFamily": "Geist",
-                              "fontSize": 12
+                              "fontSize": 12,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -8075,7 +8085,8 @@
                           "content": "· dospělý, 36 let",
                           "lineHeight": 1.4,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -8134,7 +8145,8 @@
                                   "content": "Pevná částka",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8264,7 +8276,8 @@
                                   "content": "Invalidita III. stupně – jednorázově",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8331,7 +8344,8 @@
                                   "content": "Invalidita II. stupně – jednorázově",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8398,7 +8412,8 @@
                                   "content": "není sjednána",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8472,7 +8487,8 @@
                                   "content": "Pevná částka",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8527,7 +8543,8 @@
                           "content": "· dítě, 6 let · jen přehled, nehodnotíme",
                           "lineHeight": 1.4,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -8641,7 +8658,8 @@
                                   "fill": "#8A948F",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8707,7 +8725,8 @@
                                   "fill": "#8A948F",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8774,7 +8793,8 @@
                                   "content": "od 1. dne",
                                   "lineHeight": 1.4,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             },
@@ -8824,7 +8844,8 @@
                           "content": "Rizika platí do 12. 3. 2048, plnění je jednorázové. Výjimky jsou vyznačené u řádku.",
                           "lineHeight": 1.4,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -11929,7 +11950,7 @@
                                   "id": "Knyft",
                                   "name": "Count Label",
                                   "fill": "$onBrand",
-                                  "content": "Nedostatečné",
+                                  "content": "Pod minimem",
                                   "lineHeight": 1.45,
                                   "fontFamily": "Geist",
                                   "fontSize": 13,
@@ -12205,7 +12226,7 @@
                                       "id": "I5Hmei",
                                       "name": "Badge Label",
                                       "fill": "#C2412D",
-                                      "content": "Nedostatečné",
+                                      "content": "Pod minimem",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
                                       "fontSize": 12,
@@ -13223,7 +13244,7 @@
                                       "id": "kzCnB",
                                       "name": "Badge Label",
                                       "fill": "#C2412D",
-                                      "content": "Nedostatečné",
+                                      "content": "Pod minimem",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
                                       "fontSize": 12,
@@ -13755,7 +13776,7 @@
                                       "id": "t2mKfG",
                                       "name": "Badge Label",
                                       "fill": "#C2412D",
-                                      "content": "Nedostatečné",
+                                      "content": "Pod minimem",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
                                       "fontSize": 12,
@@ -16138,7 +16159,7 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  Pro každé riziko minimum a optimum podle situace, stav V pořádku / Na hraně / Nedostatečné, verdikt, doporučená úprava. Export do PDF v prohlížeči. Zkontrolovat další smlouvu = reset stavu.",
+                  "content": "•  Pro každé riziko minimum a optimum podle situace, stav V pořádku / Na hraně / Pod minimem, verdikt, doporučená úprava. Export do PDF v prohlížeči. Zkontrolovat další smlouvu = reset stavu.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14,
@@ -16363,7 +16384,8 @@
                   "content": "•  Název Finkontrolka, doména finkontrolka.cz. Slogan „Posviťte si na své finance“ (doména posvit.cz jako přesměrování / kampaň).",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16375,7 +16397,8 @@
                   "content": "•  Logo = komponenta „Logo Finkontrolka“ (varianty light / dark): svítící tečka (kontrolka) + wordmark „fin“ v akcentu a „kontrolka“ v barvě textu. Tečka v SVG, wordmark Geist 600–700.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16384,10 +16407,11 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  Motiv kontrolky se propisuje do stavů výsledku: zelená = v pořádku, oranžová = na hraně, červená = nedostatečné.",
+                  "content": "•  Motiv kontrolky se propisuje do stavů výsledku: zelená = v pořádku, oranžová = na hraně, červená = pod minimem.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16782,7 +16806,7 @@
                       "fill": "#FFFFFF",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Posviťte si\nna své finance.",
+                      "content": "Stačí vám\nživotní pojištění?",
                       "lineHeight": 1.02,
                       "fontFamily": "Geist",
                       "fontSize": 64,
@@ -16796,10 +16820,11 @@
                       "fill": "$onBrand",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Anonymní kontrola životního pojištění. Osobní údaje neopustí váš prohlížeč.",
+                      "content": "Anonymní kontrola smlouvy za pár minut. Osobní údaje se odstraní ve vašem prohlížeči.",
                       "lineHeight": 1.4,
                       "fontFamily": "Geist",
-                      "fontSize": 22
+                      "fontSize": 22,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -16947,7 +16972,7 @@
                           "id": "dWCDN",
                           "name": "Status",
                           "fill": "#C2412D",
-                          "content": "Nedostatečné",
+                          "content": "Pod minimem",
                           "lineHeight": 1.3,
                           "fontFamily": "Geist",
                           "fontSize": 14,
@@ -18104,7 +18129,8 @@
                           "content": "O jaký údaj šlo?",
                           "lineHeight": 1.4,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "frame",
@@ -18312,7 +18338,8 @@
                           "content": "Posíláme jen typ údaje",
                           "lineHeight": 1.4,
                           "fontFamily": "Geist",
-                          "fontSize": 12
+                          "fontSize": 12,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "text",
@@ -19158,7 +19185,8 @@
                       "content": "Zakryli jsme něco zbytečně, nebo je text nečitelný?",
                       "lineHeight": 1.4,
                       "fontFamily": "Geist",
-                      "fontSize": 13
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -19277,7 +19305,8 @@
                       "content": "Vyberte, čeho se problém týká. Posíláme jen vaši volbu, žádný text smlouvy.",
                       "lineHeight": 1.45,
                       "fontFamily": "Geist",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -19366,7 +19395,8 @@
                           "content": "Třeba název produktu nebo částku, kterou potřebujete vyhodnotit.",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -19427,7 +19457,8 @@
                           "content": "Skryjte ho v textu, my se dozvíme jen typ údaje.",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -19488,7 +19519,8 @@
                           "content": "Například u fotky nebo skenu smlouvy.",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -19549,7 +19581,8 @@
                           "content": "Některé strany nebo tabulky se nenačetly.",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
