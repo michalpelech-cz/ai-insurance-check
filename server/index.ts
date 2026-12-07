@@ -6,6 +6,7 @@ import { createServer } from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
 import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/podminky";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
+import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
 import { ulozKeSchvaleni } from "./uloziste";
 
@@ -32,11 +33,15 @@ createServer(async (req, res) => {
     res.writeHead(kod, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify(telo));
   };
-  if (req.method !== "POST" || (req.url !== "/api/extract" && req.url !== "/api/podminky")) {
+  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas"].includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }
 
   try {
+    if (req.url === "/api/ohlas") {
+      const ok = await ulozOhlas(JSON.parse(await precti(req, 2000)));
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+    }
     if (req.url === "/api/podminky") {
       const { text, typy } = JSON.parse(await precti(req, MAX_BODY_PODMINKY)) as { text?: unknown; typy?: unknown };
       if (typeof text !== "string" || text.trim().length < 2000) {

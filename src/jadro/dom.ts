@@ -5,10 +5,15 @@ import chevronUp from "lucide-static/icons/chevron-up.svg?raw";
 import circleAlert from "lucide-static/icons/circle-alert.svg?raw";
 import circleCheck from "lucide-static/icons/circle-check.svg?raw";
 import download from "lucide-static/icons/download.svg?raw";
+import link from "lucide-static/icons/link.svg?raw";
 import lightbulb from "lucide-static/icons/lightbulb.svg?raw";
+import lock from "lucide-static/icons/lock.svg?raw";
+import mail from "lucide-static/icons/mail.svg?raw";
+import messageCircle from "lucide-static/icons/message-circle.svg?raw";
 import pencil from "lucide-static/icons/pencil.svg?raw";
 import rotateCcw from "lucide-static/icons/rotate-ccw.svg?raw";
 import search from "lucide-static/icons/search.svg?raw";
+import share2 from "lucide-static/icons/share-2.svg?raw";
 import shield from "lucide-static/icons/shield.svg?raw";
 
 const IKONY = {
@@ -20,7 +25,12 @@ const IKONY = {
   "circle-check": circleCheck,
   download,
   lightbulb,
+  link,
+  lock,
+  mail,
+  "message-circle": messageCircle,
   pencil,
+  "share-2": share2,
   "rotate-ccw": rotateCcw,
   search,
   shield,

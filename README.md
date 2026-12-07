@@ -21,6 +21,10 @@ Server přehled (ne text dokumentu) uloží do `data/ke-schvaleni/` (mimo git; s
 2. Zkontrolujte `shoda` (klíčová slova pojišťovny a produktu bez diakritiky, podle kterých se záznam páruje se smlouvou) a doplňte `overeno` datem kontroly.
 3. Přesuňte soubor do `data/produkty/`, commitněte a nasaďte.
 
+## Ohlasy z posledního kroku
+
+Panel „Pomohla vám kontrola?“ posílá na `/api/ohlas` (`server/ohlasy.ts`) hodnocení 1–5 a zájem o další typy kontrol. Ukládají se do `data/ohlasy/` (mimo git; složku lze změnit proměnnou `OHLASY`) jako řádky JSON jen s datem, bez adresy IP a bez vazby na smlouvu. Nepovinný e-mail jde do zvláštního souboru `emaily.jsonl`. E-mail je osobní údaj: smí se použít jen k oznámení o spuštění vybraných kontrol a na žádost se musí smazat.
+
 ## Uspořádání kódu
 
 - `src/jadro/` je společné pro každý typ dokumentu: čtení PDF, anonymizace, náhled odesílaného textu, pomocné funkce.

@@ -1,3 +1,4 @@
+import { ohlasChovani, ohlasHtml } from "../jadro/ohlas";
 import { $, cislo, esc, ikona, kc, stahni, t, tisice } from "../jadro/dom";
 import { evaluate, type AdultProfile, type Finding, type Profile, type Report, type StatusPrijmu } from "./evaluate";
 import { MAX_ZNAKU_PODMINEK, naZaznam, PodminkySchema, typySmlouvy, vypadaJakoSmlouva } from "./podminky";
@@ -526,10 +527,12 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         <button type="button" class="btn secondary" id="dalsi">Zkontrolovat další smlouvu${ikona("rotate-ccw")}</button>
         <button type="button" class="btn primary" id="pdf">Stáhnout report (PDF)${ikona("download")}</button>
       </div>
+      ${ohlasHtml()}
     </section>`;
 
   $("dalsi").addEventListener("click", dalsi);
   nahraniPodminek(c);
+  ohlasChovani();
   $("pdf").addEventListener("click", () => window.print());
 
   if (lzeRozdelit && poUpravach !== null) {
