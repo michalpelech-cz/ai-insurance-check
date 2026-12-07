@@ -1,4 +1,5 @@
 import { $ } from "./jadro/dom";
+import { zaznamenej, type Udalost } from "./jadro/mereni";
 import { krokNahled } from "./jadro/nahled";
 import { redact } from "./jadro/redact";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./zivotni/demo";
@@ -133,6 +134,8 @@ function vykresli() {
   } else if (krok === 5) {
     krokVysledek(kam, stav.contract!, stav.report!, smaz);
   }
+  const udalost = ({ 2: "nahrani", 3: "prehled", 4: "dotaznik", 5: "vysledek" } as Record<number, Udalost>)[krok];
+  if (!analyzuje && udalost) zaznamenej(udalost);
   window.scrollTo(0, 0);
   kam.focus({ preventScroll: true });
 }
@@ -141,6 +144,7 @@ function vykresli() {
 async function analyzuj() {
   analyzuje = true;
   chybaAnalyzy = null;
+  zaznamenej("odeslani");
   vykresli();
   try {
     const res = await fetch("/api/extract", {
@@ -187,6 +191,7 @@ async function nactiSoubor(file: File) {
   chyba.textContent = "";
   const jePdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
   if (!jePdf) {
+    zaznamenej(/^image\//.test(file.type) ? "sken" : "jiny_format");
     chyba.textContent = /^image\//.test(file.type)
       ? "Fotky a skeny zatím neumíme přečíst. Nahrajte prosím PDF od pojišťovny."
       : "Tento formát nepodporujeme. Nahrajte prosím smlouvu v PDF.";
@@ -201,6 +206,7 @@ async function nactiSoubor(file: File) {
     const { extractText } = await import("./jadro/pdf");
     const text = await extractText(await file.arrayBuffer());
     if (text.replace(/\s/g, "").length < 200) {
+      zaznamenej("sken");
       chyba.textContent = "V souboru není čitelný text. Jde nejspíš o naskenovanou smlouvu, tu zatím neumíme přečíst.";
       return;
     }
@@ -292,3 +298,4 @@ else history.replaceState({ krok: 1 }, "", location.href);
 
 nahrani();
 odchod();
+zaznamenej("uvod");

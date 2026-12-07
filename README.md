@@ -44,6 +44,17 @@ npm test
 
 Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlouva.
 
+## Měření návštěvnosti
+
+Stránka nenačítá žádný měřicí skript třetí strany. Místo toho prohlížeč pošle na `/api/krok`
+název kroku (`src/jadro/mereni.ts`), nejvýš jednou za načtení stránky, a server si přičte
+jedničku k dennímu součtu (`server/mereni.ts`). Neukládá se adresa, čas ani nic o smlouvě.
+Počítá se otevření úvodu, kroky 2–5, odeslání do AI, stažení PDF a také nahrání skenu nebo
+jiného souboru než PDF (ukazuje poptávku po čtení skenů). Při vývoji (`npm run dev`) se neměří.
+
+    npm run data -- kroky        # posledních 14 dní
+    npm run data -- kroky 30     # posledních 30 dní
+
 ## Úložiště dat
 
 Všechno, co server sbírá (statistiky, hodnocení, zájem, e-maily, hlášení o chybách anonymizace

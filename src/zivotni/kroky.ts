@@ -1,3 +1,4 @@
+import { zaznamenej } from "../jadro/mereni";
 import { ohlasChovani, ohlasHtml } from "../jadro/ohlas";
 import { $, cislo, esc, ikona, kc, stahni, t, tisice } from "../jadro/dom";
 import { evaluate, type AdultProfile, type Finding, type Profile, type Report, type StatusPrijmu } from "./evaluate";
@@ -619,6 +620,7 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         },
         dnes: new Date(),
       });
+      zaznamenej("pdf");
     } catch {
       $("chyba-pdf").textContent = "PDF se nepodařilo vytvořit. Zkuste to znovu, nebo stránku vytiskněte do PDF z prohlížeče.";
     }

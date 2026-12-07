@@ -98,6 +98,47 @@ export async function smazEmail(email: string): Promise<number> {
   return vse.length - zbytek.length;
 }
 
+const SOUBOR_KROKU = join(process.env.MERENI || "data/mereni", "kroky.json");
+/** Zápisy do souboru jdou po jednom, aby se dva současné nepřepsaly. */
+let fronta: Promise<unknown> = Promise.resolve();
+const zeSouboru = async (): Promise<Record<string, number>> =>
+  JSON.parse(await readFile(SOUBOR_KROKU, "utf8").catch(() => "{}")) as Record<string, number>;
+
+/** Přičte jedničku k dennímu součtu kroku. */
+export async function prictiKrok(den: string, krok: string): Promise<void> {
+  const klic = `${den}|${krok}`;
+  if (URL_DB) {
+    const db = await databaze();
+    await db.query(
+      `insert into zaznamy (druh, klic, data) values ('krok', $1, $2)
+       on conflict (druh, klic) do update
+       set data = jsonb_set(zaznamy.data, '{pocet}', to_jsonb((zaznamy.data->>'pocet')::int + 1))`,
+      [klic, JSON.stringify({ den, krok, pocet: 1 })],
+    );
+    return;
+  }
+  const zapis = fronta.then(async () => {
+    const vse = await zeSouboru();
+    vse[klic] = (vse[klic] ?? 0) + 1;
+    await mkdir(dirname(SOUBOR_KROKU), { recursive: true });
+    await writeFile(SOUBOR_KROKU, JSON.stringify(vse, null, 2));
+  });
+  fronta = zapis.catch(() => {});
+  await zapis;
+}
+
+/** Denní součty kroků. */
+export async function nactiKroky(): Promise<{ den: string; krok: string; pocet: number }[]> {
+  if (URL_DB) {
+    const db = await databaze();
+    return (await db.query("select data from zaznamy where druh = 'krok'")).rows.map((r) => r.data);
+  }
+  return Object.entries(await zeSouboru()).map(([klic, pocet]) => {
+    const [den, krok] = klic.split("|");
+    return { den, krok, pocet };
+  });
+}
+
 export async function zavri(): Promise<void> {
   if (pripraveno) await (await pripraveno).end();
 }

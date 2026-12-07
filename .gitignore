@@ -15,3 +15,6 @@ data/statistiky/
 
 # Hlášení o chybách anonymizace
 data/uniky/
+
+# Denní součty průchodu kroky
+data/mereni/

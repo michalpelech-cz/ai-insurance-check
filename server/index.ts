@@ -10,6 +10,7 @@ import { rozpoznej, VYCHOZI_MODEL } from "./extract";
 import { povol } from "./limity";
 import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
+import { ulozKrok } from "./mereni";
 import { ulozStatistiku } from "./statistiky";
 import { ulozHlaseni, ulozNalezyModelu } from "./uniky";
 import { maWeb, vydej } from "./web";
@@ -39,7 +40,7 @@ createServer(async (req, res) => {
     res.end(JSON.stringify(telo));
   };
   if (req.method === "GET" && !req.url?.startsWith("/api/") && maWeb()) return vydej(req.url ?? "/", res);
-  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik"].includes(req.url ?? "")) {
+  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik", "/api/krok"].includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }
 
@@ -48,6 +49,10 @@ createServer(async (req, res) => {
   if (!limit.ok) return odpovez(limit.kod, { chyba: limit.chyba });
 
   try {
+    if (req.url === "/api/krok") {
+      const ok = await ulozKrok(JSON.parse(await precti(req, 200)));
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+    }
     if (req.url === "/api/statistika") {
       const ok = await ulozStatistiku(JSON.parse(await precti(req, 40_000)));
       return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
