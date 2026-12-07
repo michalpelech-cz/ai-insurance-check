@@ -1,21 +1,25 @@
 /**
- * Malý server, který přepošle anonymizovaný text smlouvy modelu a vrátí
- * strukturovaná data. Text neukládá ani nezapisuje do logu.
+ * Malý server, který přepošle anonymizovaný text smlouvy (a na přání uživatele
+ * text pojistných podmínek) modelu a vrátí strukturovaná data. Text neukládá ani nezapisuje do logu.
  */
 import { createServer } from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
+import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/podminky";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
+import { prectiPodminky } from "./podminky";
 
 const PORT = Number(process.env.PORT ?? 8787);
 const MAX_BODY = 300_000;
+/** Podmínky mívají desítky stran; tělo je JSON, proto rezerva na uvozovky a konce řádků. */
+const MAX_BODY_PODMINKY = MAX_ZNAKU_PODMINEK * 4;
 const MODEL = process.env.MODEL || VYCHOZI_MODEL;
 
-function precti(req: import("node:http").IncomingMessage): Promise<string> {
+function precti(req: import("node:http").IncomingMessage, limit = MAX_BODY): Promise<string> {
   return new Promise((resolve, reject) => {
     let data = "";
     req.on("data", (c) => {
       data += c;
-      if (data.length > MAX_BODY) reject(new Error("too_large"));
+      if (data.length > limit) reject(new Error("too_large"));
     });
     req.on("end", () => resolve(data));
     req.on("error", reject);
@@ -27,9 +31,24 @@ createServer(async (req, res) => {
     res.writeHead(kod, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify(telo));
   };
-  if (req.method !== "POST" || req.url !== "/api/extract") return odpovez(404, { chyba: "not_found" });
+  if (req.method !== "POST" || (req.url !== "/api/extract" && req.url !== "/api/podminky")) {
+    return odpovez(404, { chyba: "not_found" });
+  }
 
   try {
+    if (req.url === "/api/podminky") {
+      const { text, typy } = JSON.parse(await precti(req, MAX_BODY_PODMINKY)) as { text?: unknown; typy?: unknown };
+      if (typeof text !== "string" || text.trim().length < 2000) {
+        return odpovez(400, { chyba: "Chybí text podmínek." });
+      }
+      if (text.length > MAX_ZNAKU_PODMINEK) return odpovez(400, { chyba: "Dokument je příliš dlouhý." });
+      const platne = (Array.isArray(typy) ? typy : []).filter((t): t is TypSekce =>
+        (TYPY_SEKCI as readonly unknown[]).includes(t),
+      );
+      const podminky = await prectiPodminky(text, platne, MODEL);
+      if (!podminky) return odpovez(502, { chyba: "Podmínky se nepodařilo přečíst." });
+      return odpovez(200, podminky);
+    }
     const { text } = JSON.parse(await precti(req)) as { text?: unknown };
     if (typeof text !== "string" || text.trim().length < 50) {
       return odpovez(400, { chyba: "Chybí text smlouvy." });

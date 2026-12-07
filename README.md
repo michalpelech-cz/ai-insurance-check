@@ -11,6 +11,10 @@ Webová aplikace, která vyhodnotí smlouvu životního pojištění podle situa
 5. Uživatel zkontroluje rozpoznané částky a vyplní krátký dotazník.
 6. Vyhodnocení (`src/zivotni/evaluate.ts`) proběhne v prohlížeči. Dotazník se nikam neodesílá.
 
+## Pojistné podmínky
+
+Výluky a omezení bere report z databáze `data/produkty/`. Když v ní produkt není, může uživatel v kroku 5 nahrát PDF pojistných podmínek. Text se vytáhne v prohlížeči, odmítne se dokument s rodným číslem (smlouva) a zbytek jde na `/api/podminky` (`server/podminky.ts`), kde ho model převede do struktury `src/zivotni/podminky.ts`. Výsledek je označený jako neověřený a nikam se neukládá.
+
 ## Uspořádání kódu
 
 - `src/jadro/` je společné pro každý typ dokumentu: čtení PDF, anonymizace, náhled odesílaného textu, pomocné funkce.

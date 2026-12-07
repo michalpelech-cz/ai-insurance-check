@@ -9,7 +9,7 @@ import { ContractSchema, type Contract } from "../src/zivotni/schema";
 export const VYCHOZI_MODEL = "claude-sonnet-5-5";
 
 /** Modely, u kterých API umí při odmítnutí samo přejít na záložní model. */
-const SE_ZALOHOU = /^claude-(opus-5|sonnet-5-5|fable-5)/;
+export const SE_ZALOHOU = /^claude-(opus-5|sonnet-5-5|fable-5)/;
 
 const client = new Anthropic();
 
