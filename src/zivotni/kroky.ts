@@ -256,13 +256,12 @@ export function krokDotaznik(
       </div>
     </section>`;
 
-  // Pole pro OSVČ jsou aktivní jen u OSVČ.
+  // Pole pro OSVČ se zobrazí jen u OSVČ.
   dospeli.forEach((_, i) => {
     const prepni = () => {
       const osvc = $<HTMLSelectElement>(`status-${i}`).value === "osvc";
       for (const id of [`vz-${i}`, `nem-${i}`]) {
-        $<HTMLInputElement>(id).disabled = !osvc;
-        kam.querySelector(`[data-pole="${id}"]`)!.classList.toggle("off", !osvc);
+        kam.querySelector<HTMLElement>(`[data-pole="${id}"]`)!.hidden = !osvc;
       }
     };
     $(`status-${i}`).addEventListener("change", prepni);
