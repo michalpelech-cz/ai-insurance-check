@@ -10,7 +10,9 @@
     "uniky": "tsx --env-file-if-exists=.env scripts/uniky.ts",
     "porovnej": "tsx --env-file-if-exists=.env scripts/porovnej-modely.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "start": "tsx server/index.ts",
+    "data": "tsx --env-file-if-exists=.env scripts/data.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -18,14 +20,19 @@
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@sentry/node": "^11.23.0",
     "pdfjs-dist": "^6.5.438",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "lucide-static": "^1.88.0",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

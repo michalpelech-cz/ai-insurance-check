@@ -4,11 +4,9 @@
  * Zdroje: uživatel údaj ručně skryl, uživatel nahlásil problém, nebo si ho
  * všiml model při čtení smlouvy.
  */
-import { appendFile, mkdir } from "node:fs/promises";
-import { join } from "node:path";
 import { bezpecnyPopisek, HlaseniSchema, ocistiPoznamku, TYPY_UDAJU, type TypUdaje } from "../src/jadro/uniky";
+import { uloz } from "./sklad";
 
-const SLOZKA = process.env.UNIKY || "data/uniky";
 /** Nepovinná adresa (např. příchozí webhook Slacku), kam se o každém hlášení pošle krátká zpráva. */
 const WEBHOOK = process.env.UNIKY_WEBHOOK;
 
@@ -29,8 +27,7 @@ const ZDROJE = { skryti: "uživatel údaj ručně skryl", hlaseni: "uživatel na
 async function zapis(zaznamy: Zaznam[]) {
   if (!zaznamy.length) return;
   const den = new Date().toISOString().slice(0, 10);
-  await mkdir(SLOZKA, { recursive: true });
-  await appendFile(join(SLOZKA, "hlaseni.jsonl"), zaznamy.map((z) => `${JSON.stringify({ den, ...z })}\n`).join(""));
+  await uloz("unik", zaznamy.map((z) => ({ den, ...z })));
   if (!WEBHOOK) return;
   const text = zaznamy
     .map(

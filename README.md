@@ -44,6 +44,48 @@ npm test
 
 Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlouva.
 
+## Úložiště dat
+
+Všechno, co server sbírá (statistiky, hodnocení, zájem, e-maily, hlášení o chybách anonymizace
+a přehledy pojistných podmínek ke schválení), jde přes `server/sklad.ts`:
+
+- s proměnnou `DATABASE_URL` do Postgresu, do jedné tabulky `zaznamy` (druh + JSON); tabulka se
+  vytvoří sama při prvním zápisu,
+- bez ní do souborů ve složce `data/`, což stačí na vývoj u sebe.
+
+Záznamy záměrně nemají pořadové číslo ani čas uložení, aby nešlo spojit dva záznamy od jednoho
+člověka (třeba statistiku a e-mail).
+
+Práce s daty:
+
+```bash
+npm run data -- pocty                              # kolik je čeho
+npm run data -- export statistika > kontroly.jsonl # jeden JSON na řádek, pro rozbor
+npm run data -- podminky                           # přehledy podmínek uloží do data/ke-schvaleni/
+npm run data -- smaz-email nekdo@example.com       # výmaz e-mailu na žádost
+npm run uniky                                      # souhrn hlášení o chybách anonymizace
+```
+
+Když chcete číst z ostré databáze u sebe, dejte do `.env` veřejnou adresu databáze z Railway.
+
+## Nasazení na Railway
+
+Jedna služba vydává web i API (`server/web.ts` vydává sestavenou složku `dist/`).
+
+1. Na railway.com vytvořte projekt z GitHub repozitáře, větev `main`.
+2. V projektu přidejte databázi: New → Database → PostgreSQL. V nastavení projektu zvolte evropský region.
+3. U služby s aplikací nastavte proměnné:
+   - `ANTHROPIC_API_KEY` – klíč z Claude Console,
+   - `DATABASE_URL` – odkaz na proměnnou databáze: `${{Postgres.DATABASE_URL}}`,
+   - `ZA_PROXY=1` – Railway je před serverem jako proxy,
+   - volitelně `SENTRY_DSN`, `UNIKY_WEBHOOK`, `MODEL`, limity.
+4. Railway sám spustí `npm run build` a `npm start`. Port si server vezme z proměnné `PORT`.
+5. V Settings → Networking vygenerujte adresu nebo připojte vlastní doménu.
+6. V Claude Console nastavte měsíční limit útraty.
+
+Doménu je dobré vést přes Cloudflare (zapnutá proxy), který odfiltruje roboty a útoky dřív, než
+dojdou na server.
+
 ## Ochrana proti zneužití a hlášení chyb
 
 - `server/limity.ts` omezuje počet požadavků z jedné adresy (výchozí: 6 smluv za hodinu a 15 za den,
@@ -62,7 +104,6 @@ Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlo
 - Webhook pro hlášení úniků do Slacku: kód je hotový, stačí vytvořit příchozí webhook a nastavit `UNIKY_WEBHOOK`.
 - Čtení fotek a skenů smluv (OCR v prohlížeči).
 - Skutečné PDF reportu ke stažení místo tisku z prohlížeče.
-- Trvalé úložiště místo souborů v `data/`, pokud hosting nebude mít trvalý disk.
 - Stránku `soukromi.html` a odpovědi v častých otázkách projít s právníkem před veřejným spuštěním.
 
 ## Co tato verze neumí

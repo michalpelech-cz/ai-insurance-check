@@ -12,6 +12,7 @@ import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
 import { ulozStatistiku } from "./statistiky";
 import { ulozHlaseni, ulozNalezyModelu } from "./uniky";
+import { maWeb, vydej } from "./web";
 import { ulozKeSchvaleni } from "./uloziste";
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -37,6 +38,7 @@ createServer(async (req, res) => {
     res.writeHead(kod, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify(telo));
   };
+  if (req.method === "GET" && !req.url?.startsWith("/api/") && maWeb()) return vydej(req.url ?? "/", res);
   if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik"].includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }

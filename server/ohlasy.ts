@@ -3,16 +3,10 @@
  * ukládají bez jakéhokoli identifikátoru uživatele i smlouvy. E-mail se
  * ukládá do zvláštního souboru, jen s tématy, o která měl člověk zájem.
  */
-import { appendFile, mkdir } from "node:fs/promises";
-import { join } from "node:path";
 import { jeEmail, TEMATA, type Tema } from "../src/jadro/ohlas-data";
+import { uloz, type Druh } from "./sklad";
 
-const SLOZKA = process.env.OHLASY || "data/ohlasy";
-
-async function pripis(soubor: string, zaznam: object) {
-  await mkdir(SLOZKA, { recursive: true });
-  await appendFile(join(SLOZKA, soubor), `${JSON.stringify({ den: new Date().toISOString().slice(0, 10), ...zaznam })}\n`);
-}
+const pripis = (druh: Druh, zaznam: object) => uloz(druh, [{ den: new Date().toISOString().slice(0, 10), ...zaznam }]);
 
 /** Vrátí false, když požadavek nedává smysl. */
 export async function ulozOhlas(telo: unknown): Promise<boolean> {
@@ -22,15 +16,15 @@ export async function ulozOhlas(telo: unknown): Promise<boolean> {
   if (t.typ === "hodnoceni") {
     if (!znamka(t.hodnota)) return false;
     // `misto` je předchozí známka, kterou tento záznam nahrazuje (uživatel si to rozmyslel).
-    await pripis("hodnoceni.jsonl", { hodnota: t.hodnota, ...(znamka(t.misto) ? { misto: t.misto } : {}) });
+    await pripis("hodnoceni", { hodnota: t.hodnota, ...(znamka(t.misto) ? { misto: t.misto } : {}) });
     return true;
   }
   if (t.typ === "zajem") {
     const temata = (Array.isArray(t.temata) ? t.temata : []).filter((x): x is Tema => typeof x === "string" && x in TEMATA);
     const email = typeof t.email === "string" && jeEmail(t.email.trim()) ? t.email.trim() : null;
     if (!temata.length && !email) return false;
-    if (temata.length) await pripis("zajem.jsonl", { temata });
-    if (email) await pripis("emaily.jsonl", { email, temata });
+    if (temata.length) await pripis("zajem", { temata });
+    if (email) await pripis("email", { email, temata });
     return true;
   }
   return false;
