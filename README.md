@@ -95,7 +95,7 @@ knihovna pdf-lib). Na server se kvůli němu nic neposílá. Knihovna a písma G
 
 ## Ochrana proti zneužití a hlášení chyb
 
-- `server/limity.ts` omezuje počet požadavků z jedné adresy (výchozí: 6 smluv za hodinu a 15 za den,
+- `server/limity.ts` omezuje počet požadavků z jedné adresy (výchozí: 3 smlouvy za hodinu a 10 za den,
   pojistné podmínky 3 za hodinu) a drží denní strop volání modelu za celý server (výchozí 300).
   Hodnoty jdou změnit proměnnými `LIMIT_SMLUV_HODINA`, `LIMIT_SMLUV_DEN` a `DENNI_STROP`.
   Adresy jsou jen v paměti, nikam se nezapisují.

@@ -11,7 +11,7 @@ const DEN = 24 * HODINA;
 type Druh = "extract" | "podminky" | "drobne";
 /** Kolik požadavků smí jedna adresa poslat za hodinu a za den. */
 const LIMITY: Record<Druh, [hodina: number, den: number]> = {
-  extract: [Number(process.env.LIMIT_SMLUV_HODINA ?? 6), Number(process.env.LIMIT_SMLUV_DEN ?? 15)],
+  extract: [Number(process.env.LIMIT_SMLUV_HODINA ?? 3), Number(process.env.LIMIT_SMLUV_DEN ?? 10)],
   podminky: [3, 6],
   drobne: [60, 300],
 };

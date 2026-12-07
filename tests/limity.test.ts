@@ -6,8 +6,8 @@ const req = (ip: string) => ({ headers: {}, socket: { remoteAddress: ip } }) as 
 const HODINA = 3_600_000;
 
 describe("limit požadavků", () => {
-  it("pustí šest smluv za hodinu z jedné adresy, sedmou ne", () => {
-    for (let i = 0; i < 6; i++) expect(povol(req("1.1.1.1"), "extract", 1000 + i).ok).toBe(true);
+  it("pustí tři smlouvy za hodinu z jedné adresy, čtvrtou ne", () => {
+    for (let i = 0; i < 3; i++) expect(povol(req("1.1.1.1"), "extract", 1000 + i).ok).toBe(true);
     expect(povol(req("1.1.1.1"), "extract", 2000)).toMatchObject({ ok: false, kod: 429 });
     // Jiná adresa má vlastní limit.
     expect(povol(req("2.2.2.2"), "extract", 2000).ok).toBe(true);
@@ -18,7 +18,7 @@ describe("limit požadavků", () => {
   it("drží denní limit na adresu", () => {
     let pusteno = 0;
     for (let h = 0; h < 10; h++) for (let i = 0; i < 6; i++) if (povol(req("3.3.3.3"), "extract", 10 * HODINA * 24 + h * HODINA + i).ok) pusteno++;
-    expect(pusteno).toBe(15);
+    expect(pusteno).toBe(10);
   });
 
   it("drobné požadavky mají volnější limit", () => {
