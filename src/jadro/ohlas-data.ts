@@ -3,7 +3,7 @@ export const TEMATA = {
   domacnost: "Pojištění domácnosti",
   nemovitost: "Pojištění nemovitosti",
   auto: "Povinné ručení a havarijní",
-  cestovni: "Cestovní pojištění",
+  hypoteky: "Hypotéky",
   finance: "Komplexní analýza osobních financí",
   penze: "Penzijní spoření",
 } as const;
