@@ -8,6 +8,7 @@ import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/po
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
 import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
+import { ulozStatistiku } from "./statistiky";
 import { ulozKeSchvaleni } from "./uloziste";
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -33,11 +34,15 @@ createServer(async (req, res) => {
     res.writeHead(kod, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify(telo));
   };
-  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas"].includes(req.url ?? "")) {
+  if (req.method !== "POST" || !["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika"].includes(req.url ?? "")) {
     return odpovez(404, { chyba: "not_found" });
   }
 
   try {
+    if (req.url === "/api/statistika") {
+      const ok = await ulozStatistiku(JSON.parse(await precti(req, 40_000)));
+      return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });
+    }
     if (req.url === "/api/ohlas") {
       const ok = await ulozOhlas(JSON.parse(await precti(req, 2000)));
       return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Neplatný požadavek." });

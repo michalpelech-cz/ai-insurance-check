@@ -5,6 +5,7 @@ import { MAX_ZNAKU_PODMINEK, naZaznam, PodminkySchema, typySmlouvy, vypadaJakoSm
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
 import { rozdelRozpocet, souhrn } from "./souhrn";
+import { zaznamStatistiky } from "./statistika";
 
 const DATABAZE = Object.values(
   import.meta.glob<ProductRecord>("../../data/produkty/*.json", { eager: true, import: "default" }),
@@ -175,7 +176,8 @@ export function krokDotaznik(
   kam: HTMLElement,
   c: Contract,
   predvyplneno: Profile | null,
-  vyhodnotit: (profil: Profile) => void,
+  prispet: boolean,
+  vyhodnotit: (profil: Profile, prispet: boolean) => void,
 ) {
   const dospeli = c.osoby.filter((o) => o.role === "dospely");
   const vekyDeti = c.osoby.filter((o) => o.role === "dite" && o.vek !== null).map((o) => o.vek!);
@@ -201,7 +203,7 @@ export function krokDotaznik(
         <h1>Kolik byste skutečně potřebovali?</h1>
         <p class="lead">${
           dospeli.length > 1 ? "Pár otázek o každém dospělém a o domácnosti." : "Devět otázek o příjmu a domácnosti."
-        } Odpovědi zůstávají ve vašem prohlížeči a nikam se neodesílají.</p>
+        } Odpovědi se do AI neposílají.</p>
       </div>
       <details class="why">
         <summary>${ikona("lightbulb", 18)}<b>Proč to potřebujeme vědět</b><span class="teaser">· bez toho nejde smlouvu posoudit</span>
@@ -252,6 +254,20 @@ export function krokDotaznik(
           ${pole("dite", "Věk nejmladšího dítěte", predvyplneno ? predvyplneno.vekNejmladsihoDitete : nejmladsi, "let", "Bez dětí nechte prázdné.")}
         </div>
       </div>
+      <div class="stat-box">
+        <label class="switch">
+          <input type="checkbox" id="prispet" ${prispet ? "checked" : ""} />
+          <span class="track" aria-hidden="true"></span>
+          <span class="switch-text">
+            <b>Přispět anonymně do statistik</b>
+            <span>${t("Uložíme jen hrubý souhrn: pojišťovnu, produkt, zaokrouhlené částky a pásma věku, příjmu a výdajů. Žádné jméno ani přesné údaje. Z těchto dat vznikají přehledy o tom, jak jsou lidé v Česku pojištění. Můžete to vypnout.")}</span>
+          </span>
+        </label>
+        <details class="stat-preview" id="stat-detail">
+          <summary>${ikona("chevron-down", 16)}Zobrazit, co přesně se odešle</summary>
+          <pre id="stat-nahled"></pre>
+        </details>
+      </div>
       <div class="form-footer">
         <span class="form-error" id="chyba-dotaznik" role="alert"></span>
         <button type="button" class="btn primary large" id="vyhodnotit">Vyhodnotit smlouvu${ikona("arrow-right")}</button>
@@ -276,20 +292,21 @@ export function krokDotaznik(
     }),
   );
 
-  $("vyhodnotit").addEventListener("click", () => {
+  /** Přečte formulář. S `oznacit` zvýrazní chybná pole (při odeslání), jinak jen potichu čte (pro náhled). */
+  const prectiProfil = (oznacit: boolean) => {
     const spatne: string[] = [];
     const hodnota = (id: string, povinne = false) => {
       const v = cislo($<HTMLInputElement>(id).value);
       const chyba = Number.isNaN(v) || (povinne && !v);
-      kam.querySelector(`[data-pole="${id}"]`)!.classList.toggle("invalid", chyba);
+      if (oznacit) kam.querySelector(`[data-pole="${id}"]`)!.classList.toggle("invalid", chyba);
       if (chyba) spatne.push(id);
       return Number.isNaN(v) ? null : v;
     };
+    const veky: (number | null)[] = [];
     const profil: Profile = {
-      dospeli: dospeli.map((o, i): AdultProfile => {
+      dospeli: dospeli.map((_, i): AdultProfile => {
         const status = $<HTMLSelectElement>(`status-${i}`).value as StatusPrijmu;
-        const vek = hodnota(`vek-${i}`, true);
-        if (vek) o.vek = vek;
+        veky.push(hodnota(`vek-${i}`, true));
         return {
           status,
           prijem: hodnota(`prijem-${i}`, status !== "bez_prijmu") ?? 0,
@@ -303,12 +320,40 @@ export function krokDotaznik(
       rezervy: hodnota("rezervy") ?? 0,
       vekNejmladsihoDitete: hodnota("dite"),
     };
+    return { profil, veky, spatne };
+  };
+
+  // Náhled přesného záznamu pro statistiky.
+  const prepinac = $<HTMLInputElement>("prispet");
+  const detail = $<HTMLDetailsElement>("stat-detail");
+  const nahled = () => {
+    if (!detail.open) return;
+    const { profil, veky, spatne } = prectiProfil(false);
+    let text: string;
+    if (!prepinac.checked) text = "Vypnuto. Do statistik se neodešle nic.";
+    else if (spatne.length) text = "Náhled se zobrazí, jakmile vyplníte povinná pole.";
+    else {
+      const kopie = structuredClone(c);
+      kopie.osoby.filter((o) => o.role === "dospely").forEach((o, i) => (o.vek = veky[i] ?? o.vek));
+      text = JSON.stringify(zaznamStatistiky(kopie, profil, evaluate(kopie, profil)), null, 2);
+    }
+    $("stat-nahled").textContent = text;
+  };
+  detail.addEventListener("toggle", nahled);
+  prepinac.addEventListener("change", nahled);
+  kam.querySelectorAll(".fields input, .fields select").forEach((el) => el.addEventListener("change", nahled));
+
+  $("vyhodnotit").addEventListener("click", () => {
+    const { profil, veky, spatne } = prectiProfil(true);
     if (spatne.length) {
       $("chyba-dotaznik").textContent = "Doplňte nebo opravte zvýrazněná pole. Do polí patří jen čísla.";
       $(spatne[0]).focus();
       return;
     }
-    vyhodnotit(profil);
+    dospeli.forEach((o, i) => {
+      if (veky[i]) o.vek = veky[i];
+    });
+    vyhodnotit(profil, prepinac.checked);
   });
 }
 

@@ -66,3 +66,19 @@ Jak ověřit, že levnější model čte smlouvy stejně dobře:
 4. Spusť `npm run porovnej -- vzorky/smlouva.txt vzorky/smlouva.json`.
 
 Skript pošle text postupně všem třem modelům a u každého vypíše rozdíly proti správnému výsledku, dobu, počet tokenů a odhad ceny. Konkrétní modely lze vyjmenovat za cestami k souborům.
+
+## Anonymní statistiky
+
+V kroku 4 je přepínač „Přispět anonymně do statistik“. Je zapnutý, uživatel ho může vypnout
+a přímo pod ním si rozbalí přesný záznam, který se odešle. Když ho nechá zapnutý, po vyhodnocení
+se jednou za smlouvu odešle souhrn na `/api/statistika` a server ho připíše na řádek do
+`data/statistiky/kontroly.jsonl` (složku jde změnit proměnnou `STATISTIKY`).
+
+Záznam (`src/zivotni/statistika.ts`) obsahuje pojišťovnu, produkt, rok sjednání, jednotlivá
+pojištění se zaokrouhlenou částkou a pojistným, výsledek hodnocení a hrubá pásma: věk, příjem,
+výdaje, dluhy a rezervy. Místo data je jen měsíc. Neukládá se adresa IP a záznam nejde spojit
+s hodnocením ani s e-mailem z dotazníku. Server uloží jen pole, která projdou schématem; cokoli
+navíc zahodí.
+
+Soubor je jeden záznam JSON na řádek, takže se dá rovnou načíst třeba v Pythonu
+(`pandas.read_json(..., lines=True)`).

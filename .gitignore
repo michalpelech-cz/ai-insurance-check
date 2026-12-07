@@ -9,3 +9,6 @@ data/ke-schvaleni/
 
 # Hodnocení a e-maily zájemců z posledního kroku
 data/ohlasy/
+
+# Anonymní souhrny kontrol pro statistiky
+data/statistiky/

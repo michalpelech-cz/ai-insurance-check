@@ -27,7 +27,7 @@
                 "name": "Je kontrola opravdu anonymní?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Ano. Osobní údaje se ze smlouvy odstraní přímo ve vašem prohlížeči. Než text odešlete, můžete ho celý prohledat. Vaše odpovědi o příjmu a dluzích se nikam neposílají."
+                  "text": "Ano. Osobní údaje se ze smlouvy odstraní přímo ve vašem prohlížeči. Než text odešlete, můžete ho celý prohledat. Vaše odpovědi o příjmu a dluzích se do AI neposílají. Do anonymních statistik z nich jdou jen hrubá pásma a i to můžete vypnout."
                 }
               },
               {
@@ -43,7 +43,7 @@
                 "name": "Ukládáte moji smlouvu?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Ne. Soubor se čte ve vašem prohlížeči a na server se vůbec nenahrává. Anonymní text server předá AI a neukládá ho ani nezapisuje do záznamů. Po zavření okna z kontroly nezůstane nic."
+                  "text": "Ne. Soubor se čte ve vašem prohlížeči a na server se vůbec nenahrává. Anonymní text server předá AI a neukládá ho ani nezapisuje do záznamů. Uložíme jen anonymní souhrn pro statistiky: pojišťovnu, produkt, zaokrouhlené částky a hrubá pásma věku, příjmu a výdajů. Přesný záznam si před odesláním prohlédnete v kroku 4 a můžete ho vypnout."
                 }
               },
               {
@@ -170,7 +170,7 @@
               <div class="step-top"><span class="step-no">04</span><span class="actor-chip"><i data-i="user" data-s="13"></i>Vy</span></div>
               <div class="step-body"><h3>Popíšete svou situaci</h3><p>Devět krátkých otázek o příjmu, výdajích, dluzích, úsporách a dětech. Podle nich víme, co domácnost potřebuje.</p></div>
               <div class="artifact"><span class="a-label">Čistý příjem</span><span class="a-value">42 000 Kč</span></div>
-              <div class="where"><i data-i="lock" data-s="13"></i>Neodesílá se</div>
+              <div class="where"><i data-i="lock" data-s="13"></i>Do AI se neposílá</div>
             </li>
             <li class="flow-step tint">
               <div class="step-top"><span class="step-no">05</span><span class="actor-chip"><i data-i="monitor" data-s="13"></i>Aplikace</span></div>
@@ -294,7 +294,7 @@
           <div class="faq-list">
             <details open>
               <summary><h3>Je kontrola opravdu anonymní?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
-              <p>Ano. Osobní údaje se ze smlouvy odstraní přímo ve vašem prohlížeči. Než text odešlete, můžete ho celý prohledat. Vaše odpovědi o příjmu a dluzích se nikam neposílají.</p>
+              <p>Ano. Osobní údaje se ze smlouvy odstraní přímo ve vašem prohlížeči. Než text odešlete, můžete ho celý prohledat. Vaše odpovědi o příjmu a dluzích se do AI neposílají. Do anonymních statistik z nich jdou jen hrubá pásma a i to můžete vypnout.</p>
             </details>
             <details>
               <summary><h3>Co přesně se posílá do AI?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
@@ -302,7 +302,7 @@
             </details>
             <details>
               <summary><h3>Ukládáte moji smlouvu?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
-              <p>Ne. Soubor se čte ve vašem prohlížeči a na server se vůbec nenahrává. Anonymní text server předá AI a neukládá ho ani nezapisuje do záznamů. Po zavření okna z kontroly nezůstane nic.</p>
+              <p>Ne. Soubor se čte ve vašem prohlížeči a na server se vůbec nenahrává. Anonymní text server předá AI a neukládá ho ani nezapisuje do záznamů. Uložíme jen anonymní souhrn pro statistiky: pojišťovnu, produkt, zaokrouhlené částky a hrubá pásma věku, příjmu a výdajů. Přesný záznam si před odesláním prohlédnete v kroku 4 a můžete ho vypnout.</p>
             </details>
             <details>
               <summary><h3>Funguje to i s fotkou smlouvy z mobilu?</h3><i data-i="plus" data-s="20" class="plus"></i><i data-i="minus" data-s="20" class="minus"></i></summary>
@@ -336,7 +336,7 @@
         <div class="footer-top">
           <div class="footer-brand">
             <span class="logo"><span class="logo-mark"><i data-i="shield-check" data-s="16"></i></span>Revize pojistky</span>
-            <p class="footer-privacy"><i data-i="lock" data-s="14"></i>Nic neukládáme. Po zavření okna z vaší smlouvy nezůstane nic.</p>
+            <p class="footer-privacy"><i data-i="lock" data-s="14"></i>Smlouvu ani odpovědi neukládáme. Do statistik jde jen anonymní souhrn, který můžete vypnout.</p>
           </div>
           <address class="operator">
             <span class="op-label">Provozovatel</span>
@@ -372,7 +372,7 @@
     <dialog id="odchod" class="dialog" aria-labelledby="odchod-nadpis">
       <span class="warn-icon"><i data-i="triangle-alert" data-s="20"></i></span>
       <h2 id="odchod-nadpis">Opravdu odejít?</h2>
-      <p>Vaši smlouvu ani odpovědi nikde neukládáme. Když stránku zavřete nebo obnovíte, budete muset začít znovu.</p>
+      <p>Vaši smlouvu ani odpovědi neukládáme. Když stránku zavřete nebo obnovíte, budete muset začít znovu.</p>
       <div class="dialog-actions">
         <button type="button" class="btn danger-outline" id="odejit">Odejít a smazat</button>
         <button type="button" class="btn primary" id="zustat">Zůstat</button>

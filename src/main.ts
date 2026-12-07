@@ -5,10 +5,13 @@ import { DEMO_CONTRACT, DEMO_PROFILE } from "./zivotni/demo";
 import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
 import { krokDotaznik, krokSmlouva, krokVysledek } from "./zivotni/kroky";
 import { ContractSchema, type Contract } from "./zivotni/schema";
+import { zaznamStatistiky } from "./zivotni/statistika";
 
 /**
  * Celý průběh kontroly žije jen v paměti této stránky. Nic se neukládá do
  * localStorage, cookies ani jinam; zavřením nebo obnovením okna vše zmizí.
+ * Na server jde kromě anonymního textu smlouvy jen hrubý souhrn pro
+ * statistiky, a to pouze když ho uživatel v kroku 4 nechá zapnutý.
  */
 interface Stav {
   /** Anonymizovaný text, přesně jak se odešle. */
@@ -16,8 +19,12 @@ interface Stav {
   contract: Contract | null;
   profil: Profile | null;
   report: Report | null;
+  /** Odeslat anonymní souhrn do statistik? Zapnuto, dokud to uživatel v kroku 4 nevypne. */
+  prispet: boolean;
+  /** Souhrn se za jednu smlouvu posílá nejvýš jednou. */
+  odeslano: boolean;
 }
-const prazdny = (): Stav => ({ text: null, contract: null, profil: null, report: null });
+const prazdny = (): Stav => ({ text: null, contract: null, profil: null, report: null, prispet: true, odeslano: false });
 
 let stav = prazdny();
 let krok = 1;
@@ -35,8 +42,8 @@ const KROKY: [string, string][] = [
 const SOUKROMI: Record<number, string> = {
   2: "Smlouva je jen v tomto okně prohlížeče. Po zavření nebo obnovení stránky se vše smaže.",
   3: "Smlouva je jen v tomto okně prohlížeče. Po zavření nebo obnovení stránky se vše smaže.",
-  4: "Odpovědi zůstávají jen ve vašem prohlížeči. Do AI se neposílají.",
-  5: "Výsledek nikde neukládáme. Než okno zavřete, stáhněte si ho jako PDF.",
+  4: "Odpovědi se do AI neposílají. Do statistik jde jen hrubý anonymní souhrn, který můžete vypnout.",
+  5: "Výsledek neukládáme. Než okno zavřete, stáhněte si ho jako PDF.",
 };
 
 /** Nejvyšší krok, na který má uživatel podle stavu nárok. */
@@ -105,9 +112,19 @@ function vykresli() {
   } else if (krok === 3) {
     krokSmlouva(kam, stav.contract!, () => jdi(4));
   } else if (krok === 4) {
-    krokDotaznik(kam, stav.contract!, stav.profil, (profil) => {
+    krokDotaznik(kam, stav.contract!, stav.profil, stav.prispet, (profil, prispet) => {
       stav.profil = profil;
+      stav.prispet = prispet;
       stav.report = evaluate(stav.contract!, profil);
+      if (prispet && !stav.odeslano) {
+        stav.odeslano = true;
+        // Bez čekání a bez hlášky: statistiky nesmí kontrolu zdržet ani rozbít.
+        fetch("/api/statistika", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(zaznamStatistiky(stav.contract!, profil, stav.report)),
+        }).catch(() => {});
+      }
       jdi(5);
     });
   } else if (krok === 5) {
