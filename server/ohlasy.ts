@@ -4,7 +4,7 @@
  * ukládá do zvláštního souboru, jen s tématy, o která měl člověk zájem.
  */
 import { jeEmail, TEMATA, type Tema } from "../src/jadro/ohlas-data";
-import { uloz, type Druh } from "./sklad";
+import { type Druh, uloz } from "./sklad";
 
 const pripis = (druh: Druh, zaznam: object) => uloz(druh, [{ den: new Date().toISOString().slice(0, 10), ...zaznam }]);
 

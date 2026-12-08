@@ -1,15 +1,5 @@
 import { $, esc, ikona, stahni } from "./dom";
-import {
-  hlaseniOSkryti,
-  pojistovnaZTextu,
-  podezrelaMista,
-  PROBLEMY,
-  TYPY_PO_SKRYTI,
-  TYPY_UDAJU,
-  type Hlaseni,
-  type Problem,
-  type TypUdaje,
-} from "./uniky";
+import { type Hlaseni, hlaseniOSkryti, PROBLEMY, type Problem, podezrelaMista, pojistovnaZTextu, TYPY_PO_SKRYTI, TYPY_UDAJU, type TypUdaje } from "./uniky";
 
 /** Co uživatel v textu hledá: vlastní slovo, nebo předpřipravený vzor. */
 interface Hledani {
@@ -25,8 +15,7 @@ const RYCHLE: Record<string, { vzor?: RegExp; napoveda?: string; popis: string }
 };
 
 /** Hlášení o chybě anonymizace. Posílá se jen typ a tvar údaje; kontrolu nesmí zdržet ani rozbít. */
-const nahlas = (h: Hlaseni) =>
-  fetch("/api/unik", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(h) }).catch(() => {});
+const nahlas = (h: Hlaseni) => fetch("/api/unik", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(h) }).catch(() => {});
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const ZNACKA = /\[[^\]\n]{1,80}\]/g;
@@ -48,10 +37,7 @@ function radekHtml(radek: string, vzor: RegExp | null): string {
   for (const m of radek.matchAll(ZNACKA)) {
     out += zvyrazni(radek.slice(od, m.index));
     // Údaj, který skryl uživatel sám, má vlastní značku s ikonou.
-    out +=
-      m[0] === "[SKRYTO]"
-        ? `<span class="token user">${ikona("eye-off", 11)}SKRYTO</span>`
-        : `<span class="token">${zvyrazni(m[0].slice(1, -1))}</span>`;
+    out += m[0] === "[SKRYTO]" ? `<span class="token user">${ikona("eye-off", 11)}SKRYTO</span>` : `<span class="token">${zvyrazni(m[0].slice(1, -1))}</span>`;
     od = m.index + m[0].length;
   }
   return out + zvyrazni(radek.slice(od));
@@ -64,11 +50,7 @@ let uklid: AbortController | null = null;
  * Krok 2: náhled anonymizovaného textu s hledáním a ručním skrytím údajů.
  * `text` je přesně to, co se po kliknutí odešle.
  */
-export function krokNahled(
-  kam: HTMLElement,
-  vychozi: string,
-  volby: { chyba: string | null; zmena: (text: string) => void; odeslat: () => void },
-) {
+export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: string | null; zmena: (text: string) => void; odeslat: () => void }) {
   let text = vychozi;
   let hledani: Hledani = { vzor: null, popis: "" };
   /** Úseky textu, které pojistka před odesláním označila k ruční kontrole. */
@@ -178,7 +160,8 @@ export function krokNahled(
     if (mista.length) {
       const typy = [...new Set(mista.map((m) => TYPY_UDAJU[m.typ].toLowerCase()))].join(", ");
       const n = mista.length;
-      $("kontrola-text").textContent = `${n} ${n === 1 ? "místo stojí" : n < 5 ? "místa stojí" : "míst stojí"} za kontrolu. Vypadá to jako: ${typy}. Pokud je to váš údaj, označte ho a skryjte.`;
+      $("kontrola-text").textContent =
+        `${n} ${n === 1 ? "místo stojí" : n < 5 ? "místa stojí" : "míst stojí"} za kontrolu. Vypadá to jako: ${typy}. Pokud je to váš údaj, označte ho a skryjte.`;
       podezrele = [...new Set(mista.map((m) => radky[m.radek].slice(m.od, m.od + m.delka)))];
     }
     const pocet = $("pocet");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_CONTRACT } from "../src/zivotni/demo";
-import { klicoveShody, naZaznam, typySmlouvy, vypadaJakoSmlouva, type Podminky } from "../src/zivotni/podminky";
+import { klicoveShody, naZaznam, type Podminky, typySmlouvy, vypadaJakoSmlouva } from "../src/zivotni/podminky";
 import { najdiProdukt, podminkyProSmlouvu } from "../src/zivotni/produkty";
 
 const PODMINKY: Podminky = {
@@ -35,13 +35,7 @@ const PODMINKY: Podminky = {
 
 describe("nahrané pojistné podmínky", () => {
   it("určí druhy pojištění sjednané ve smlouvě", () => {
-    expect(typySmlouvy(DEMO_CONTRACT)).toEqual([
-      "invalidita",
-      "zavaznaOnemocneni",
-      "pracovniNeschopnost",
-      "trvaleNasledkyUrazu",
-      "denniOdskodne",
-    ]);
+    expect(typySmlouvy(DEMO_CONTRACT)).toEqual(["invalidita", "zavaznaOnemocneni", "pracovniNeschopnost", "trvaleNasledkyUrazu", "denniOdskodne"]);
   });
 
   it("převede odpověď modelu na záznam, který umí report zobrazit", () => {

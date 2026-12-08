@@ -4,8 +4,8 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { ZbyleUdajeSchema, type TypUdaje } from "../src/jadro/uniky";
-import { ContractSchema, type Contract } from "../src/zivotni/schema";
+import { type TypUdaje, ZbyleUdajeSchema } from "../src/jadro/uniky";
+import { type Contract, ContractSchema } from "../src/zivotni/schema";
 
 /** Smlouva a k ní kontrola, jestli v textu nezůstal osobní údaj. */
 const VystupSchema = ContractSchema.extend({ zbyleOsobniUdaje: ZbyleUdajeSchema });
@@ -57,9 +57,7 @@ export async function rozpoznej(text: string, model = VYCHOZI_MODEL): Promise<Ro
   const response = await client.beta.messages.parse({
     model,
     max_tokens: 16000,
-    ...(SE_ZALOHOU.test(model)
-      ? { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const }
-      : {}),
+    ...(SE_ZALOHOU.test(model) ? { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const } : {}),
     system: SYSTEM,
     messages: [{ role: "user", content: text }],
     output_config: { effort: "medium", format: betaZodOutputFormat(VystupSchema) },

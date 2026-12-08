@@ -4,27 +4,13 @@ import { z } from "zod";
 export const CoverageSchema = z.object({
   kod: z.string().nullable().describe("Kód pojištění ze smlouvy, např. ID2C; null když chybí"),
   nazev: z.string().describe("Název pojištění přesně podle smlouvy"),
-  typ: z.enum([
-    "smrt",
-    "invalidita",
-    "zavazna_onemocneni",
-    "pracovni_neschopnost",
-    "trvale_nasledky",
-    "denni_odskodne",
-    "hospitalizace",
-    "jine",
-  ]),
+  typ: z.enum(["smrt", "invalidita", "zavazna_onemocneni", "pracovni_neschopnost", "trvale_nasledky", "denni_odskodne", "hospitalizace", "jine"]),
   castka: z.number().describe("Pojistná částka v Kč (u denních dávek částka za den)"),
   jednotka: z.enum(["jednorazove", "denni", "mesicni"]),
   klesajici: z.boolean().describe("true, když pojistná částka v čase klesá"),
-  rocniPokles: z
-    .number()
-    .nullable()
-    .describe("O kolik Kč se pojistná částka každý rok sníží, když klesá rovnoměrně; jinak null"),
+  rocniPokles: z.number().nullable().describe("O kolik Kč se pojistná částka každý rok sníží, když klesá rovnoměrně; jinak null"),
   kryjeSmrt: z.boolean().describe("true, když pojištění plní při smrti (i kombinovaná pojištění)"),
-  invaliditaStupne: z
-    .array(z.number())
-    .describe("Stupně invalidity, při kterých pojištění plní: podmnožina [1,2,3]; jinak []"),
+  invaliditaStupne: z.array(z.number()).describe("Stupně invalidity, při kterých pojištění plní: podmnožina [1,2,3]; jinak []"),
   pojistneMesicne: z.number().nullable().describe("Měsíční pojistné za toto pojištění po slevě v Kč"),
   doba: z
     .string()
@@ -65,10 +51,11 @@ export function nactiSmlouvu(data: unknown): Contract {
   };
   if (d && typeof d === "object") {
     d.pocatekPojisteni ??= null;
-    for (const o of d.osoby ?? []) for (const c of o.pojisteni ?? []) {
-      c.rocniPokles ??= null;
-      c.doba ??= null;
-    }
+    for (const o of d.osoby ?? [])
+      for (const c of o.pojisteni ?? []) {
+        c.rocniPokles ??= null;
+        c.doba ??= null;
+      }
   }
   return ContractSchema.parse(d);
 }

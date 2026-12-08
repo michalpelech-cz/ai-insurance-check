@@ -29,10 +29,8 @@ function statickaStranka(): Plugin {
             .replace(/\s*\n\s*/g, ""),
       );
       // Texty mezi značkami, mimo <script> a <style>.
-      return sIkonami.replace(
-        /(<(script|style)[\s\S]*?<\/\2>)|>([^<>]+)</g,
-        (cele, blok: string | undefined, _z, text: string | undefined) =>
-          blok ? cele : `>${pevneMezery(text!)}<`,
+      return sIkonami.replace(/(<(script|style)[\s\S]*?<\/\2>)|>([^<>]+)</g, (cele, blok: string | undefined, _z, text: string | undefined) =>
+        blok ? cele : `>${pevneMezery(text!)}<`,
       );
     },
   };

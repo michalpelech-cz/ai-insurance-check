@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/zivotni/demo";
-import { nactiSmlouvu } from "../src/zivotni/schema";
 import { evaluate, invalidniDuchod, kapitalizace } from "../src/zivotni/evaluate";
+import { nactiSmlouvu } from "../src/zivotni/schema";
 
 const najdi = (osoba: string, riziko: string, profile = DEMO_PROFILE) => {
   const n = evaluate(DEMO_CONTRACT, profile).nalezy.find((x) => x.osoba === osoba && x.riziko === riziko);
@@ -29,7 +29,9 @@ describe("evaluate", () => {
   });
 
   it("nehodnotí pracovní neschopnost u osoby na rodičovské", () => {
-    const rizika = evaluate(DEMO_CONTRACT, DEMO_PROFILE).nalezy.filter((n) => n.osoba === "Pojištěný 2").map((n) => n.riziko);
+    const rizika = evaluate(DEMO_CONTRACT, DEMO_PROFILE)
+      .nalezy.filter((n) => n.osoba === "Pojištěný 2")
+      .map((n) => n.riziko);
     expect(rizika).not.toContain("Pracovní neschopnost");
   });
 
@@ -103,4 +105,3 @@ describe("nactiSmlouvu", () => {
     expect(nactiSmlouvu(stara)).toEqual(DEMO_CONTRACT);
   });
 });
-

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import generali from "../data/produkty/generali-bel-mondo-20-rizikove-0006.json";
 import { DEMO_CONTRACT } from "../src/zivotni/demo";
-import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "../src/zivotni/produkty";
+import { najdiProdukt, type ProductRecord, podminkyProSmlouvu } from "../src/zivotni/produkty";
 
 const DB = [generali as unknown as ProductRecord];
 const smlouva = { ...DEMO_CONTRACT, pojistovna: "Generali Česká pojišťovna a.s.", produkt: "Rizikové životní pojištění Bel Mondo 20" };

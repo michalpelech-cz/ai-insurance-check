@@ -7,9 +7,9 @@
  * druhý zkontrolovaný správný výsledek (tlačítko "Stáhnout jako JSON" v kroku 3).
  */
 import { readFileSync } from "node:fs";
+import { rozpoznej } from "../server/extract";
 import { porovnej } from "../src/zivotni/porovnani";
 import { nactiSmlouvu } from "../src/zivotni/schema";
-import { rozpoznej } from "../server/extract";
 
 /** Ceny v USD za milion tokenů (vstup, výstup), stav k listopadu 2026. */
 const CENY: Record<string, [number, number]> = {
@@ -34,9 +34,7 @@ for (const model of modely) {
   try {
     const r = await rozpoznej(text, model);
     const sekund = ((Date.now() - start) / 1000).toFixed(0);
-    const cena = CENY[model]
-      ? `, zhruba ${((r.vstupniTokeny * CENY[model][0] + r.vystupniTokeny * CENY[model][1]) / 1e6).toFixed(4)} USD`
-      : "";
+    const cena = CENY[model] ? `, zhruba ${((r.vstupniTokeny * CENY[model][0] + r.vystupniTokeny * CENY[model][1]) / 1e6).toFixed(4)} USD` : "";
     console.log(`== ${model} (${sekund} s, ${r.vstupniTokeny} + ${r.vystupniTokeny} tokenů${cena})`);
     if (r.model !== model) console.log(`   odpověděl jiný model: ${r.model}`);
     if (!r.contract) {

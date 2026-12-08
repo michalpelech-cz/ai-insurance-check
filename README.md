@@ -40,7 +40,12 @@ cp .env.example .env        # doplnit ANTHROPIC_API_KEY
 npm run server              # API na portu 8787 (načte klíč z prostředí)
 npm run dev                 # aplikace na http://localhost:5173
 npm test
+npm run lint                # kontrola stylu a formátu (Biome)
+npm run format              # totéž, s automatickou opravou
 ```
+
+Při každém nahrání na GitHub proběhne kontrola stylu, typů, testy a sestavení
+(`.github/workflows/ci.yml`).
 
 Bez API klíče funguje nahrání, náhled odesílaného textu a ukázková smlouva.
 

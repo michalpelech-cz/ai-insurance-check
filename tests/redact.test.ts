@@ -148,7 +148,6 @@ describe("data narození mimo hlavičku", () => {
   });
 });
 
-
 describe("jména za popiskem role", () => {
   const text = [
     "POJISTNÁ SMLOUVA",

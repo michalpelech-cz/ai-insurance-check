@@ -1,20 +1,18 @@
+import { $, cislo, esc, ikona, kc, stahni, t, tisice } from "../jadro/dom";
 import { zaznamenej } from "../jadro/mereni";
 import { ohlasChovani, ohlasHtml } from "../jadro/ohlas";
-import { $, cislo, esc, ikona, kc, stahni, t, tisice } from "../jadro/dom";
-import { evaluate, type AdultProfile, type Finding, type Profile, type Report, type StatusPrijmu } from "./evaluate";
-import { MAX_ZNAKU_PODMINEK, naZaznam, PodminkySchema, typySmlouvy, vypadaJakoSmlouva } from "./podminky";
-import { prehledOsoby, spolecnaDoba, type Polozka, type Skupina } from "./prehled";
-import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
-import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
 import { TYPY_UDAJU, type TypUdaje } from "../jadro/uniky";
+import { type AdultProfile, evaluate, type Finding, type Profile, type Report, type StatusPrijmu } from "./evaluate";
+import { MAX_ZNAKU_PODMINEK, naZaznam, PodminkySchema, typySmlouvy, vypadaJakoSmlouva } from "./podminky";
+import { type Polozka, prehledOsoby, type Skupina, spolecnaDoba } from "./prehled";
+import { najdiProdukt, type ProductRecord, podminkyProSmlouvu } from "./produkty";
 import { stahniReport } from "./report-stazeni";
-import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
+import { BEZ_MEZER, nadpisShrnuti, POPISKY, POZNAMKA_K_CENE, popisNalezu, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
+import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
 import { souhrn } from "./souhrn";
 import { zaznamStatistiky } from "./statistika";
 
-const DATABAZE = Object.values(
-  import.meta.glob<ProductRecord>("../../data/produkty/*.json", { eager: true, import: "default" }),
-);
+const DATABAZE = Object.values(import.meta.glob<ProductRecord>("../../data/produkty/*.json", { eager: true, import: "default" }));
 
 const kdoJe = (o: Person) => `${o.role === "dite" ? "dítě" : "dospělý"}${o.vek !== null ? `, ${o.vek} let` : ""}`;
 
@@ -135,9 +133,7 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
           </div>
           ${
             meta || c.pojistneMesicne
-              ? `<p class="contract-meta">${meta ? `<b>${t(meta)}</b>` : ""}${
-                  c.pojistneMesicne ? `Celkové pojistné ${kc(c.pojistneMesicne)} měsíčně` : ""
-                }</p>`
+              ? `<p class="contract-meta">${meta ? `<b>${t(meta)}</b>` : ""}${c.pojistneMesicne ? `Celkové pojistné ${kc(c.pojistneMesicne)} měsíčně` : ""}</p>`
               : ""
           }
           ${
@@ -156,9 +152,7 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
           }
           <div class="step-actions-col">
             <button type="button" class="btn primary full" id="pokracovat">Údaje sedí, pokračovat${ikona("arrow-right")}</button>
-            <button type="button" class="btn secondary full" id="opravit">${
-              upravy ? `Hotovo${ikona("check")}` : `Opravit údaj${ikona("pencil")}`
-            }</button>
+            <button type="button" class="btn secondary full" id="opravit">${upravy ? `Hotovo${ikona("check")}` : `Opravit údaj${ikona("pencil")}`}</button>
             ${import.meta.env.DEV ? `<button type="button" class="dev-link" id="stahnout-json">Stáhnout jako JSON</button>` : ""}
           </div>
         </div>
@@ -171,9 +165,7 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
       vykresli();
       if (upravy) kam.querySelector<HTMLInputElement>("input[data-pole]")?.focus();
     });
-    document
-      .getElementById("stahnout-json")
-      ?.addEventListener("click", () => stahni("smlouva.json", JSON.stringify(c, null, 2)));
+    document.getElementById("stahnout-json")?.addEventListener("click", () => stahni("smlouva.json", JSON.stringify(c, null, 2)));
     kam.querySelectorAll<HTMLInputElement>("input[data-pole]").forEach((inp) =>
       inp.addEventListener("change", () => {
         const p = c.osoby[+inp.dataset.o!].pojisteni[+inp.dataset.p!];
@@ -212,8 +204,7 @@ export function krokDotaznik(
   const nejmladsi = vekyDeti.length ? Math.min(...vekyDeti) : null;
 
   /** Povinná pole nesou hvězdičku, nepovinná poznámku za popiskem. */
-  const znacka = (povinne: boolean) =>
-    povinne ? `<span class="req" aria-hidden="true">*</span>` : `<span class="opt">(nepovinné)</span>`;
+  const znacka = (povinne: boolean) => (povinne ? `<span class="req" aria-hidden="true">*</span>` : `<span class="opt">(nepovinné)</span>`);
   const pole = (id: string, popis: string, hodnota: number | null | undefined, jednotka: string, povinne: boolean, napoveda = "") => `
     <div class="field" data-pole="${id}">
       <label for="${id}">${t(popis)}${znacka(povinne)}</label>
@@ -266,7 +257,15 @@ export function krokDotaznik(
               ${pole(`prijem-${i}`, "Čistý měsíční příjem", p?.prijem, "Kč", true, "Na rodičovské uveďte očekávaný příjem po návratu.")}
               ${pole(`vek-${i}`, "Věk", o.vek, "let", true)}
               ${pole(`vz-${i}`, "OSVČ: vyměřovací základ", p?.vymerovaciZaklad, "Kč", false, "Nevíte? Nechte prázdné, použijeme odhad.")}
-              ${vyber(`nem-${i}`, "OSVČ: nemocenské pojištění", [["ne", "Ne"], ["ano", "Ano"]], p?.nemocenske ? "ano" : "ne")}
+              ${vyber(
+                `nem-${i}`,
+                "OSVČ: nemocenské pojištění",
+                [
+                  ["ne", "Ne"],
+                  ["ano", "Ano"],
+                ],
+                p?.nemocenske ? "ano" : "ne",
+              )}
             </div>
           </div>`;
         })
@@ -432,7 +431,9 @@ function podminkyHtml(c: Contract): string {
     <p>${
       zDatabaze
         ? t(`${p.produkt}, verze ${p.verze}. Ověřte, že vaše smlouva odkazuje na stejnou verzi.`)
-        : t(`${p.produkt}${p.verze ? `, ${p.verze}` : ""}. Tento přehled vytvořila AI z dokumentu, který jste nahráli, a nikdo ho nekontroloval. Berte ho jako vodítko a důležité body si ověřte v uvedených článcích podmínek.`)
+        : t(
+            `${p.produkt}${p.verze ? `, ${p.verze}` : ""}. Tento přehled vytvořila AI z dokumentu, který jste nahráli, a nikdo ho nekontroloval. Berte ho jako vodítko a důležité body si ověřte v uvedených článcích podmínek.`,
+          )
     }</p>
     ${p.poznamky
       .filter((n) => n.dobre.length || n.pozor.length)

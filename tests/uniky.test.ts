@@ -1,14 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  bezpecnyPopisek,
-  hlaseniOSkryti,
-  HlaseniSchema,
-  podezrelaMista,
-  pojistovnaZTextu,
-  popisekPred,
-  tvar,
-  tvarRadku,
-} from "../src/jadro/uniky";
+import { bezpecnyPopisek, HlaseniSchema, hlaseniOSkryti, podezrelaMista, pojistovnaZTextu, popisekPred, tvar, tvarRadku } from "../src/jadro/uniky";
 
 const najdi = (text: string) => {
   const radky = text.split("\n");

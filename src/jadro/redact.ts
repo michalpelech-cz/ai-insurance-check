@@ -68,19 +68,12 @@ const FIREMNI_PRIPONA = /^(a\.?s\.?|s\.?r\.?o\.?|spol\.?|k\.?s\.?|v\.?o\.?s\.?|z
 export function vekZData(den: number, mesic: number, rok: number, dnes: Date): number | null {
   if (mesic < 1 || mesic > 12 || den < 1 || den > 31) return null;
   let vek = dnes.getFullYear() - rok;
-  const predNarozeninami =
-    dnes.getMonth() + 1 < mesic || (dnes.getMonth() + 1 === mesic && dnes.getDate() < den);
+  const predNarozeninami = dnes.getMonth() + 1 < mesic || (dnes.getMonth() + 1 === mesic && dnes.getDate() < den);
   if (predNarozeninami) vek -= 1;
   return vek < 0 || vek > 110 ? null : vek;
 }
 
-export function vekZRodnehoCisla(
-  rr: number,
-  mm: number,
-  dd: number,
-  delkaKoncovky: number,
-  dnes: Date,
-): { vek: number; pohlavi: "muž" | "žena" } | null {
+export function vekZRodnehoCisla(rr: number, mm: number, dd: number, delkaKoncovky: number, dnes: Date): { vek: number; pohlavi: "muž" | "žena" } | null {
   const pohlavi = mm > 50 ? "žena" : "muž";
   let mesic = mm > 50 ? mm - 50 : mm;
   if (mesic > 20) mesic -= 20;
@@ -107,9 +100,7 @@ function jmenoZRadku(radek: string): string | null {
   if (sloupce.length !== 2) return null;
   const slova = sloupce[1].split(/[\s,]+/).filter(Boolean);
   if (!slova.length || slova.length > 6) return null;
-  const jeJmeno = slova.every(
-    (s) => FIREMNI_PRIPONA.test(s) || /^\p{Lu}[\p{L}.'-]*$/u.test(s),
-  );
+  const jeJmeno = slova.every((s) => FIREMNI_PRIPONA.test(s) || /^\p{Lu}[\p{L}.'-]*$/u.test(s));
   return jeJmeno ? sloupce[1] : null;
 }
 
@@ -134,9 +125,7 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
   let radky = vstup.split(/\r?\n/);
 
   // 1) Odříznout prohlášení, obmyšlené osoby a podpisy.
-  const konec = radky.findIndex(
-    (r, i) => i > radky.length * 0.2 && KONEC_OBSAHU.some((re) => re.test(r)),
-  );
+  const konec = radky.findIndex((r, i) => i > radky.length * 0.2 && KONEC_OBSAHU.some((re) => re.test(r)));
   if (konec > 0) {
     pricti("řádky s prohlášeními a podpisy", radky.length - konec);
     radky = radky.slice(0, konec);
@@ -160,11 +149,7 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
   const hranice = (vzor: string) => new RegExp(`(?<![\\p{L}])(${vzor})(?![\\p{L}])`, "giu");
   // Příjmení se v textu objevují i skloňovaná ("pro Novákovou", "s Novákem").
   const sTvary = (cast: string) =>
-    /ová$/.test(cast)
-      ? `${escapeRegExp(cast.slice(0, -1))}(?:á|é|ou)`
-      : cast.length >= 5
-        ? `${escapeRegExp(cast)}(?:ovi|em|ou|a|u|e)?`
-        : escapeRegExp(cast);
+    /ová$/.test(cast) ? `${escapeRegExp(cast.slice(0, -1))}(?:á|é|ou)` : cast.length >= 5 ? `${escapeRegExp(cast)}(?:ovi|em|ou|a|u|e)?` : escapeRegExp(cast);
   const castiRe = casti.size ? hranice([...casti].map(sTvary).join("|")) : null;
   const maRodnaCisla = radky.some((r) => {
     const m = r.match(RC);
@@ -185,9 +170,7 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
     const d = DATUM_NAROZENI.test(r) && r.match(DATUM);
     if (d) dataNarozeni.add(`0?${+d[1]}\\.\\s?0?${+d[2]}\\.\\s?${d[3]}`);
   }
-  const dataNarozeniRe = dataNarozeni.size
-    ? new RegExp(`\\(?\\s*(?<!\\d)0?(${[...dataNarozeni].join("|")})(?!\\d)\\s*\\)?`, "g")
-    : null;
+  const dataNarozeniRe = dataNarozeni.size ? new RegExp(`\\(?\\s*(?<!\\d)0?(${[...dataNarozeni].join("|")})(?!\\d)\\s*\\)?`, "g") : null;
   /** Datum hned za jménem osoby, typicky "Jan Novák (1. 2. 1980)". */
   const DATUM_U_OSOBY = /(\[(?:OSOBA \d+|JMÉNO)\]),?\s*\(?\s*\d{1,2}\.\s?\d{1,2}\.\s?\d{4}\s*\)?/g;
 
@@ -202,9 +185,7 @@ export function redact(vstup: string, dnes: Date = new Date()): RedactionResult 
       }
     };
     const nahradJmena = () => {
-      celaJmena.forEach((jmeno, i) =>
-        nahrad(hranice(escapeRegExp(jmeno).replace(/\s+/g, "\\s+")), "jména", `[OSOBA ${i + 1}]`),
-      );
+      celaJmena.forEach((jmeno, i) => nahrad(hranice(escapeRegExp(jmeno).replace(/\s+/g, "\\s+")), "jména", `[OSOBA ${i + 1}]`));
       if (castiRe) nahrad(castiRe, "jména", "[JMÉNO]");
     };
 

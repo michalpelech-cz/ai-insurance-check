@@ -3,11 +3,11 @@
  * jsou; na server se kvůli němu nic neposílá.
  */
 import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, rgb, type PDFFont, type PDFPage, type RGB } from "pdf-lib";
+import { PDFDocument, type PDFFont, type PDFPage, type RGB, rgb } from "pdf-lib";
 import { kc, mezery } from "../jadro/dom";
 import type { Finding, Report } from "./evaluate";
 import type { ConditionNote } from "./produkty";
-import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
+import { BEZ_MEZER, nadpisShrnuti, POPISKY, POZNAMKA_K_CENE, popisNalezu, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
 import type { Contract } from "./schema";
 import { souhrn } from "./souhrn";
 
@@ -65,9 +65,7 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   const { contract: c, report } = data;
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  const [regular, medium, bold] = await Promise.all(
-    [pisma.regular, pisma.medium, pisma.bold].map((p) => doc.embedFont(p, { subset: false })),
-  );
+  const [regular, medium, bold] = await Promise.all([pisma.regular, pisma.medium, pisma.bold].map((p) => doc.embedFont(p, { subset: false })));
   doc.setTitle("Kontrola životního pojištění");
   doc.setAuthor("Finkontrolka");
   doc.setLanguage("cs");
@@ -195,13 +193,18 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   {
     const vnitrni = OBSAH - 36;
     const titulek = nadpisShrnuti(pocet("nedostatecne"));
-    const polozky = nutne.length
-      ? nutne.map((k) => zalom(`${k.osoba}: ${k.popis}`, S.text, vnitrni - 12))
-      : [zalom(BEZ_MEZER, S.text, vnitrni - 12)];
+    const polozky = nutne.length ? nutne.map((k) => zalom(`${k.osoba}: ${k.popis}`, S.text, vnitrni - 12)) : [zalom(BEZ_MEZER, S.text, vnitrni - 12)];
     const dopad = nutne.length ? POZNAMKA_K_CENE : null;
     const radkyDopadu = dopad ? zalom(dopad, S.maly, vnitrni) : [];
     const h =
-      18 + 12 + 6 + S.h2.lh + 8 + polozky.reduce((a, p) => a + p.length * S.text.lh + 3, 0) + (radkyDopadu.length ? 8 + radkyDopadu.length * S.maly.lh : 0) + 14;
+      18 +
+      12 +
+      6 +
+      S.h2.lh +
+      8 +
+      polozky.reduce((a, p) => a + p.length * S.text.lh + 3, 0) +
+      (radkyDopadu.length ? 8 + radkyDopadu.length * S.maly.lh : 0) +
+      14;
     misto(h);
     obdelnik(OKRAJ, y, OBSAH, h, B.tint, 10);
     const x = OKRAJ + 18;

@@ -3,8 +3,7 @@ import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/zivotni/demo";
 import { evaluate } from "../src/zivotni/evaluate";
 import { pasmoVeku, StatistikaSchema, zaznamStatistiky } from "../src/zivotni/statistika";
 
-const zaznam = () =>
-  zaznamStatistiky(DEMO_CONTRACT, DEMO_PROFILE, evaluate(DEMO_CONTRACT, DEMO_PROFILE), new Date(2026, 11, 7));
+const zaznam = () => zaznamStatistiky(DEMO_CONTRACT, DEMO_PROFILE, evaluate(DEMO_CONTRACT, DEMO_PROFILE), new Date(2026, 11, 7));
 
 describe("anonymní záznam pro statistiky", () => {
   it("projde vlastním schématem a nese jen měsíc", () => {

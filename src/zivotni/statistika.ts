@@ -10,16 +10,7 @@ import type { Contract } from "./schema";
 const kratky = z.string().max(80);
 const PojisteniStat = z.object({
   kod: z.string().max(20).nullable(),
-  typ: z.enum([
-    "smrt",
-    "invalidita",
-    "zavazna_onemocneni",
-    "pracovni_neschopnost",
-    "trvale_nasledky",
-    "denni_odskodne",
-    "hospitalizace",
-    "jine",
-  ]),
+  typ: z.enum(["smrt", "invalidita", "zavazna_onemocneni", "pracovni_neschopnost", "trvale_nasledky", "denni_odskodne", "hospitalizace", "jine"]),
   castka: z.number(),
   jednotka: z.enum(["jednorazove", "denni", "mesicni"]),
   pojistne: z.number().nullable(),
@@ -154,7 +145,10 @@ export function zaznamStatistiky(c: Contract, profil: Profile, report: Report, d
     },
     drobnaPojisteni: {
       pocet: report.uspory.length,
-      pojistne: na(report.uspory.reduce((s, u) => s + u.pojistne, 0), 10),
+      pojistne: na(
+        report.uspory.reduce((s, u) => s + u.pojistne, 0),
+        10,
+      ),
     },
   };
 }

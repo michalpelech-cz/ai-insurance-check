@@ -3,7 +3,7 @@ import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/zivotni/demo";
 import { evaluate } from "../src/zivotni/evaluate";
-import { sestavPdf, type DataReportu } from "../src/zivotni/report-pdf";
+import { type DataReportu, sestavPdf } from "../src/zivotni/report-pdf";
 
 const pismo = (n: string) => readFileSync(`src/jadro/pisma/Geist-${n}.ttf`);
 const PISMA = { regular: pismo("Regular"), medium: pismo("Medium"), bold: pismo("SemiBold") };

@@ -1,15 +1,6 @@
 import type { Contract, Coverage } from "./schema";
 
-const POLE: (keyof Coverage)[] = [
-  "typ",
-  "castka",
-  "jednotka",
-  "klesajici",
-  "rocniPokles",
-  "kryjeSmrt",
-  "invaliditaStupne",
-  "pojistneMesicne",
-];
+const POLE: (keyof Coverage)[] = ["typ", "castka", "jednotka", "klesajici", "rocniPokles", "kryjeSmrt", "invaliditaStupne", "pojistneMesicne"];
 
 const stejne = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const klic = (c: Coverage, poradi: number) => `${c.kod || c.nazev}#${poradi}`;

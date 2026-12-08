@@ -72,11 +72,7 @@ describe("přehled plnění", () => {
     const o = osoba([p({ nazev: "Karcinom in situ", castka: 50_000 }), p({ nazev: "Smrt", typ: "smrt", kryjeSmrt: true, castka: 1 })]);
     const v = prehledOsoby(o, null, forma);
     expect(v.nehodnocene.map((x) => x.nadpis)).toEqual(["Karcinom in situ"]);
-    expect(v.skupiny.filter((s) => s.pod === "není sjednáno").map((s) => s.nadpis)).toEqual([
-      "Invalidita",
-      "Závažná onemocnění",
-      "Pracovní neschopnost",
-    ]);
+    expect(v.skupiny.filter((s) => s.pod === "není sjednáno").map((s) => s.nadpis)).toEqual(["Invalidita", "Závažná onemocnění", "Pracovní neschopnost"]);
   });
 
   it("dítě má jednu skupinu a sčítají se jen jednorázové částky", () => {

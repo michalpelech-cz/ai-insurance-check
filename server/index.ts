@@ -8,13 +8,13 @@ import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/po
 import { nahlasChybu } from "./chyby";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
 import { povol } from "./limity";
+import { ulozKrok } from "./mereni";
 import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
-import { ulozKrok } from "./mereni";
 import { ulozStatistiku } from "./statistiky";
+import { ulozKeSchvaleni } from "./uloziste";
 import { ulozHlaseni, ulozNalezyModelu } from "./uniky";
 import { maWeb, vydej } from "./web";
-import { ulozKeSchvaleni } from "./uloziste";
 
 const PORT = Number(process.env.PORT ?? 8787);
 const MAX_BODY = 300_000;
@@ -99,9 +99,7 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
         return odpovez(400, { chyba: "Chybí text podmínek." });
       }
       if (text.length > MAX_ZNAKU_PODMINEK) return odpovez(400, { chyba: "Dokument je příliš dlouhý." });
-      const platne = (Array.isArray(typy) ? typy : []).filter((t): t is TypSekce =>
-        (TYPY_SEKCI as readonly unknown[]).includes(t),
-      );
+      const platne = (Array.isArray(typy) ? typy : []).filter((t): t is TypSekce => (TYPY_SEKCI as readonly unknown[]).includes(t));
       if (prekrocen()) return;
       const podminky = await prectiPodminky(text, platne, MODEL);
       if (!podminky) return odpovez(502, { chyba: "Podmínky se nepodařilo přečíst." });
@@ -124,8 +122,14 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
     if (!vstup) nahlasChybu(e, req.url ?? "");
     if (e instanceof Anthropic.RateLimitError) return odpovez(429, { chyba: "Služba je přetížená, zkuste to za chvíli." });
     if (e instanceof Anthropic.AuthenticationError) return odpovez(500, { chyba: "Službu teď nelze použít. Zkuste to prosím později." });
-    if (e instanceof Anthropic.APIError) return odpovez(502, { chyba: req.url === "/api/podminky" ? "Podmínky se nepodařilo přečíst. Zkuste to prosím znovu." : "Smlouvu se nepodařilo přečíst. Zkuste to znovu." });
-    const zprava = e instanceof Error && e.message === "too_large" ? "Text smlouvy je příliš dlouhý. Nahrajte jen smlouvu, ne pojistné podmínky." : "Odeslání se nepovedlo. Zkuste to prosím znovu.";
+    if (e instanceof Anthropic.APIError)
+      return odpovez(502, {
+        chyba: req.url === "/api/podminky" ? "Podmínky se nepodařilo přečíst. Zkuste to prosím znovu." : "Smlouvu se nepodařilo přečíst. Zkuste to znovu.",
+      });
+    const zprava =
+      e instanceof Error && e.message === "too_large"
+        ? "Text smlouvy je příliš dlouhý. Nahrajte jen smlouvu, ne pojistné podmínky."
+        : "Odeslání se nepovedlo. Zkuste to prosím znovu.";
     odpovez(400, { chyba: zprava });
   }
 }

@@ -34,19 +34,12 @@ export interface ConditionsReport {
   poznamky: ConditionNote[];
 }
 
-const bezDiakritiky = (s: string) =>
-  s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const bezDiakritiky = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 export function najdiProdukt(contract: Contract, databaze: ProductRecord[]): ProductRecord | null {
   const pojistovna = bezDiakritiky(contract.pojistovna ?? "");
   const produkt = bezDiakritiky(contract.produkt ?? "");
-  return (
-    databaze.find(
-      (z) =>
-        z.shoda.pojistovna.some((k) => pojistovna.includes(k)) &&
-        z.shoda.produkt.some((k) => produkt.includes(k)),
-    ) ?? null
-  );
+  return databaze.find((z) => z.shoda.pojistovna.some((k) => pojistovna.includes(k)) && z.shoda.produkt.some((k) => produkt.includes(k))) ?? null;
 }
 
 const SEKCE: { klic: string; nadpis: string; ma: (c: Coverage) => boolean }[] = [
@@ -79,9 +72,7 @@ export function podminkyProSmlouvu(contract: Contract, zaznam: ProductRecord): C
   for (const s of SEKCE) {
     const data = zaznam.pojisteni[s.klic];
     if (!data || Array.isArray(data) || !vsechna.some(s.ma)) continue;
-    const dobre = POPISKY.filter(([k]) => typeof data[k] === "string").map(
-      ([k, popis]) => `${popis}: ${data[k]}`,
-    );
+    const dobre = POPISKY.filter(([k]) => typeof data[k] === "string").map(([k, popis]) => `${popis}: ${data[k]}`);
     poznamky.push({ nadpis: s.nadpis, dobre, pozor: data.omezeni ?? [] });
   }
   poznamky.push({ nadpis: "Platí pro všechna pojištění", dobre: [], pozor: Object.values(zaznam.obecne) });

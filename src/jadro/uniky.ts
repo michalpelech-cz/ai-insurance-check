@@ -24,9 +24,7 @@ const MALA = /\p{Ll}/u;
 
 /** "Jana Nováková" → "Aaaa Aaaaaaaa", "855512/1234" → "999999/9999". */
 export function tvar(hodnota: string, max = 60): string {
-  return [...hodnota.slice(0, max)]
-    .map((z) => (/\d/.test(z) ? "9" : VELKA.test(z) ? "A" : MALA.test(z) ? "a" : z))
-    .join("");
+  return [...hodnota.slice(0, max)].map((z) => (/\d/.test(z) ? "9" : VELKA.test(z) ? "A" : MALA.test(z) ? "a" : z)).join("");
 }
 
 const ZNACKA = /\[[^\]\n]{1,80}\]/g;
@@ -57,7 +55,12 @@ export function tvarRadku(radek: string, hodnota: string, max = 160): string {
  */
 export function bezpecnyPopisek(popisek: string | null | undefined): string | null {
   if (!popisek) return null;
-  const p = popisek.replace(/\[[^\]]*\]/g, " ").replace(/\d/g, "9").replace(/\s+/g, " ").trim().replace(/[:\s]+$/, "");
+  const p = popisek
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\d/g, "9")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[:\s]+$/, "");
   if (!p || p.length > 50 || p.includes("@")) return null;
   const slova = p.split(" ");
   if (slova.length > 5 || slova.filter((s) => VELKA.test(s[0])).length > 1) return null;
@@ -72,7 +75,11 @@ export function popisekPred(radek: string, hodnota: string): string | null {
   const dvojtecka = pred.lastIndexOf(":");
   if (dvojtecka < 0) return null;
   // Popisek je poslední úsek před dvojtečkou, oddělený od předchozího textu mezerami nebo interpunkcí.
-  const usek = pred.slice(0, dvojtecka).split(/[,;|]|\s{2,}|\]/).pop() ?? "";
+  const usek =
+    pred
+      .slice(0, dvojtecka)
+      .split(/[,;|]|\s{2,}|\]/)
+      .pop() ?? "";
   return bezpecnyPopisek(usek);
 }
 
@@ -160,10 +167,7 @@ export const ZbyleUdajeSchema = z
   .array(
     z.object({
       typ: typUdaje,
-      popisek: z
-        .string()
-        .nullable()
-        .describe("Popisek nebo nadpis, u kterého údaj v textu stojí, např. 'Zákonný zástupce'. Nikdy samotný údaj."),
+      popisek: z.string().nullable().describe("Popisek nebo nadpis, u kterého údaj v textu stojí, např. 'Zákonný zástupce'. Nikdy samotný údaj."),
     }),
   )
   .describe("Osobní údaje fyzických osob, které v textu zůstaly neodstraněné. Prázdné pole, když žádné nezůstaly.");

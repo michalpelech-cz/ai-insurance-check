@@ -56,11 +56,7 @@ export async function uloz(druh: Druh, zaznamy: object[], klic?: string): Promis
   if (URL_DB) {
     const db = await databaze();
     for (const z of zaznamy) {
-      await db.query("insert into zaznamy (druh, klic, data) values ($1, $2, $3) on conflict (druh, klic) do nothing", [
-        druh,
-        klic ?? null,
-        JSON.stringify(z),
-      ]);
+      await db.query("insert into zaznamy (druh, klic, data) values ($1, $2, $3) on conflict (druh, klic) do nothing", [druh, klic ?? null, JSON.stringify(z)]);
     }
     return;
   }
@@ -82,7 +78,10 @@ export async function nacti<T = Record<string, unknown>>(druh: Druh): Promise<T[
   }
   if (druh === "podminky") return [];
   const text = await readFile(SOUBORY[druh], "utf8").catch(() => "");
-  return text.split("\n").filter(Boolean).map((r) => JSON.parse(r) as T);
+  return text
+    .split("\n")
+    .filter(Boolean)
+    .map((r) => JSON.parse(r) as T);
 }
 
 /** Smaže e-mail na žádost člověka. Vrací počet smazaných záznamů. */
@@ -101,8 +100,7 @@ export async function smazEmail(email: string): Promise<number> {
 const SOUBOR_KROKU = join(process.env.MERENI || "data/mereni", "kroky.json");
 /** Zápisy do souboru jdou po jednom, aby se dva současné nepřepsaly. */
 let fronta: Promise<unknown> = Promise.resolve();
-const zeSouboru = async (): Promise<Record<string, number>> =>
-  JSON.parse(await readFile(SOUBOR_KROKU, "utf8").catch(() => "{}")) as Record<string, number>;
+const zeSouboru = async (): Promise<Record<string, number>> => JSON.parse(await readFile(SOUBOR_KROKU, "utf8").catch(() => "{}")) as Record<string, number>;
 
 /** Přičte jedničku k dennímu součtu kroku. */
 export async function prictiKrok(den: string, krok: string): Promise<void> {

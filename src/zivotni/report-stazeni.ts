@@ -1,5 +1,5 @@
-import regular from "../jadro/pisma/Geist-Regular.ttf?url";
 import medium from "../jadro/pisma/Geist-Medium.ttf?url";
+import regular from "../jadro/pisma/Geist-Regular.ttf?url";
 import bold from "../jadro/pisma/Geist-SemiBold.ttf?url";
 import type { DataReportu } from "./report-pdf";
 

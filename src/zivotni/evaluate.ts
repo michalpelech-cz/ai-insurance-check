@@ -74,11 +74,7 @@ export function moznostiInvalidity(p: Person): MoznostInvalidity[] {
  * Vybere připojištění, které je nejlevnější v přepočtu na jeden potřebný stupeň.
  * `potrebne` jsou stupně, které se mají navýšit, `zakazane` ty, které už růst nesmí.
  */
-export function vyberMoznost(
-  moznosti: MoznostInvalidity[],
-  potrebne: number[],
-  zakazane: number[] = [],
-): MoznostInvalidity | null {
+export function vyberMoznost(moznosti: MoznostInvalidity[], potrebne: number[], zakazane: number[] = []): MoznostInvalidity | null {
   let nej: MoznostInvalidity | null = null;
   let nejCena = Infinity;
   for (const m of moznosti) {
@@ -102,14 +98,13 @@ const zaokrouhli = (x: number, na = 100_000) => Math.round(Math.max(0, x) / na) 
 export function kapitalizace(mesicne: number, let_: number): number {
   if (mesicne <= 0 || let_ <= 0) return 0;
   const r = PARAMS.realnyVynos;
-  return mesicne * 12 * ((1 - Math.pow(1 + r, -let_)) / r);
+  return mesicne * 12 * ((1 - (1 + r) ** -let_) / r);
 }
 
 function redukovanyZaklad(ovz: number): number {
   const p = PARAMS;
   const pasmo1 = Math.min(ovz, p.redukcniHranice1) * p.zapocetDoHranice1;
-  const pasmo2 =
-    Math.max(0, Math.min(ovz, p.redukcniHranice2) - p.redukcniHranice1) * p.zapocetMeziHranicemi;
+  const pasmo2 = Math.max(0, Math.min(ovz, p.redukcniHranice2) - p.redukcniHranice1) * p.zapocetMeziHranicemi;
   return pasmo1 + pasmo2;
 }
 
@@ -137,12 +132,9 @@ export function pozustalostniDuchody(zemrely: AdultProfile, maDeti: boolean): nu
   return Math.round(vdovsky + sirotci);
 }
 
-
 /** Nejlevnější sazba (Kč měsíčně za 1 Kč pojistné částky) mezi pojištěními, která riziko kryjí. */
 function sazba(p: Person, f: (c: Coverage) => boolean): number | null {
-  const sazby = p.pojisteni
-    .filter((c) => f(c) && c.pojistneMesicne && c.castka > 0)
-    .map((c) => c.pojistneMesicne! / c.castka);
+  const sazby = p.pojisteni.filter((c) => f(c) && c.pojistneMesicne && c.castka > 0).map((c) => c.pojistneMesicne! / c.castka);
   return sazby.length ? Math.min(...sazby) : null;
 }
 
@@ -156,10 +148,7 @@ const kc = (x: number) => `${Math.round(x).toLocaleString("cs-CZ")} Kč`;
 
 export function evaluate(contract: Contract, profile: Profile, dnes: Date = new Date()): Report {
   /** Součet dnešních částek; klesající pojištění se počítají v aktuální výši. */
-  const soucet = (p: Person, f: (c: Coverage) => boolean) =>
-    p.pojisteni
-      .filter(f)
-      .reduce((s, c) => s + aktualniCastka(c, contract.pocatekPojisteni, dnes), 0);
+  const soucet = (p: Person, f: (c: Coverage) => boolean) => p.pojisteni.filter(f).reduce((s, c) => s + aktualniCastka(c, contract.pocatekPojisteni, dnes), 0);
   const nalezy: Finding[] = [];
   const varovani: string[] = [];
   const uspory: Report["uspory"] = [];
@@ -181,15 +170,7 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     const ostatniPrijem = profile.dospeli.reduce((s, d, j) => (j === i ? s : s + d.prijem), 0);
     const vek = osoba.vek ?? 40;
     const letDoDuchodu = Math.max(1, PARAMS.duchodovyVek - vek);
-    const pridej = (
-      riziko: string,
-      ma: number,
-      minimum: number,
-      optimum: number,
-      text: string,
-      rate: number | null,
-      jednotka: "Kč" | "Kč/den" = "Kč",
-    ) => {
+    const pridej = (riziko: string, ma: number, minimum: number, optimum: number, text: string, rate: number | null, jednotka: "Kč" | "Kč/den" = "Kč") => {
       const s = stav(ma, minimum, optimum);
       const chybi = Math.max(0, minimum - ma);
       nalezy.push({
@@ -213,19 +194,10 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
       const duchody = dospeli.length > 1 || maDeti ? pozustalostniDuchody(a, maDeti) : 0;
       const pozustali = dospeli.length > 1 || maDeti;
       const vydajePo = vydajeBezSplatek * 0.8;
-      const letPodpory =
-        profile.vekNejmladsihoDitete !== null ? Math.max(3, 20 - profile.vekNejmladsihoDitete) : 3;
+      const letPodpory = profile.vekNejmladsihoDitete !== null ? Math.max(3, 20 - profile.vekNejmladsihoDitete) : 3;
       const rodinaVyjde = ostatniPrijem + duchody >= vydajePo + profile.splatky;
-      const minimum = !pozustali
-        ? 0
-        : rodinaVyjde
-          ? 0
-          : zaokrouhli(
-              profile.dluhy + kapitalizace(vydajePo - ostatniPrijem - duchody, letPodpory),
-            );
-      const optimum = pozustali
-        ? zaokrouhli((rodinaVyjde ? 0 : profile.dluhy) + 24 * a.prijem)
-        : 0;
+      const minimum = !pozustali ? 0 : rodinaVyjde ? 0 : zaokrouhli(profile.dluhy + kapitalizace(vydajePo - ostatniPrijem - duchody, letPodpory));
+      const optimum = pozustali ? zaokrouhli((rodinaVyjde ? 0 : profile.dluhy) + 24 * a.prijem) : 0;
       pridej(
         "Smrt",
         ma,
@@ -244,12 +216,7 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
       const duchod = invalidniDuchod(a, stupen);
       const zbytkovyPrijem = stupen === 1 ? a.prijem * 0.5 : 0;
       const prijemDomacnosti = ostatniPrijem + duchod + zbytkovyPrijem;
-      const minimum =
-        prijemDomacnosti >= profile.vydaje
-          ? 0
-          : zaokrouhli(
-              profile.dluhy + kapitalizace(vydajeBezSplatek - prijemDomacnosti, letDoDuchodu),
-            );
+      const minimum = prijemDomacnosti >= profile.vydaje ? 0 : zaokrouhli(profile.dluhy + kapitalizace(vydajeBezSplatek - prijemDomacnosti, letDoDuchodu));
       const optimum = zaokrouhli(kapitalizace(a.prijem - duchod - zbytkovyPrijem, letDoDuchodu));
       const rimsky = ["I.", "II.", "III."][stupen - 1];
       pridej(
@@ -315,12 +282,7 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     // Pracovní neschopnost
     if (a.status === "zamestnanec" || a.status === "osvc") {
       const ma = soucet(osoba, (c) => c.typ === "pracovni_neschopnost" && c.jednotka === "denni");
-      const odStatuDen =
-        a.status === "zamestnanec"
-          ? (a.prijem * PARAMS.nemocenskaZamestnanecPodil) / 30
-          : a.nemocenske
-            ? PARAMS.nemocenskaOsvcMinimumDen
-            : 0;
+      const odStatuDen = a.status === "zamestnanec" ? (a.prijem * PARAMS.nemocenskaZamestnanecPodil) / 30 : a.nemocenske ? PARAMS.nemocenskaOsvcMinimumDen : 0;
       const optimum = Math.max(0, Math.round((a.prijem / 30 - odStatuDen) / 50) * 50);
       const nutne = Math.max(0, (profile.vydaje - ostatniPrijem) / 30 - odStatuDen);
       const minimum = mesiceRezerv >= 12 ? 0 : Math.round(nutne / 50) * 50;
@@ -354,9 +316,7 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     if (konecRok && osoba.vek !== null) {
       const vekNaKonci = osoba.vek + (konecRok - dnes.getFullYear());
       if (vekNaKonci < 60) {
-        varovani.push(
-          `${osoba.oznaceni}: pojištění končí zhruba v ${vekNaKonci} letech, tedy dřív, než skončí pracovní život.`,
-        );
+        varovani.push(`${osoba.oznaceni}: pojištění končí zhruba v ${vekNaKonci} letech, tedy dřív, než skončí pracovní život.`);
       }
     }
     const klesajiciInv = osoba.pojisteni.filter((c) => c.invaliditaStupne.length && c.klesajici);

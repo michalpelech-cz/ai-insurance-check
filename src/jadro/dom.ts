@@ -1,17 +1,16 @@
 import arrowRight from "lucide-static/icons/arrow-right.svg?raw";
+import calendar from "lucide-static/icons/calendar.svg?raw";
 import check from "lucide-static/icons/check.svg?raw";
 import chevronDown from "lucide-static/icons/chevron-down.svg?raw";
 import chevronUp from "lucide-static/icons/chevron-up.svg?raw";
 import circleAlert from "lucide-static/icons/circle-alert.svg?raw";
 import circleCheck from "lucide-static/icons/circle-check.svg?raw";
-import calendar from "lucide-static/icons/calendar.svg?raw";
 import download from "lucide-static/icons/download.svg?raw";
 import eyeOff from "lucide-static/icons/eye-off.svg?raw";
 import flag from "lucide-static/icons/flag.svg?raw";
 import info from "lucide-static/icons/info.svg?raw";
-import x from "lucide-static/icons/x.svg?raw";
-import link from "lucide-static/icons/link.svg?raw";
 import lightbulb from "lucide-static/icons/lightbulb.svg?raw";
+import link from "lucide-static/icons/link.svg?raw";
 import lock from "lucide-static/icons/lock.svg?raw";
 import mail from "lucide-static/icons/mail.svg?raw";
 import messageCircle from "lucide-static/icons/message-circle.svg?raw";
@@ -20,6 +19,7 @@ import rotateCcw from "lucide-static/icons/rotate-ccw.svg?raw";
 import search from "lucide-static/icons/search.svg?raw";
 import share2 from "lucide-static/icons/share-2.svg?raw";
 import shield from "lucide-static/icons/shield.svg?raw";
+import x from "lucide-static/icons/x.svg?raw";
 
 const IKONY = {
   "arrow-right": arrowRight,
@@ -61,8 +61,7 @@ export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.g
 export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Částka s pevnými mezerami, aby se nezalomila uprostřed. */
-export const kc = (x: number, jednotka = "Kč") =>
-  `${Math.round(x).toLocaleString("cs-CZ").replace(/\s/g, " ")} ${jednotka}`;
+export const kc = (x: number, jednotka = "Kč") => `${Math.round(x).toLocaleString("cs-CZ").replace(/\s/g, " ")} ${jednotka}`;
 
 /** Pevné mezery za jednopísmennými předložkami a v částkách v běžném textu. */
 export const mezery = (text: string) =>
@@ -81,8 +80,7 @@ export function cislo(hodnota: string): number | null {
   return /^\d+(\.\d+)?$/.test(cista) ? Number(cista) : NaN;
 }
 
-export const tisice = (x: number | null | undefined) =>
-  x === null || x === undefined ? "" : Math.round(x).toLocaleString("cs-CZ").replace(/\s/g, " ");
+export const tisice = (x: number | null | undefined) => (x === null || x === undefined ? "" : Math.round(x).toLocaleString("cs-CZ").replace(/\s/g, " "));
 
 /** Uloží text do souboru v počítači uživatele; jen pro vývoj a testování modelů. */
 export function stahni(nazev: string, obsah: string) {

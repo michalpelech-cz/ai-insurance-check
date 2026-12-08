@@ -1,12 +1,12 @@
 import { $ } from "./jadro/dom";
-import { zaznamenej, type Udalost } from "./jadro/mereni";
+import { type Udalost, zaznamenej } from "./jadro/mereni";
 import { krokNahled } from "./jadro/nahled";
 import { redact } from "./jadro/redact";
+import { TYPY_UDAJU, type TypUdaje } from "./jadro/uniky";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./zivotni/demo";
 import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
 import { krokDotaznik, krokSmlouva, krokVysledek } from "./zivotni/kroky";
-import { TYPY_UDAJU, type TypUdaje } from "./jadro/uniky";
-import { ContractSchema, type Contract } from "./zivotni/schema";
+import { type Contract, ContractSchema } from "./zivotni/schema";
 import { zaznamStatistiky } from "./zivotni/statistika";
 
 /**
@@ -82,16 +82,15 @@ function vykresli() {
     i < zobrazeny
       ? `<svg class="ik" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`
       : String(i);
-  $("stepper").innerHTML =
-    KROKY.map(([nazev, kdo], idx) => {
-      const i = idx + 1;
-      const trida = i < zobrazeny ? "done" : i === zobrazeny ? "current" : "";
-      return `${idx ? `<li class="line ${i <= zobrazeny ? "done" : ""}" aria-hidden="true"></li>` : ""}
+  $("stepper").innerHTML = KROKY.map(([nazev, kdo], idx) => {
+    const i = idx + 1;
+    const trida = i < zobrazeny ? "done" : i === zobrazeny ? "current" : "";
+    return `${idx ? `<li class="line ${i <= zobrazeny ? "done" : ""}" aria-hidden="true"></li>` : ""}
         <li class="${trida}" ${i === zobrazeny ? 'aria-current="step"' : ""}>
           <span class="step-dot">${tecka(i)}</span>
           <span class="step-text"><span class="step-label">${nazev}</span><span class="step-actor">${kdo}</span></span>
         </li>`;
-    }).join("");
+  }).join("");
   let kratky = document.querySelector<HTMLElement>(".step-short");
   if (!kratky) {
     kratky = Object.assign(document.createElement("span"), { className: "step-short" });
@@ -155,7 +154,9 @@ async function analyzuj() {
     const data = await res.json().catch(() => null);
     if (!res.ok) throw new Error(data?.chyba ?? "Smlouvu se nepodařilo přečíst. Zkuste to znovu.");
     stav.contract = ContractSchema.parse(data);
-    stav.udaje = (Array.isArray(data.zbyleUdaje) ? data.zbyleUdaje : []).filter((x: unknown): x is TypUdaje => typeof x === "string" && Object.hasOwn(TYPY_UDAJU, x));
+    stav.udaje = (Array.isArray(data.zbyleUdaje) ? data.zbyleUdaje : []).filter(
+      (x: unknown): x is TypUdaje => typeof x === "string" && Object.hasOwn(TYPY_UDAJU, x),
+    );
     stav.profil = null;
     stav.report = null;
     analyzuje = false;
@@ -207,7 +208,8 @@ async function nactiSoubor(file: File) {
     const text = await extractText(await file.arrayBuffer());
     if (text.replace(/\s/g, "").length < 200) {
       zaznamenej("sken");
-      chyba.textContent = "V souboru není čitelný text, nejspíš jde o sken. Zkuste PDF, které si stáhnete z klientského portálu pojišťovny nebo které vám poslala e-mailem.";
+      chyba.textContent =
+        "V souboru není čitelný text, nejspíš jde o sken. Zkuste PDF, které si stáhnete z klientského portálu pojišťovny nebo které vám poslala e-mailem.";
       return;
     }
     stav = { ...prazdny(), text: redact(text).text };

@@ -9,7 +9,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { DRUHY, nacti, nactiKroky, smazEmail, zavri, type Druh } from "../server/sklad";
+import { DRUHY, type Druh, nacti, nactiKroky, smazEmail, zavri } from "../server/sklad";
 import { UDALOSTI } from "../src/jadro/mereni";
 
 const [prikaz, parametr] = process.argv.slice(2);
@@ -22,7 +22,10 @@ if (prikaz === "export" && jeDruh(parametr)) {
   await mkdir(slozka, { recursive: true });
   const vse = await nacti<{ shoda?: { pojistovna?: string[]; produkt?: string[] }; verze?: string | null }>("podminky");
   for (const [i, z] of vse.entries()) {
-    const nazev = [z.shoda?.pojistovna?.[0], z.shoda?.produkt?.[0], z.verze, i + 1].filter(Boolean).join("-").replace(/[^a-z0-9]+/gi, "-");
+    const nazev = [z.shoda?.pojistovna?.[0], z.shoda?.produkt?.[0], z.verze, i + 1]
+      .filter(Boolean)
+      .join("-")
+      .replace(/[^a-z0-9]+/gi, "-");
     await writeFile(join(slozka, `${nazev}.json`), JSON.stringify(z, null, 2));
   }
   console.log(`Uloženo ${vse.length} přehledů do ${slozka}/`);

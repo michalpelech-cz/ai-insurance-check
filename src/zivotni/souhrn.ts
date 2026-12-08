@@ -1,4 +1,4 @@
-import { type Finding, type Report } from "./evaluate";
+import type { Finding, Report } from "./evaluate";
 
 export interface Krok {
   druh: "navysit" | "zrusit";
@@ -26,8 +26,7 @@ const VAHA: [RegExp, number][] = [
 ];
 const vaha = (n: Finding) => VAHA.find(([re]) => re.test(n.riziko))?.[1] ?? 0.3;
 
-const castka = (x: number, j: Finding["jednotka"]) =>
-  `${Math.round(x).toLocaleString("cs-CZ")} ${j}`;
+const castka = (x: number, j: Finding["jednotka"]) => `${Math.round(x).toLocaleString("cs-CZ")} ${j}`;
 
 /** Podíl potřeby, který krytí nepokrývá (0 až 1). */
 function mezera(n: Finding): number {
@@ -38,9 +37,7 @@ function mezera(n: Finding): number {
 /** Seřadí nálezy od nejzávažnějšího; nedostatečná krytí mají vždy přednost před těmi na hraně. */
 export function seradProblemy(nalezy: Finding[]): Finding[] {
   const skore = (n: Finding) => (n.stav === "nedostatecne" ? 10 : 0) + mezera(n) * vaha(n);
-  return nalezy
-    .filter((n) => (n.stav === "nedostatecne" || n.stav === "hrana") && n.optimum > 0)
-    .sort((a, b) => skore(b) - skore(a));
+  return nalezy.filter((n) => (n.stav === "nedostatecne" || n.stav === "hrana") && n.optimum > 0).sort((a, b) => skore(b) - skore(a));
 }
 
 export function souhrn(report: Report): Souhrn {
@@ -65,9 +62,7 @@ export function souhrn(report: Report): Souhrn {
       text: `${n.osoba}: ${n.riziko} – do minima chybí ${castka(n.minimum - n.ma, n.jednotka)}`,
       osoba: n.osoba,
       popis:
-        n.ma > 0
-          ? `${n.riziko}, do minima chybí ${castka(n.minimum - n.ma, n.jednotka)}.`
-          : `${n.riziko} chybí, minimum je ${castka(n.minimum, n.jednotka)}.`,
+        n.ma > 0 ? `${n.riziko}, do minima chybí ${castka(n.minimum - n.ma, n.jednotka)}.` : `${n.riziko} chybí, minimum je ${castka(n.minimum, n.jednotka)}.`,
     });
   }
   for (const u of report.uspory) {

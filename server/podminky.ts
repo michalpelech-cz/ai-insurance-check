@@ -4,7 +4,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { PodminkySchema, type Podminky, type TypSekce } from "../src/zivotni/podminky";
+import { type Podminky, PodminkySchema, type TypSekce } from "../src/zivotni/podminky";
 import { SE_ZALOHOU, VYCHOZI_MODEL } from "./extract";
 
 const client = new Anthropic();
@@ -30,18 +30,12 @@ const NAZVY: Record<TypSekce, string> = {
   denniOdskodne: "denní odškodné za dobu léčení úrazu",
 };
 
-export async function prectiPodminky(
-  text: string,
-  typy: TypSekce[],
-  model = VYCHOZI_MODEL,
-): Promise<Podminky | null> {
+export async function prectiPodminky(text: string, typy: TypSekce[], model = VYCHOZI_MODEL): Promise<Podminky | null> {
   const seznam = typy.map((t) => `${t} (${NAZVY[t]})`).join(", ");
   const response = await client.beta.messages.parse({
     model,
     max_tokens: 8000,
-    ...(SE_ZALOHOU.test(model)
-      ? { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const }
-      : {}),
+    ...(SE_ZALOHOU.test(model) ? { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const } : {}),
     system: SYSTEM,
     messages: [{ role: "user", content: `Sjednané druhy pojištění: ${seznam || "žádné z hodnocených"}\n\nText podmínek:\n\n${text}` }],
     output_config: { effort: "medium", format: betaZodOutputFormat(PodminkySchema) },
