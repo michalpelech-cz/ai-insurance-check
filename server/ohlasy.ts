@@ -1,22 +1,26 @@
 /**
- * Ukládání ohlasů z posledního kroku. Hodnocení a zájem o další kontroly se
+ * Ukládání ohlasů z posledního kroku. Odpověď, jestli kontrola pomohla, a zájem o další kontroly se
  * ukládají bez jakéhokoli identifikátoru uživatele i smlouvy. E-mail se
  * ukládá do zvláštního souboru, jen s tématy, o která měl člověk zájem.
  */
-import { jeEmail, TEMATA, type Tema } from "../src/jadro/ohlas-data";
+import { CHYBELO, jeEmail, TEMATA, type Tema } from "../src/jadro/ohlas-data";
 import { type Druh, uloz } from "./sklad";
 
 const pripis = (druh: Druh, zaznam: object) => uloz(druh, [{ den: new Date().toISOString().slice(0, 10), ...zaznam }]);
 
 /** Vrátí false, když požadavek nedává smysl. */
 export async function ulozOhlas(telo: unknown): Promise<boolean> {
-  const t = (telo ?? {}) as { typ?: unknown; hodnota?: unknown; misto?: unknown; temata?: unknown; email?: unknown };
-  const znamka = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x >= 1 && x <= 5;
+  const t = (telo ?? {}) as { typ?: unknown; pomohlo?: unknown; misto?: unknown; duvod?: unknown; temata?: unknown; email?: unknown };
 
   if (t.typ === "hodnoceni") {
-    if (!znamka(t.hodnota)) return false;
-    // `misto` je předchozí známka, kterou tento záznam nahrazuje (uživatel si to rozmyslel).
-    await pripis("hodnoceni", { hodnota: t.hodnota, ...(znamka(t.misto) ? { misto: t.misto } : {}) });
+    if (typeof t.pomohlo !== "boolean") return false;
+    // `misto` je předchozí odpověď, kterou tento záznam nahrazuje (uživatel si to rozmyslel).
+    await pripis("hodnoceni", { pomohlo: t.pomohlo, ...(typeof t.misto === "boolean" ? { misto: t.misto } : {}) });
+    return true;
+  }
+  if (t.typ === "chybelo") {
+    if (typeof t.duvod !== "string" || !Object.hasOwn(CHYBELO, t.duvod)) return false;
+    await pripis("hodnoceni", { chybelo: t.duvod });
     return true;
   }
   if (t.typ === "zajem") {

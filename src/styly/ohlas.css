@@ -25,79 +25,93 @@
 .fb-cols {
   display: flex;
   align-items: stretch;
-  gap: 16px;
 }
 .fb-col {
-  background: #164a39;
-  border-radius: 10px;
-  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
   min-width: 0;
   margin: 0;
 }
-.fb-col.rating {
-  width: 320px;
+.fb-col.rate {
+  width: 360px;
   flex: none;
+  gap: 20px;
+  padding: 4px 32px 4px 0;
 }
 .fb-col.interest {
   flex: 1;
-}
-.fb-col.share {
-  width: 280px;
-  flex: none;
+  gap: 16px;
+  padding: 4px 0 4px 32px;
+  box-shadow: inset 1px 0 0 var(--brand-line);
 }
 .fb-col h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-size: 16px;
   font-weight: 600;
 }
-.col-num {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  border-radius: 11px;
-  background: var(--lime);
-  color: var(--brand);
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-}
-.fb-col > p {
+.fb-col > p,
+.missing p {
   font-size: 14px;
   color: var(--on-brand);
 }
-.rating-scale {
-  display: flex;
-  gap: 6px;
+.fb-col hr {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--brand-line);
 }
-.rating-scale button {
-  flex: 1;
-  height: 44px;
+.yes-no {
+  display: flex;
+  gap: 8px;
+}
+.yes-no button,
+.missing-chips button {
   border: 0;
   border-radius: 8px;
   background: none;
   box-shadow: inset 0 0 0 1px var(--brand-line);
-  font-size: 16px;
-  font-weight: 600;
   color: #fff;
 }
-.rating-scale button:hover {
+.yes-no button {
+  flex: 1;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.yes-no button:hover,
+.missing-chips button:hover {
   box-shadow: inset 0 0 0 1px var(--lime);
 }
-.rating-scale button[aria-pressed="true"] {
+.yes-no button[aria-pressed="true"] {
   background: var(--lime);
   box-shadow: none;
   color: var(--brand);
 }
-.scale-ends {
+.missing {
   display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #8fb3a2;
+  flex-direction: column;
+  gap: 10px;
+}
+.missing[hidden] {
+  display: none;
+}
+.missing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.missing-chips button {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.missing-chips button[aria-pressed="true"] {
+  background: #1e5a45;
+  box-shadow: inset 0 0 0 1px var(--lime);
 }
 .fb-col .fb-status {
   display: flex;
@@ -133,10 +147,10 @@
 .feedback .chip {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   border-radius: 8px;
   box-shadow: inset 0 0 0 1px var(--brand-line);
-  padding: 10px 12px;
+  padding: 12px 14px;
   font-size: 14px;
   cursor: pointer;
 }
@@ -209,7 +223,10 @@
   opacity: 0.6;
   cursor: default;
 }
-.copy-link {
+.email-row {
+  padding-top: 4px;
+}
+.share-link {
   height: 44px;
   border: 0;
   border-radius: 8px;
@@ -222,57 +239,34 @@
   font-weight: 600;
   color: var(--brand);
 }
-.share-buttons {
-  display: flex;
-  gap: 8px;
-}
-.share-buttons > * {
-  flex: 1;
-  height: 40px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--brand-line);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #fff;
-}
-.share-buttons > *:hover {
-  box-shadow: inset 0 0 0 1px var(--lime);
-}
 .feedback :focus-visible {
   outline-color: var(--lime);
-}
-@media (max-width: 1180px) {
-  .fb-cols {
-    flex-wrap: wrap;
-  }
-  .fb-col.rating,
-  .fb-col.share {
-    flex: 1 1 280px;
-    width: auto;
-  }
-  .fb-col.interest {
-    flex-basis: 100%;
-  }
 }
 @media (max-width: 900px) {
   .feedback {
     padding: 24px 20px;
     gap: 24px;
   }
-  .fb-col {
-    padding: 20px;
+  .fb-cols {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .fb-col.rate {
+    width: auto;
+    padding: 0;
+  }
+  .fb-col.interest {
+    padding: 24px 0 0;
+    box-shadow: inset 0 1px 0 var(--brand-line);
   }
   .feedback .chips {
     grid-template-columns: 1fr;
   }
   .email-row {
     flex-direction: column;
+  }
+  .email-row input {
+    flex: none;
   }
 }
 

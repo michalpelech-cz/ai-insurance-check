@@ -107,16 +107,6 @@
   border-radius: 50%;
   background: currentColor;
 }
-/* Kontrolka u stavu svítí: zelená, oranžová, červená. */
-.badge.ok::before {
-  box-shadow: 0 0 5px #0b7a5a99;
-}
-.badge.edge::before {
-  box-shadow: 0 0 5px #a86a0099;
-}
-.badge.bad::before {
-  box-shadow: 0 0 5px #c2412d99;
-}
 .badge.ok {
   background: var(--ok-soft);
   color: var(--ok);

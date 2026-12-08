@@ -45,7 +45,7 @@ export function krokDotaznik(
         <p class="lead">Několik otázek o příjmu a domácnosti. Odpovědi se do AI neposílají.</p>
       </div>
       <details class="why">
-        <summary>${ikona("lightbulb", 18)}<b>Proč to potřebujeme vědět</b><span class="teaser">· bez toho nejde smlouvu posoudit</span>
+        <summary>${ikona("circle-question-mark", 18)}<b>Proč to potřebujeme vědět</b><span class="teaser">· bez toho nejde smlouvu posoudit</span>
           <span class="lbl closed">Zobrazit</span><span class="lbl opened">Skrýt</span>${ikona("chevron-down", 18, "closed")}${ikona("chevron-up", 18, "opened")}</summary>
         <div class="why-body">
           <p>${t("Kvalitu smlouvy nejde posoudit bez znalosti vaší situace. Stejné pojištění může jedné domácnosti stačit a druhou nechat bez peněz. Vaše odpovědi nám řeknou, kolik byste při vážné události skutečně potřebovali.")}</p>

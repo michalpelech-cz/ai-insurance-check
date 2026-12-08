@@ -1,5 +1,5 @@
 import { $, esc, ikona } from "./dom";
-import { jeEmail, TEMATA } from "./ohlas-data";
+import { CHYBELO, jeEmail, TEMATA } from "./ohlas-data";
 
 const posli = (telo: object) =>
   fetch("/api/ohlas", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(telo) }).then(
@@ -7,26 +7,35 @@ const posli = (telo: object) =>
     () => false,
   );
 
-/** Panel pod výsledkem: hodnocení, zájem o další kontroly a sdílení odkazu. S kontrolou se nijak nespojuje. */
+/** Panel pod výsledkem: pomohla kontrola, sdílení odkazu a zájem o další kontroly. S kontrolou se nijak nespojuje. */
 export function ohlasHtml(): string {
-  const cislo = (n: number, nadpis: string) => `<h3><span class="col-num">${n}</span>${nadpis}</h3>`;
   return `<section class="feedback no-print" aria-labelledby="ohlas-nadpis">
     <div class="fb-head">
       <h2 id="ohlas-nadpis">Pomohla vám kontrola?</h2>
       <p>Pár kliknutí nám řekne, jestli máme službu rozšířit. Odpovědi nespojujeme s vaší smlouvou.</p>
     </div>
     <div class="fb-cols">
-      <div class="fb-col rating">
-        ${cislo(1, "Jak hodnotíte kontrolu?")}
-        <div class="rating-scale" role="group" aria-label="Hodnocení od 1 do 5">
-          ${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-znamka="${n}" aria-pressed="false">${n}</button>`).join("")}
+      <div class="fb-col rate">
+        <div class="yes-no" role="group" aria-labelledby="ohlas-nadpis">
+          <button type="button" data-pomohlo="ano" aria-pressed="false">${ikona("thumbs-up")}Ano</button>
+          <button type="button" data-pomohlo="ne" aria-pressed="false">${ikona("thumbs-down")}Ne</button>
         </div>
-        <div class="scale-ends"><span>Špatně</span><span>Výborně</span></div>
+        <div class="missing" id="co-chybelo" hidden>
+          <p id="chybelo-nadpis">Co chybělo?</p>
+          <div class="missing-chips" role="group" aria-labelledby="chybelo-nadpis">
+            ${Object.entries(CHYBELO)
+              .map(([klic, popis]) => `<button type="button" data-chybelo="${klic}" aria-pressed="false">${esc(popis)}</button>`)
+              .join("")}
+          </div>
+        </div>
         <p class="fb-status" id="stav-hodnoceni" role="status"></p>
+        <hr />
+        <p>Znáte někoho, kdo má životní pojištění a neví, co kryje?</p>
+        <button type="button" class="share-link" id="sdilet">${ikona("share-2")}<span>Sdílet odkaz</span></button>
+        <p class="fb-note lock">${ikona("lock", 12)}Sdílíte jen odkaz, ne svůj výsledek.</p>
       </div>
       <form class="fb-col interest" id="zajem" novalidate>
-        ${cislo(2, "Co dalšího vám máme pomoct zkontrolovat?")}
-        <p>Fungovalo by to stejně jako tato kontrola: bez účtu, anonymně.</p>
+        <h3>Co dalšího byste chtěli zkontrolovat?</h3>
         <div class="chips">
           ${Object.entries(TEMATA)
             .map(
@@ -39,20 +48,9 @@ export function ohlasHtml(): string {
           <input type="email" id="zajem-email" placeholder="E-mail, až to spustíme (nepovinné)" aria-label="E-mail (nepovinné)" autocomplete="email" />
           <button type="submit">Odeslat</button>
         </div>
-        <p class="fb-note">Odesláním souhlasíte s použitím e-mailu jen pro tuto zprávu. E-mail uložíme odděleně od kontroly nejdéle na dva roky.</p>
+        <p class="fb-note">E-mail použijeme jen pro tuto zprávu.</p>
         <p class="fb-status" id="stav-zajmu" role="status"></p>
       </form>
-      <div class="fb-col share">
-        ${cislo(3, "Pošlete to dál")}
-        <p>Znáte někoho, kdo má životní pojištění a neví, co kryje?</p>
-        <button type="button" class="copy-link" id="kopirovat">${ikona("link")}<span>Zkopírovat odkaz</span></button>
-        <div class="share-buttons">
-          <a id="sdilet-email">${ikona("mail", 14)}E-mail</a>
-          <a id="sdilet-zprava">${ikona("message-circle", 14)}Zpráva</a>
-          <button type="button" id="sdilet">${ikona("share-2", 14)}Sdílet</button>
-        </div>
-        <p class="fb-note lock">${ikona("lock", 12)}Sdílíte jen odkaz, ne svůj výsledek.</p>
-      </div>
     </div>
   </section>`;
 }
@@ -64,17 +62,26 @@ export function ohlasChovani() {
     el.innerHTML = zprava ? `${chyba ? "" : ikona("check", 14)}${esc(zprava)}` : "";
   };
 
-  // 1) Hodnocení se odešle hned po kliknutí; změna známky pošle opravu.
-  let odeslana: number | null = null;
-  const znamky = [...document.querySelectorAll<HTMLButtonElement>("[data-znamka]")];
-  znamky.forEach((b) =>
+  // 1) Odpověď se odešle hned po kliknutí; změna odpovědi pošle opravu.
+  let odeslano: boolean | null = null;
+  const odpovedi = [...document.querySelectorAll<HTMLButtonElement>("[data-pomohlo]")];
+  odpovedi.forEach((b) =>
     b.addEventListener("click", async () => {
-      const hodnota = Number(b.dataset.znamka);
-      if (hodnota === odeslana) return;
-      znamky.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      const ok = await posli({ typ: "hodnoceni", hodnota, ...(odeslana ? { misto: odeslana } : {}) });
-      if (ok) odeslana = hodnota;
-      stav("stav-hodnoceni", ok ? "Díky za hodnocení" : "Hodnocení se nepodařilo odeslat.", !ok);
+      const pomohlo = b.dataset.pomohlo === "ano";
+      if (pomohlo === odeslano) return;
+      odpovedi.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $("co-chybelo").hidden = pomohlo;
+      const ok = await posli({ typ: "hodnoceni", pomohlo, ...(odeslano === null ? {} : { misto: odeslano }) });
+      if (ok) odeslano = pomohlo;
+      stav("stav-hodnoceni", ok ? "Díky za odpověď" : "Odpověď se nepodařilo odeslat.", !ok);
+    }),
+  );
+  // Po „Ne“ jde jedním kliknutím říct, co chybělo. Každý důvod se pošle nejvýš jednou.
+  document.querySelectorAll<HTMLButtonElement>("[data-chybelo]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (b.getAttribute("aria-pressed") === "true") return;
+      b.setAttribute("aria-pressed", "true");
+      if (!(await posli({ typ: "chybelo", duvod: b.dataset.chybelo }))) b.setAttribute("aria-pressed", "false");
     }),
   );
 
@@ -96,24 +103,23 @@ export function ohlasChovani() {
     stav("stav-zajmu", email ? "Díky, dáme vám vědět." : "Díky, zapsáno.");
   });
 
-  // 3) Sdílí se jen adresa homepage.
+  // 3) Sdílí se jen adresa homepage: na telefonu přes nabídku systému, na počítači zkopírováním.
   const odkaz = `${location.origin}/`;
-  const text = "Zkontroluj si životní pojištění. Je to anonymní a bez registrace:";
-  $<HTMLAnchorElement>("sdilet-email").href =
-    `mailto:?subject=${encodeURIComponent("Kontrola životního pojištění")}&body=${encodeURIComponent(`${text} ${odkaz}`)}`;
-  $<HTMLAnchorElement>("sdilet-zprava").href = `sms:?&body=${encodeURIComponent(`${text} ${odkaz}`)}`;
   const sdilet = $<HTMLButtonElement>("sdilet");
-  if (navigator.share) {
-    sdilet.addEventListener("click", () => void navigator.share({ title: "Kontrola životního pojištění", text, url: odkaz }).catch(() => {}));
-  } else sdilet.hidden = true;
-  $("kopirovat").addEventListener("click", async () => {
-    const popisek = $("kopirovat").lastElementChild!;
+  const popisek = sdilet.lastElementChild!;
+  sdilet.addEventListener("click", async () => {
+    if (typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches) {
+      await navigator
+        .share({ title: "Kontrola životního pojištění", text: "Zkontroluj si životní pojištění. Je to anonymní a bez registrace:", url: odkaz })
+        .catch(() => {});
+      return;
+    }
     try {
       await navigator.clipboard.writeText(odkaz);
-      popisek.textContent = "Odkaz zkopírován";
+      popisek.textContent = "Zkopírováno";
     } catch {
       popisek.textContent = odkaz;
     }
-    setTimeout(() => (popisek.textContent = "Zkopírovat odkaz"), 2500);
+    setTimeout(() => (popisek.textContent = "Sdílet odkaz"), 2500);
   });
 }

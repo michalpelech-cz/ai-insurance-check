@@ -5,20 +5,19 @@ import chevronDown from "lucide-static/icons/chevron-down.svg?raw";
 import chevronUp from "lucide-static/icons/chevron-up.svg?raw";
 import circleAlert from "lucide-static/icons/circle-alert.svg?raw";
 import circleCheck from "lucide-static/icons/circle-check.svg?raw";
+import circleQuestionMark from "lucide-static/icons/circle-question-mark.svg?raw";
 import download from "lucide-static/icons/download.svg?raw";
 import eyeOff from "lucide-static/icons/eye-off.svg?raw";
 import flag from "lucide-static/icons/flag.svg?raw";
 import info from "lucide-static/icons/info.svg?raw";
-import lightbulb from "lucide-static/icons/lightbulb.svg?raw";
-import link from "lucide-static/icons/link.svg?raw";
 import lock from "lucide-static/icons/lock.svg?raw";
-import mail from "lucide-static/icons/mail.svg?raw";
-import messageCircle from "lucide-static/icons/message-circle.svg?raw";
 import pencil from "lucide-static/icons/pencil.svg?raw";
 import rotateCcw from "lucide-static/icons/rotate-ccw.svg?raw";
 import search from "lucide-static/icons/search.svg?raw";
 import share2 from "lucide-static/icons/share-2.svg?raw";
 import shield from "lucide-static/icons/shield.svg?raw";
+import thumbsDown from "lucide-static/icons/thumbs-down.svg?raw";
+import thumbsUp from "lucide-static/icons/thumbs-up.svg?raw";
 import x from "lucide-static/icons/x.svg?raw";
 
 const IKONY = {
@@ -28,12 +27,11 @@ const IKONY = {
   "chevron-up": chevronUp,
   "circle-alert": circleAlert,
   "circle-check": circleCheck,
+  "circle-question-mark": circleQuestionMark,
+  "thumbs-down": thumbsDown,
+  "thumbs-up": thumbsUp,
   download,
-  lightbulb,
-  link,
   lock,
-  mail,
-  "message-circle": messageCircle,
   pencil,
   "share-2": share2,
   "rotate-ccw": rotateCcw,

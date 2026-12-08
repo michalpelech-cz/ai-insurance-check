@@ -203,6 +203,16 @@ describe("API: kontrola vstupu", () => {
     expect(kroky).not.toMatch(/127\.0\.0\.1|T\d\d:\d\d/);
   });
 
+  it("ohlas přijme jen odpověď Ano/Ne, důvod z nabídky a známá témata", async () => {
+    expect((await posli("/api/ohlas", { typ: "hodnoceni", pomohlo: true })).status).toBe(200);
+    expect((await posli("/api/ohlas", { typ: "hodnoceni", pomohlo: false, misto: true })).status).toBe(200);
+    expect((await posli("/api/ohlas", { typ: "hodnoceni", hodnota: 5 })).status).toBe(400);
+    expect((await posli("/api/ohlas", { typ: "chybelo", duvod: "postup" })).status).toBe(200);
+    expect((await posli("/api/ohlas", { typ: "chybelo", duvod: "volný text od uživatele" })).status).toBe(400);
+    expect((await posli("/api/ohlas", { typ: "zajem", temata: ["vypis", "neznamé"] })).status).toBe(200);
+    expect((await posli("/api/ohlas", { typ: "zajem", temata: ["neznamé"] })).status).toBe(400);
+  });
+
   it("vadný JSON a neplatné záznamy vrátí srozumitelnou chybu", async () => {
     for (const cesta of ["/api/ohlas", "/api/statistika", "/api/unik"]) {
       const vadny = await posli(cesta, "{vadny json");

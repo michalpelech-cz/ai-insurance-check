@@ -23,7 +23,7 @@ Server přehled (ne text dokumentu) uloží do `data/ke-schvaleni/` (mimo git; s
 
 ## Ohlasy z posledního kroku
 
-Panel „Pomohla vám kontrola?“ posílá na `/api/ohlas` (`server/ohlasy.ts`) hodnocení 1–5 a zájem o další typy kontrol. Ukládají se do `data/ohlasy/` (mimo git; složku lze změnit proměnnou `OHLASY`) jako řádky JSON jen s datem, bez adresy IP a bez vazby na smlouvu. Nepovinný e-mail jde do zvláštního souboru `emaily.jsonl`. E-mail je osobní údaj: smí se použít jen k oznámení o spuštění vybraných kontrol a na žádost se musí smazat.
+Panel „Pomohla vám kontrola?“ posílá na `/api/ohlas` (`server/ohlasy.ts`) odpověď Ano/Ne (po „Ne“ volitelně důvod z nabídky) a zájem o další typy kontrol. Ukládají se do `data/ohlasy/` (mimo git; složku lze změnit proměnnou `OHLASY`) jako řádky JSON jen s datem, bez adresy IP a bez vazby na smlouvu. Nepovinný e-mail jde do zvláštního souboru `emaily.jsonl`. E-mail je osobní údaj: smí se použít jen k oznámení o spuštění vybraných kontrol a na žádost se musí smazat.
 
 ## Uspořádání kódu
 

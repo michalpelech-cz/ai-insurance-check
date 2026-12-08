@@ -96,10 +96,16 @@
     flex-wrap: wrap;
     gap: 4px 10px;
   }
-  .glossary,
   .notes {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .glossary div {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .glossary dt {
+    width: auto;
   }
   .amounts-table th:first-child {
     width: auto;
