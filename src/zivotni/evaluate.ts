@@ -41,6 +41,8 @@ export interface Finding {
   text: string;
   /** Jen invalidita: chybějící částku do minima doplní navýšení nižšího stupně stejným připojištěním. */
   doplniJinyStupen?: boolean;
+  /** Výhrada k tomuto riziku, například že částka každý rok klesá. */
+  vyhrada?: string;
 }
 
 export interface Report {
@@ -241,11 +243,17 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     if (klesajiciInv.length) {
       const dopocitano = klesajiciInv.every((c) => c.rocniPokles && contract.pocatekPojisteni);
       const rocne = klesajiciInv.reduce((s, c) => s + (c.rocniPokles ?? 0), 0);
-      varovani.push(
-        dopocitano
-          ? `${osoba.oznaceni}: částky pro invaliditu každý rok klesají, dohromady o ${kc(rocne)}. Hodnocení počítá s dnešní výší; smlouvu je dobré zkontrolovat každé 2–3 roky.`
-          : `${osoba.oznaceni}: částky pro invaliditu každý rok klesají. Hodnocení počítá s částkou uvedenou ve smlouvě, dnešní krytí může být nižší.`,
-      );
+      // Výhrada patří k riziku: stojí u nejvyššího stupně, kterého se klesání týká, a zmíní ostatní.
+      const stupne = ([3, 2, 1] as const).filter((s) => klesajiciInv.some((c) => c.invaliditaStupne.includes(s)));
+      const RIMSKY = { 1: "I.", 2: "II.", 3: "III." };
+      const nalez = nalezy.find((n) => n.osoba === osoba.oznaceni && n.riziko === `Invalidita ${RIMSKY[stupne[0]]} stupně`);
+      const plati = stupne.length === 3 ? " Platí pro všechny stupně invalidity." : stupne.length === 2 ? ` Platí i pro ${RIMSKY[stupne[1]]} stupeň.` : "";
+      if (nalez) {
+        nalez.vyhrada =
+          (dopocitano
+            ? `Částka každý rok klesá, dohromady o ${kc(rocne)}. Počítáme s dnešní výší; smlouvu je dobré zkontrolovat každé 2–3 roky.`
+            : "Částka každý rok klesá. Počítáme s částkou ze smlouvy, dnešní krytí může být nižší.") + plati;
+      }
     }
   });
 
@@ -277,12 +285,11 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     uspory,
     varovani: [...new Set(varovani)],
     predpoklady: [
-      `Státní dávky jsou odhad podle parametrů pro rok ${PARAMS.rok}; přesný podklad je informativní osobní list důchodového pojištění od ČSSZ.`,
-      `Dlouhodobý výpadek příjmu se přepočítává na jednorázovou částku s reálným výnosem ${PARAMS.realnyVynos * 100} % ročně.`,
-      "Při invaliditě II. a III. stupně se nepočítá s žádným vlastním výdělkem, při I. stupni s polovičním.",
-      "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek jsou uvedené zvlášť a do stavu se nepromítají.",
-      "Připojištění invalidity, které kryje víc stupňů, se započítává do všech z nich.",
-      "Cenu případných změn a případné zkoumání zdravotního stavu určí pojišťovna.",
+      `Státní dávky jsou odhad podle parametrů pro rok ${PARAMS.rok}. Přesný podklad je informativní osobní list důchodového pojištění od ČSSZ.`,
+      `Dlouhodobý výpadek příjmu přepočítáváme na jednorázovou částku s reálným výnosem ${PARAMS.realnyVynos * 100} % ročně.`,
+      "Při invaliditě II. a III. stupně nepočítáme s žádným vlastním výdělkem, při I. stupni s polovičním.",
+      "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek uvádíme zvlášť a do stavu se nepromítají.",
+      "Připojištění invalidity, které kryje víc stupňů, započítáváme do všech z nich.",
     ],
   };
 }

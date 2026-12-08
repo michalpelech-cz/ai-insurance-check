@@ -101,7 +101,8 @@ describe("klesající částky", () => {
   it("bez ročního poklesu nebo počátku nechá částku ze smlouvy", () => {
     const r = evaluate(DEMO_CONTRACT, DEMO_PROFILE, new Date(2040, 0, 1));
     expect(r.nalezy.find((n) => n.osoba === "Pojištěný 1" && n.riziko === "Invalidita III. stupně")!.ma).toBe(3_000_000);
-    expect(r.varovani.some((v) => v.includes("dnešní krytí může být nižší"))).toBe(true);
+    expect(r.nalezy.find((n) => n.vyhrada)?.vyhrada).toContain("dnešní krytí může být nižší");
+    expect(r.varovani.some((v) => v.includes("klesá"))).toBe(false);
   });
 });
 

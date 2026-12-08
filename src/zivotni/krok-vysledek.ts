@@ -11,9 +11,12 @@ import { souhrn } from "./souhrn";
 
 const TRIDA = { ok: "ok", hrana: "edge", nedostatecne: "bad", info: "" };
 
-/** Panel s nadpisem a odrážkami. */
-const panelSeznam = (nadpis: string, polozky: string[]) =>
-  `<div class="panel"><h2>${t(nadpis)}</h2><ul>${polozky.map((p) => `<li>${t(p)}</li>`).join("")}</ul></div>`;
+/** Rozbalovací řádek s předpoklady výpočtu; výchozí stav je zavřený. */
+const jakJsmePocitali = (polozky: string[]) =>
+  `<details class="method">
+    <summary>${ikona("chevron-down", 16, "closed")}${ikona("chevron-up", 16, "opened")}<b>Jak jsme počítali</b><span class="teaser">státní dávky, přepočet výpadku příjmu, invalidita, výluky</span></summary>
+    <ul>${polozky.map((p) => `<li>${t(p)}</li>`).join("")}</ul>
+  </details>`;
 
 function nalezHtml(n: Finding): string {
   const podil = (x: number) => (n.optimum > 0 ? Math.min(100, (x / n.optimum) * 100).toFixed(2) : "0");
@@ -22,6 +25,7 @@ function nalezHtml(n: Finding): string {
     <div class="result-copy">
       <div class="title-row"><h4>${t(n.riziko)}</h4><span class="badge ${TRIDA[n.stav]}">${POPISKY[n.stav]}</span></div>
       <p>${t(n.text)}${doplneni}</p>
+      ${n.vyhrada ? `<p class="caveat">${ikona("triangle-alert", 13)}<span>${t(n.vyhrada)}</span></p>` : ""}
     </div>
     <div class="bar-col">
       <div class="bar"><i class="have" style="width: ${podil(n.ma)}%"></i>${
@@ -53,17 +57,18 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         <div class="fix-card">
           <span class="fix-eyebrow">Shrnutí</span>
           <h2>${nadpisShrnuti(pocet("nedostatecne"))}</h2>
+          ${nutne.length ? "" : `<p class="findings-empty">${t(BEZ_MEZER)}</p>`}
           ${
-            nutne.length
+            nutne.length || report.varovani.length
               ? `<ul class="findings">${nutne
                   .map(
                     (k) =>
                       `<li class="${k.druh === "navysit" ? "bad" : "low"}"><span class="f-person">${t(k.osoba)}</span><span class="f-text">${t(k.popis)}</span></li>`,
                   )
-                  .join("")}</ul>
-                 <p class="findings-note">${POZNAMKA_K_CENE}</p>`
-              : `<p class="findings-empty">${t(BEZ_MEZER)}</p>`
+                  .join("")}${report.varovani.map((v) => `<li class="low"><span class="f-text">${t(v)}</span></li>`).join("")}</ul>`
+              : ""
           }
+          ${nutne.length ? `<p class="findings-note">${POZNAMKA_K_CENE}</p>` : ""}
         </div>
       </div>
       <div class="advice">
@@ -84,11 +89,8 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
           </div>`,
         )
         .join("")}
-      <div class="notes">
-        ${report.varovani.length ? panelSeznam("Na co si dát pozor", report.varovani) : ""}
-        ${panelSeznam("Z čeho hodnocení vychází", report.predpoklady)}
-        ${podminkyHtml(c)}
-      </div>
+      ${podminkyHtml(c)}
+      ${jakJsmePocitali(report.predpoklady)}
       <div class="step-actions">
         <span>Smlouva a odpovědi se smažou po zavření okna.</span>
         <button type="button" class="btn secondary" id="dalsi">Zkontrolovat další smlouvu${ikona("rotate-ccw")}</button>

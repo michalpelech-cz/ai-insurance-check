@@ -8,6 +8,7 @@ import circleCheck from "lucide-static/icons/circle-check.svg?raw";
 import circleQuestionMark from "lucide-static/icons/circle-question-mark.svg?raw";
 import download from "lucide-static/icons/download.svg?raw";
 import eyeOff from "lucide-static/icons/eye-off.svg?raw";
+import filePlus from "lucide-static/icons/file-plus.svg?raw";
 import flag from "lucide-static/icons/flag.svg?raw";
 import info from "lucide-static/icons/info.svg?raw";
 import lock from "lucide-static/icons/lock.svg?raw";
@@ -18,6 +19,8 @@ import share2 from "lucide-static/icons/share-2.svg?raw";
 import shield from "lucide-static/icons/shield.svg?raw";
 import thumbsDown from "lucide-static/icons/thumbs-down.svg?raw";
 import thumbsUp from "lucide-static/icons/thumbs-up.svg?raw";
+import triangleAlert from "lucide-static/icons/triangle-alert.svg?raw";
+import upload from "lucide-static/icons/upload.svg?raw";
 import x from "lucide-static/icons/x.svg?raw";
 
 const IKONY = {
@@ -40,6 +43,9 @@ const IKONY = {
   calendar,
   "eye-off": eyeOff,
   flag,
+  "file-plus": filePlus,
+  "triangle-alert": triangleAlert,
+  upload,
   info,
   x,
 } as const;

@@ -240,7 +240,7 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
     cara(y);
     for (const n of report.nalezy.filter((x) => x.osoba === osoba)) {
       const { vpravo, doplneni, mate } = popisNalezu(n);
-      const radkyTextu = zalom(n.text + doplneni, S.tlumeny, LEVY);
+      const radkyTextu = zalom(n.text + doplneni + (n.vyhrada ? ` ${n.vyhrada}` : ""), S.tlumeny, LEVY);
       // Když se popisek stupnice nevejde vedle "Máte", jde pod něj.
       const vedle = sirkaTextu(mate, { ...S.silny, size: 9 }) + 10 + sirkaTextu(vpravo, S.maly) <= PRAVY;
       const h = Math.max(S.h3.lh + 5 + radkyTextu.length * S.tlumeny.lh, 6 + 10 + 12 + (vedle ? 0 : 12)) + 24;

@@ -96,9 +96,35 @@
     flex-wrap: wrap;
     gap: 4px 10px;
   }
-  .notes {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  .terms-banner {
+    padding: 20px;
+  }
+  .tb-row {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .tb-copy {
+    flex-basis: calc(100% - 60px);
+  }
+  .tb-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .tb-note,
+  .terms-banner .form-error {
+    padding-left: 0;
+  }
+  .method summary {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+  .method .teaser {
+    flex-basis: 100%;
+    padding-left: 26px;
+  }
+  .method ul {
+    display: block;
+    padding-left: 26px;
   }
   .glossary div {
     flex-direction: column;
