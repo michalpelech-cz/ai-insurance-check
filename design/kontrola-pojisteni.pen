@@ -12411,6 +12411,53 @@
                               "fontFamily": "Geist",
                               "fontSize": 13,
                               "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "tA1Ao",
+                              "name": "Caveat",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "padding": [
+                                4,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Oxfiy",
+                                  "name": "Icon Wrap",
+                                  "height": 19,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "OgrZk",
+                                      "name": "Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "triangle-alert",
+                                      "library": "lucide",
+                                      "fill": "#A86A00"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fOK5x",
+                                  "name": "Caveat Text",
+                                  "fill": "#8A5600",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Částka každý rok klesá. Počítáme s částkou ze smlouvy, dnešní krytí může být nižší. Platí pro všechny stupně invalidity.",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Geist",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -13990,6 +14037,228 @@
                           ]
                         }
                       ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mK0Vj",
+                  "name": "Exclusions Banner",
+                  "width": "fill_container",
+                  "fill": "$tint",
+                  "cornerRadius": 12,
+                  "stroke": "#CFE3D8",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    24,
+                    28
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ygt77",
+                      "name": "Banner Row",
+                      "width": "fill_container",
+                      "gap": 20,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vs0Or",
+                          "name": "Icon Wrap",
+                          "width": 44,
+                          "height": 44,
+                          "fill": "$surface",
+                          "cornerRadius": 22,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "TNAi4",
+                              "name": "Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "file-plus",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "urWMf",
+                          "name": "Banner Copy",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "M2C4No",
+                              "name": "Banner Title",
+                              "fill": "$ink",
+                              "content": "Výsledek zatím nezahrnuje výluky",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Geist",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZoZf9",
+                              "name": "Banner Text",
+                              "fill": "#3A4440",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Nahrajte pojistné podmínky (PDF) a doplníme, kdy pojišťovna plní a kdy ne. Pojišťovna je posílá spolu se smlouvou.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Geist",
+                              "fontSize": 14
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lqvyN",
+                          "name": "Upload Terms Button",
+                          "height": 44,
+                          "fill": "$accent",
+                          "cornerRadius": 8,
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            18
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "m86Dgd",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "upload",
+                              "library": "lucide",
+                              "fill": "#FFFFFF"
+                            },
+                            {
+                              "type": "text",
+                              "id": "szUEx",
+                              "name": "Btn Label",
+                              "fill": "#FFFFFF",
+                              "content": "Nahrát pojistné podmínky",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Geist",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IxHrY",
+                      "name": "Banner Note",
+                      "width": "fill_container",
+                      "stroke": "#CFE3D8",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 8,
+                      "padding": [
+                        12,
+                        0,
+                        0,
+                        64
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "TlfZe",
+                          "name": "Lock",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "lock",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "AvHqp",
+                          "name": "Note Text",
+                          "fill": "$muted",
+                          "content": "Podmínky jsou obecný dokument bez vašich údajů. Uložíme jen přehled výluk, ne dokument. Smlouvu sem nenahrávejte.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 12.5
+                        },
+                        {
+                          "type": "text",
+                          "id": "gpp35",
+                          "name": "Note Link",
+                          "fill": "$accent",
+                          "content": "Co se s podmínkami stane?",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 12.5,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pXKd3",
+                  "name": "Method Toggle",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "top": 1,
+                    "bottom": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    16,
+                    4
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "cPWl0",
+                      "name": "Chevron",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-down",
+                      "library": "lucide",
+                      "fill": "$ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sDgHC",
+                      "name": "Method Title",
+                      "fill": "$ink",
+                      "content": "Jak jsme počítali",
+                      "lineHeight": 1.5,
+                      "fontFamily": "Geist",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yEq41",
+                      "name": "Method Teaser",
+                      "fill": "$muted",
+                      "content": "státní dávky, přepočet výpadku příjmu, invalidita, výluky",
+                      "lineHeight": 1.5,
+                      "fontFamily": "Geist",
+                      "fontSize": 13
                     }
                   ]
                 },
@@ -16315,6 +16584,67 @@
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
                   "content": "Beze změny: paleta a písmo, krok 2, tabulka v kroku 3, povinná pole v kroku 4, verdikt, disclaimer, Shrnutí a karty hodnocení v kroku 5, Průvodce, tabulka částek, FAQ, závěrečná výzva a patička.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "Z6Gko",
+                  "name": "Sub",
+                  "fill": "$accent",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "7. Krok 5: boxy pod hodnocením",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "RU7zH",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Box „Na co si dát pozor“ zrušit. Výhrady k riziku zobrazit přímo v řádku rizika v kartě podrobného hodnocení: ikona triangle-alert (#A86A00) + text 13 px (#8A5600), např. u invalidity „Částka každý rok klesá. Počítáme s částkou ze smlouvy, dnešní krytí může být nižší. Platí pro všechny stupně invalidity.“ Výhrady k celé smlouvě patří do Shrnutí.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "HLEBa",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Box „Doplňte výluky“ nahradit pruhem „Výsledek zatím nezahrnuje výluky“ přes celou šířku pod kartami hodnocení: mátový podklad (tint), ikona file-plus v bílém kruhu, text „Nahrajte pojistné podmínky (PDF) a doplníme, kdy pojišťovna plní a kdy ne. Pojišťovna je posílá spolu se smlouvou.“, vpravo hlavní tlačítko „Nahrát pojistné podmínky“. Pod linkou drobně se zámkem: „Podmínky jsou obecný dokument bez vašich údajů. Uložíme jen přehled výluk, ne dokument. Smlouvu sem nenahrávejte.“ + odkaz „Co se s podmínkami stane?“ (dlouhé vysvětlení o ukládání a sdílení přehledu výluk).",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "esSbW",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Box „Z čeho hodnocení vychází“ nahradit rozbalovacím řádkem „Jak jsme počítali“ (bez rámečku, linky nahoře a dole, výchozí stav zavřený, šedý teaser „státní dávky, přepočet výpadku příjmu, invalidita, výluky“). Po rozbalení odrážky ve dvou sloupcích (3 + 2). Odrážka o ceně změn odpadá (je ve Shrnutí). Viz frame „Jak jsme počítali – rozbalený stav“.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "S7ZMbR",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Pořadí kroku 5: Verdikt + Shrnutí → Disclaimer → karty hodnocení (s výhradami u rizik) → pruh výluk → Jak jsme počítali → tlačítka Stáhnout / Zkontrolovat další → panel zpětné vazby.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14
@@ -19516,6 +19846,292 @@
               "fill": "$lime",
               "width": 140,
               "height": 140
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "r9rw4g",
+          "x": 7560,
+          "y": 3141,
+          "name": "Jak jsme počítali – rozbalený stav",
+          "width": 1200,
+          "fill": "$bg",
+          "layout": "vertical",
+          "padding": 40,
+          "children": [
+            {
+              "type": "frame",
+              "id": "PWyfK",
+              "name": "Method Toggle",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "gap": 10,
+              "padding": [
+                16,
+                4
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "lxhbf",
+                  "name": "Chevron",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "chevron-up",
+                  "library": "lucide",
+                  "fill": "$ink"
+                },
+                {
+                  "type": "text",
+                  "id": "LV4YU",
+                  "name": "Method Title",
+                  "fill": "$ink",
+                  "content": "Jak jsme počítali",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Geist",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "NTeME",
+              "name": "Method Body",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "gap": 48,
+              "padding": [
+                4,
+                4,
+                24,
+                30
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "KDqYE",
+                  "name": "Col",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "i6AM3E",
+                      "name": "Bullet",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FYlIX",
+                          "name": "Dot Wrap",
+                          "width": 5,
+                          "height": 21,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "A2e1En",
+                              "name": "Dot",
+                              "fill": "#8A948F",
+                              "width": 5,
+                              "height": 5
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "N7bTN",
+                          "name": "Bullet Text",
+                          "fill": "#3A4440",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Státní dávky jsou odhad podle parametrů pro rok 2026. Přesný podklad je informativní osobní list důchodového pojištění od ČSSZ.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 14
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gUAEG",
+                      "name": "Bullet",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EfYmX",
+                          "name": "Dot Wrap",
+                          "width": 5,
+                          "height": 21,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "mpWft",
+                              "name": "Dot",
+                              "fill": "#8A948F",
+                              "width": 5,
+                              "height": 5
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "gNqjR",
+                          "name": "Bullet Text",
+                          "fill": "#3A4440",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Dlouhodobý výpadek příjmu přepočítáváme na jednorázovou částku s reálným výnosem 2 % ročně.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 14
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X4Q5b",
+                      "name": "Bullet",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "H7Ic7L",
+                          "name": "Dot Wrap",
+                          "width": 5,
+                          "height": 21,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "dMoK3",
+                              "name": "Dot",
+                              "fill": "#8A948F",
+                              "width": 5,
+                              "height": 5
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "N3ppjF",
+                          "name": "Bullet Text",
+                          "fill": "#3A4440",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Při invaliditě II. a III. stupně nepočítáme s žádným vlastním výdělkem, při I. stupni s polovičním.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 14
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iVhJ1",
+                  "name": "Col",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jztbc",
+                      "name": "Bullet",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cCaZM",
+                          "name": "Dot Wrap",
+                          "width": 5,
+                          "height": 21,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "Ns4vZ",
+                              "name": "Dot",
+                              "fill": "#8A948F",
+                              "width": 5,
+                              "height": 5
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "p945K1",
+                          "name": "Bullet Text",
+                          "fill": "#3A4440",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek uvádíme zvlášť a do stavu se nepromítají.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 14
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oxoDl",
+                      "name": "Bullet",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "z8BpaJ",
+                          "name": "Dot Wrap",
+                          "width": 5,
+                          "height": 21,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "qeVoQ",
+                              "name": "Dot",
+                              "fill": "#8A948F",
+                              "width": 5,
+                              "height": 5
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "HNEe4",
+                          "name": "Bullet Text",
+                          "fill": "#3A4440",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Připojištění invalidity, které kryje víc stupňů, započítáváme do všech z nich.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 14
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
