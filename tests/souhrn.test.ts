@@ -51,7 +51,7 @@ describe("sloupce shrnutí", () => {
     ]);
     // Řadí se podle závažnosti, ne podle osob.
     expect(r.podMinimem.map((x) => x.osoby).sort()).toEqual(["Pojištěný 1", "Pojištěný 2"]);
-    expect(r.podMinimem.find((x) => x.osoby === "Pojištěný 2")?.text).toBe("Invalidita I. stupně chybí, minimum je 180 000 Kč.");
+    expect(r.podMinimem.find((x) => x.osoby === "Pojištěný 2")?.text).toMatch(/^Invalidita I\. stupně chybí, minimum je 180\s000 Kč\.$/);
   });
 
   it("různorodá označení osob jen spojí čárkou", () => {
