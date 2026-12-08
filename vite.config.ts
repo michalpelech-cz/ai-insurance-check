@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 
@@ -42,4 +43,6 @@ export default defineConfig({
   server: {
     proxy: { "/api": "http://localhost:8787" },
   },
+  // Průchod v prohlížeči (e2e/) spouští Playwright, ne vitest.
+  test: { include: ["tests/**/*.test.ts"] },
 });

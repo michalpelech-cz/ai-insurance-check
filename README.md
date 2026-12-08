@@ -39,7 +39,8 @@ npm install
 cp .env.example .env        # doplnit ANTHROPIC_API_KEY
 npm run server              # API na portu 8787 (načte klíč z prostředí)
 npm run dev                 # aplikace na http://localhost:5173
-npm test
+npm test                    # výpočty a server (místo modelu odpovídá místní náhražka)
+npm run e2e                 # průchod aplikací v prohlížeči (Playwright)
 npm run lint                # kontrola stylu a formátu (Biome)
 npm run format              # totéž, s automatickou opravou
 ```

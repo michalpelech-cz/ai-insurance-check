@@ -1,0 +1,161 @@
+import { readFileSync } from "node:fs";
+import { expect, type Page, test } from "@playwright/test";
+import { DEMO_CONTRACT } from "../src/zivotni/demo";
+import { OSOBNI, PORADCE, zkusebniSmlouva } from "./smlouva";
+
+/** Zachytí vše, co stránka pošle na server, a odpoví místo něj. */
+async function nahradServer(page: Page) {
+  const odeslano: { cesta: string; telo: string }[] = [];
+  await page.route("**/api/**", async (route) => {
+    const cesta = new URL(route.request().url()).pathname;
+    odeslano.push({ cesta, telo: route.request().postData() ?? "" });
+    const telo = cesta === "/api/extract" ? { ...DEMO_CONTRACT, zbyleUdaje: [] } : { ok: true };
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(telo) });
+  });
+  return odeslano;
+}
+
+async function nahrajSmlouvu(page: Page) {
+  await page.goto("/");
+  await page.setInputFiles("#soubor", { name: "smlouva.pdf", mimeType: "application/pdf", buffer: await zkusebniSmlouva() });
+  await expect(page.locator("#dokument .ln").first()).toBeVisible();
+}
+
+/** Označí v náhledu textu daný úsek, jako by ho uživatel vybral myší. */
+async function oznac(page: Page, text: string) {
+  const nalezeno = await page.evaluate((hledany) => {
+    const uzly = document.createTreeWalker(document.getElementById("dokument")!, NodeFilter.SHOW_TEXT);
+    for (let uzel = uzly.nextNode() as Text | null; uzel; uzel = uzly.nextNode() as Text | null) {
+      const i = uzel.data.indexOf(hledany);
+      if (i < 0) continue;
+      const rozsah = document.createRange();
+      rozsah.setStart(uzel, i);
+      rozsah.setEnd(uzel, i + hledany.length);
+      const vyber = getSelection()!;
+      vyber.removeAllRanges();
+      vyber.addRange(rozsah);
+      return true;
+    }
+    return false;
+  }, text);
+  expect(nalezeno).toBe(true);
+}
+
+test("úvodní stránka nenačítá nic od třetích stran", async ({ page }) => {
+  const cizi: string[] = [];
+  page.on("request", (r) => {
+    const adresa = new URL(r.url());
+    if (!["localhost", "127.0.0.1"].includes(adresa.hostname) && !["data:", "blob:"].includes(adresa.protocol)) cizi.push(r.url());
+  });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("životní pojištění");
+  await expect(page.locator("#vybrat")).toBeVisible();
+  await page.goto("/soukromi.html");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soukromí a podmínky");
+  expect(cizi).toEqual([]);
+});
+
+test("jiný soubor než PDF odmítne se srozumitelnou hláškou", async ({ page }) => {
+  await page.goto("/");
+  await page.setInputFiles("#soubor", { name: "smlouva.jpg", mimeType: "image/jpeg", buffer: Buffer.from("obrazek") });
+  await expect(page.locator("#chyba-nahrani")).toContainText("Fotky a skeny zatím neumíme přečíst");
+  await expect(page.locator("#landing")).toBeVisible();
+});
+
+test("celá kontrola: osobní údaje neopustí prohlížeč", async ({ page }) => {
+  const chyby: string[] = [];
+  page.on("pageerror", (e) => chyby.push(String(e)));
+  const odeslano = await nahradServer(page);
+  await nahrajSmlouvu(page);
+
+  // Krok 2: automatika odstranila, co poznala, a před odesláním nic neodešlo.
+  const dokument = page.locator("#dokument");
+  for (const udaj of Object.values(OSOBNI)) await expect(dokument).not.toContainText(udaj);
+  await expect(dokument).toContainText("1 500 000 Kč");
+  expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(0);
+
+  // Jméno bez popisku zůstalo; uživatel ho skryje ručně a nahlásí jen typ údaje.
+  await expect(dokument).toContainText(PORADCE);
+  await oznac(page, PORADCE);
+  await page.locator("#skryt-vyber").click();
+  await expect(dokument).not.toContainText(PORADCE);
+  await expect(dokument).toContainText("SKRYTO");
+  await page.locator('.hs-chips [data-typ="jmeno"]').click();
+  await expect(page.locator("#co-skryto")).toBeHidden();
+
+  await page.locator("#odeslat").click();
+
+  // Krok 3: přehled toho, co AI přečetla.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Co AI přečetla ze smlouvy");
+  await expect(page.locator(".coverage-list")).toContainText("Pojištěný 1");
+  await page.locator("#pokracovat").click();
+
+  // Krok 4: bez povinných údajů dál nepustí.
+  await page.locator("#vyhodnotit").click();
+  await expect(page.locator("#chyba-dotaznik")).toContainText("Doplňte nebo opravte");
+  await page.fill("#prijem-0", "43210");
+  await page.fill("#prijem-1", "38765");
+  await page.fill("#vydaje", "51234");
+  await page.fill("#splatky", "17890");
+  await page.fill("#dluhy", "2345678");
+  await page.fill("#rezervy", "123456");
+  await page.locator("#vyhodnotit").click();
+
+  // Krok 5: výsledek, shrnutí a upozornění.
+  await expect(page.locator(".verdict-card")).toBeVisible();
+  await expect(page.locator(".fix-card")).toContainText("Shrnutí");
+  await expect(page.locator(".fix-card")).toContainText("pod minimem");
+  await expect(page.locator(".advice")).toContainText("Nejde o finanční poradenství");
+  await expect(page.locator("#krok .detail-card").first()).toContainText("Podrobné hodnocení");
+  await expect(page.locator("#krok")).not.toContainText("měsíčně navíc");
+
+  // PDF vzniká v prohlížeči.
+  const [stazeni] = await Promise.all([page.waitForEvent("download"), page.locator("#pdf").click()]);
+  expect(
+    readFileSync(await stazeni.path())
+      .subarray(0, 5)
+      .toString(),
+  ).toBe("%PDF-");
+
+  // Na server šel jen anonymní text, typ skrytého údaje a hrubý souhrn.
+  const smlouvy = odeslano.filter((o) => o.cesta === "/api/extract");
+  expect(smlouvy).toHaveLength(1);
+  expect(smlouvy[0].telo).toContain("Invalidita III. stupně");
+  const vse = odeslano.map((o) => o.telo).join("\n");
+  for (const udaj of [...Object.values(OSOBNI), PORADCE, "Jana"]) expect(vse).not.toContain(udaj);
+
+  const unik = odeslano.find((o) => o.cesta === "/api/unik");
+  expect(JSON.parse(unik!.telo)).toMatchObject({ zdroj: "skryti", typ: "jmeno" });
+
+  const statistika = odeslano.find((o) => o.cesta === "/api/statistika");
+  expect(statistika).toBeTruthy();
+  for (const presne of ["43210", "38765", "51234", "17890", "2345678", "123456"]) expect(statistika!.telo).not.toContain(presne);
+
+  expect(chyby).toEqual([]);
+});
+
+test("s vypnutým přepínačem se do statistik nic neodešle", async ({ page }) => {
+  const odeslano = await nahradServer(page);
+  await nahrajSmlouvu(page);
+  await page.locator("#odeslat").click();
+  await page.locator("#pokracovat").click();
+  await page.fill("#prijem-0", "40000");
+  await page.fill("#prijem-1", "30000");
+  await page.fill("#vydaje", "45000");
+  await page.fill("#splatky", "0");
+  await page.fill("#dluhy", "0");
+  await page.fill("#rezervy", "0");
+  await page.locator("#prispet").uncheck({ force: true });
+  await page.locator("#vyhodnotit").click();
+  await expect(page.locator(".verdict-card")).toBeVisible();
+  expect(odeslano.filter((o) => o.cesta === "/api/statistika")).toHaveLength(0);
+});
+
+test("po obnovení stránky se kontrola smaže a začíná se znovu", async ({ page }) => {
+  await nahradServer(page);
+  await nahrajSmlouvu(page);
+  await expect(page).toHaveURL(/\/kontrola\?krok=2/);
+  await page.reload();
+  await expect(page.locator("#landing")).toBeVisible();
+  await expect(page.locator("#app")).toBeHidden();
+});

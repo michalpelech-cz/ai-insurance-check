@@ -10,6 +10,7 @@
     "uniky": "tsx --env-file-if-exists=.env scripts/uniky.ts",
     "porovnej": "tsx --env-file-if-exists=.env scripts/porovnej-modely.ts",
     "test": "vitest run",
+    "e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "lint": "biome check",
     "format": "biome check --write",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "1.63.0",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "lucide-static": "^1.88.0",

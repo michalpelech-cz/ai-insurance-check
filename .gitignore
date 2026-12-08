@@ -18,3 +18,7 @@ data/uniky/
 
 # Denní součty průchodu kroky
 data/mereni/
+
+# Výstupy testů v prohlížeči
+test-results/
+playwright-report/

@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["src/**/*.ts", "server/**", "scripts/**", "tests/**", "vite.config.ts"]
+    "includes": ["src/**/*.ts", "server/**", "scripts/**", "tests/**", "e2e/**", "playwright.config.ts", "vite.config.ts"]
   },
   "formatter": {
     "enabled": true,
