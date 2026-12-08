@@ -12228,7 +12228,7 @@
                           "id": "ewSoV",
                           "name": "Fix Eyebrow",
                           "fill": "$muted",
-                          "content": "Navrhované úpravy",
+                          "content": "Shrnutí",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
                           "fontSize": 13,
@@ -12241,24 +12241,327 @@
                           "fill": "$ink",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "3 úpravy za celou smlouvu",
+                          "content": "3 místa pod minimem",
                           "lineHeight": 1.25,
                           "fontFamily": "Geist",
                           "fontSize": 22,
                           "fontWeight": "700"
                         },
                         {
+                          "type": "frame",
+                          "id": "j0DcQ",
+                          "name": "Findings List",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "xk60w",
+                              "name": "Finding",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "FxwYS",
+                                  "name": "Dot Wrap",
+                                  "width": 8,
+                                  "height": 20,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "R0RV9U",
+                                      "name": "Light",
+                                      "fill": "#C2412D",
+                                      "width": 8,
+                                      "height": 8,
+                                      "effect": {
+                                        "type": "shadow",
+                                        "shadowType": "outer",
+                                        "color": "#C2412D99",
+                                        "blur": 5
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "F0smN",
+                                  "name": "Finding Copy",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 1,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "hZe2z",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 1",
+                                      "lineHeight": 1.4,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "C7YZq",
+                                      "name": "Finding Text",
+                                      "fill": "$ink",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Závažná onemocnění, do minima chybí 70 000 Kč.",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ILLva",
+                              "name": "Finding",
+                              "width": "fill_container",
+                              "stroke": "$line",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "wzVGk",
+                                  "name": "Dot Wrap",
+                                  "width": 8,
+                                  "height": 20,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "KFB2L",
+                                      "name": "Light",
+                                      "fill": "#C2412D",
+                                      "width": 8,
+                                      "height": 8,
+                                      "effect": {
+                                        "type": "shadow",
+                                        "shadowType": "outer",
+                                        "color": "#C2412D99",
+                                        "blur": 5
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "cl9Wm",
+                                  "name": "Finding Copy",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 1,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ImBZ0",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 2",
+                                      "lineHeight": 1.4,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "BTkR1",
+                                      "name": "Finding Text",
+                                      "fill": "$ink",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Závažná onemocnění, do minima chybí 60 000 Kč.",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "x2pyj",
+                              "name": "Finding",
+                              "width": "fill_container",
+                              "stroke": "$line",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "H9X2FM",
+                                  "name": "Dot Wrap",
+                                  "width": 8,
+                                  "height": 20,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "rnQ6F",
+                                      "name": "Light",
+                                      "fill": "#C2412D",
+                                      "width": 8,
+                                      "height": 8,
+                                      "effect": {
+                                        "type": "shadow",
+                                        "shadowType": "outer",
+                                        "color": "#C2412D99",
+                                        "blur": 5
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "S84uhk",
+                                  "name": "Finding Copy",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 1,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "gNr6M",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 2",
+                                      "lineHeight": 1.4,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "G7H8UR",
+                                      "name": "Finding Text",
+                                      "fill": "$ink",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Invalidita I. stupně chybí, minimum je 180 000 Kč.",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "ip5VP",
+                              "name": "Findings Note",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Cenu případných změn určí pojišťovna.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ElfF0",
+                  "name": "Advice Disclaimer",
+                  "width": "fill_container",
+                  "fill": "#FBF1DC",
+                  "cornerRadius": 12,
+                  "stroke": "#EBD3A3",
+                  "strokeWidth": 1,
+                  "gap": 16,
+                  "padding": [
+                    20,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cUGJJ",
+                      "name": "Icon Wrap",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#F5E2B8",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Dic4L",
+                          "name": "Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "info",
+                          "library": "lucide",
+                          "fill": "#A86A00"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ic1Sp",
+                      "name": "Disclaimer Copy",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
                           "type": "text",
-                          "id": "FPUWR",
-                          "name": "Fix Desc",
-                          "fill": "$muted",
+                          "id": "h1HqmU",
+                          "name": "Disclaimer Title",
+                          "fill": "$ink",
+                          "content": "Nejde o finanční poradenství ani doporučení",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Geist",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WtIXD",
+                          "name": "Disclaimer Text",
+                          "fill": "#4A3A1A",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "Pojištěný 1: závažná onemocnění navýšit o 70 000 Kč.\nPojištěný 2: závažná onemocnění navýšit o 60 000 Kč.\nPojištěný 2: sjednat invaliditu I. stupně aspoň na 180 000 Kč.\nCenu úprav určí pojišťovna.",
-                          "lineHeight": 1.7,
+                          "content": "Hodnocení vychází jen z údajů ve smlouvě a z vašich odpovědí a nezná všechny podmínky pojištění. Ukazuje, kde krytí podle našich pravidel nestačí, ne co máte udělat. Než na smlouvě cokoli změníte, proberte to s finančním poradcem nebo pojišťovnou. Stávající pojistku nerušte dřív, než máte sjednanou novou.",
+                          "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14,
-                          "fontWeight": "normal"
+                          "fontSize": 14
                         }
                       ]
                     }
@@ -16407,7 +16710,7 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  Pro každé riziko minimum a optimum podle situace, stav V pořádku / Na hraně / Pod minimem, verdikt, doporučená úprava. Export do PDF v prohlížeči. Zkontrolovat další smlouvu = reset stavu.",
+                  "content": "•  Pro každé riziko minimum a optimum podle situace, stav V pořádku / Na hraně / Pod minimem, verdikt a shrnutí míst pod minimem. Export do PDF v prohlížeči. Zkontrolovat další smlouvu = reset stavu.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14,
@@ -16459,7 +16762,7 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  Krok 5: karta „Podrobné hodnocení · Pojištěný N“ se opakuje pro každého dospělého. Verdikt, počty a navrhované úpravy nahoře jsou jedny za celou smlouvu.",
+                  "content": "•  Krok 5: karta „Podrobné hodnocení · Pojištěný N“ se opakuje pro každého dospělého. Verdikt, počty a shrnutí nahoře jsou jedny za celou smlouvu.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14,
@@ -16708,6 +17011,19 @@
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
                   "content": "•  Mobilní verze zatím není navržená – rozložení přeskládat do jednoho sloupce, krokovník zkrátit na „Krok 2 z 5“.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "bQvwh",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Formulace výsledku: nejde o finanční poradenství, proto žádné pokyny ani doporučení (navýšit, snížit, sjednat, zrušit…). Jen zjištění vůči minimu: „Závažná onemocnění, do minima chybí 70 000 Kč.“, „Invalidita I. stupně chybí, minimum je 180 000 Kč.“ Platí i pro PDF a texty generované AI.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14,
