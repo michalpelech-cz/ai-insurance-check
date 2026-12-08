@@ -1458,7 +1458,8 @@
                                   "content": "Jen text smlouvy bez osobních údajů",
                                   "lineHeight": 1.45,
                                   "fontFamily": "Geist",
-                                  "fontSize": 13
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             }
@@ -1637,7 +1638,8 @@
                                   "content": "Odstraní se, nebo vůbec neodejde",
                                   "lineHeight": 1.45,
                                   "fontFamily": "Geist",
-                                  "fontSize": 13
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             }
@@ -1707,7 +1709,8 @@
                                       "content": "odstraní se · krok 02",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 }
@@ -1763,7 +1766,8 @@
                                       "content": "odstraní se · krok 02",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 }
@@ -1819,7 +1823,8 @@
                                       "content": "zůstanou u vás · krok 04",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 }
@@ -11461,20 +11466,22 @@
                   "id": "Mdpke",
                   "name": "Verdict Row",
                   "width": "fill_container",
-                  "gap": 24,
+                  "layout": "vertical",
+                  "gap": 16,
                   "children": [
                     {
                       "type": "frame",
                       "id": "jja6D",
                       "name": "Verdict Card",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "fill": "$brand",
                       "cornerRadius": 12,
-                      "layout": "vertical",
-                      "gap": 24,
-                      "padding": 36,
-                      "justifyContent": "space_between",
+                      "gap": 56,
+                      "padding": [
+                        32,
+                        40
+                      ],
+                      "alignItems": "center",
                       "children": [
                         {
                           "type": "text",
@@ -11486,7 +11493,7 @@
                           "content": "Smlouva má tři vážné mezery: závažná onemocnění u obou dospělých a invaliditu I. stupně u Pojištěného 2.",
                           "lineHeight": 1.2,
                           "fontFamily": "Geist",
-                          "fontSize": 28,
+                          "fontSize": 26,
                           "fontWeight": "700",
                           "letterSpacing": -0.6
                         },
@@ -11670,21 +11677,22 @@
                     },
                     {
                       "type": "frame",
-                      "id": "QT8KH",
-                      "name": "Fix Card",
-                      "width": 420,
+                      "id": "nfyyN",
+                      "name": "Summary Card",
+                      "width": "fill_container",
                       "fill": "$tint",
                       "cornerRadius": 12,
-                      "stroke": "#00000000",
-                      "strokeWidth": 1,
                       "layout": "vertical",
-                      "gap": 18,
-                      "padding": 32,
+                      "gap": 20,
+                      "padding": [
+                        28,
+                        32
+                      ],
                       "children": [
                         {
                           "type": "text",
-                          "id": "ewSoV",
-                          "name": "Fix Eyebrow",
+                          "id": "e9dXs",
+                          "name": "Summary Label",
                           "fill": "$muted",
                           "content": "Shrnutí",
                           "lineHeight": 1.45,
@@ -11693,76 +11701,89 @@
                           "fontWeight": "600"
                         },
                         {
-                          "type": "text",
-                          "id": "vOiyz",
-                          "name": "Fix Title",
-                          "fill": "$ink",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "3 místa pod minimem",
-                          "lineHeight": 1.25,
-                          "fontFamily": "Geist",
-                          "fontSize": 22,
-                          "fontWeight": "700"
-                        },
-                        {
                           "type": "frame",
-                          "id": "j0DcQ",
-                          "name": "Findings List",
+                          "id": "ejaKU",
+                          "name": "Summary Columns",
                           "width": "fill_container",
-                          "layout": "vertical",
                           "children": [
                             {
                               "type": "frame",
-                              "id": "xk60w",
-                              "name": "Finding",
+                              "id": "rUapF",
+                              "name": "Column Pod minimem",
                               "width": "fill_container",
-                              "gap": 12,
+                              "layout": "vertical",
+                              "gap": 4,
                               "padding": [
-                                10,
+                                0,
+                                32,
+                                0,
                                 0
                               ],
                               "children": [
                                 {
                                   "type": "frame",
-                                  "id": "FxwYS",
-                                  "name": "Dot Wrap",
-                                  "width": 8,
-                                  "height": 20,
+                                  "id": "Y24AEy",
+                                  "name": "Column Head",
+                                  "gap": 8,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    6,
+                                    0
+                                  ],
                                   "alignItems": "center",
                                   "children": [
                                     {
                                       "type": "ellipse",
-                                      "id": "R0RV9U",
-                                      "name": "Light",
+                                      "id": "jxOIu",
+                                      "name": "Dot",
                                       "fill": "#C2412D",
                                       "width": 8,
                                       "height": 8
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "RBsoo",
+                                      "name": "Column Title",
+                                      "fill": "$ink",
+                                      "content": "Pod minimem",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 17,
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "stqzn",
+                                      "name": "Column Count",
+                                      "fill": "#C2412D",
+                                      "content": "3",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 17,
+                                      "fontWeight": "600"
                                     }
                                   ]
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "F0smN",
-                                  "name": "Finding Copy",
+                                  "id": "a4PV7",
+                                  "name": "Finding",
                                   "width": "fill_container",
+                                  "stroke": "#CFE3D8",
+                                  "strokeWidth": {
+                                    "top": 1
+                                  },
                                   "layout": "vertical",
-                                  "gap": 1,
+                                  "gap": 2,
+                                  "padding": [
+                                    10,
+                                    0
+                                  ],
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "hZe2z",
-                                      "name": "Finding Person",
-                                      "fill": "$muted",
-                                      "content": "Pojištěný 1",
-                                      "lineHeight": 1.4,
-                                      "fontFamily": "Geist",
-                                      "fontSize": 12,
-                                      "fontWeight": "500"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "C7YZq",
+                                      "id": "M3ZBCo",
                                       "name": "Finding Text",
                                       "fill": "$ink",
                                       "textGrowth": "fixed-width",
@@ -11772,66 +11793,38 @@
                                       "fontFamily": "Geist",
                                       "fontSize": 14,
                                       "fontWeight": "500"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "ILLva",
-                              "name": "Finding",
-                              "width": "fill_container",
-                              "stroke": "$line",
-                              "strokeWidth": {
-                                "top": 1
-                              },
-                              "gap": 12,
-                              "padding": [
-                                10,
-                                0
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "wzVGk",
-                                  "name": "Dot Wrap",
-                                  "width": 8,
-                                  "height": 20,
-                                  "alignItems": "center",
-                                  "children": [
+                                    },
                                     {
-                                      "type": "ellipse",
-                                      "id": "KFB2L",
-                                      "name": "Light",
-                                      "fill": "#C2412D",
-                                      "width": 8,
-                                      "height": 8
+                                      "type": "text",
+                                      "id": "Jcdzh",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 1",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
                                     }
                                   ]
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "cl9Wm",
-                                  "name": "Finding Copy",
+                                  "id": "xDpm2",
+                                  "name": "Finding",
                                   "width": "fill_container",
+                                  "stroke": "#CFE3D8",
+                                  "strokeWidth": {
+                                    "top": 1
+                                  },
                                   "layout": "vertical",
-                                  "gap": 1,
+                                  "gap": 2,
+                                  "padding": [
+                                    10,
+                                    0
+                                  ],
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "ImBZ0",
-                                      "name": "Finding Person",
-                                      "fill": "$muted",
-                                      "content": "Pojištěný 2",
-                                      "lineHeight": 1.4,
-                                      "fontFamily": "Geist",
-                                      "fontSize": 12,
-                                      "fontWeight": "500"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "BTkR1",
+                                      "id": "pUYnn",
                                       "name": "Finding Text",
                                       "fill": "$ink",
                                       "textGrowth": "fixed-width",
@@ -11841,66 +11834,38 @@
                                       "fontFamily": "Geist",
                                       "fontSize": 14,
                                       "fontWeight": "500"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "x2pyj",
-                              "name": "Finding",
-                              "width": "fill_container",
-                              "stroke": "$line",
-                              "strokeWidth": {
-                                "top": 1
-                              },
-                              "gap": 12,
-                              "padding": [
-                                10,
-                                0
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "H9X2FM",
-                                  "name": "Dot Wrap",
-                                  "width": 8,
-                                  "height": 20,
-                                  "alignItems": "center",
-                                  "children": [
+                                    },
                                     {
-                                      "type": "ellipse",
-                                      "id": "rnQ6F",
-                                      "name": "Light",
-                                      "fill": "#C2412D",
-                                      "width": 8,
-                                      "height": 8
+                                      "type": "text",
+                                      "id": "ZtB1i",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 2",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
                                     }
                                   ]
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "S84uhk",
-                                  "name": "Finding Copy",
+                                  "id": "ufE3N",
+                                  "name": "Finding",
                                   "width": "fill_container",
+                                  "stroke": "#CFE3D8",
+                                  "strokeWidth": {
+                                    "top": 1
+                                  },
                                   "layout": "vertical",
-                                  "gap": 1,
+                                  "gap": 2,
+                                  "padding": [
+                                    10,
+                                    0
+                                  ],
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "gNr6M",
-                                      "name": "Finding Person",
-                                      "fill": "$muted",
-                                      "content": "Pojištěný 2",
-                                      "lineHeight": 1.4,
-                                      "fontFamily": "Geist",
-                                      "fontSize": 12,
-                                      "fontWeight": "500"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "G7H8UR",
+                                      "id": "l0ycJr",
                                       "name": "Finding Text",
                                       "fill": "$ink",
                                       "textGrowth": "fixed-width",
@@ -11910,25 +11875,189 @@
                                       "fontFamily": "Geist",
                                       "fontSize": 14,
                                       "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "twFCi",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 2",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
                               ]
                             },
                             {
-                              "type": "text",
-                              "id": "ip5VP",
-                              "name": "Findings Note",
-                              "fill": "$muted",
-                              "textGrowth": "fixed-width",
+                              "type": "frame",
+                              "id": "sWtVD",
+                              "name": "Column S malým užitkem",
                               "width": "fill_container",
-                              "content": "Cenu případných změn určí pojišťovna.",
-                              "lineHeight": 1.5,
-                              "fontFamily": "Geist",
-                              "fontSize": 12,
-                              "fontWeight": "normal"
+                              "stroke": "#CFE3D8",
+                              "strokeWidth": {
+                                "left": 1
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                32
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "x6KvE",
+                                  "name": "Column Head",
+                                  "gap": 8,
+                                  "padding": [
+                                    0,
+                                    0,
+                                    6,
+                                    0
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "PaHEZ",
+                                      "name": "Dot",
+                                      "fill": "#8A948F",
+                                      "width": 8,
+                                      "height": 8
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "U524m",
+                                      "name": "Column Title",
+                                      "fill": "$ink",
+                                      "content": "S malým užitkem",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 17,
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "ghzkm",
+                                      "name": "Column Count",
+                                      "fill": "#8A948F",
+                                      "content": "2",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 17,
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "d7TsM",
+                                      "name": "Column Sub",
+                                      "fill": "$muted",
+                                      "content": "podle našich pravidel",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 13
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "UXdNd",
+                                  "name": "Finding",
+                                  "width": "fill_container",
+                                  "stroke": "#CFE3D8",
+                                  "strokeWidth": {
+                                    "top": 1
+                                  },
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "padding": [
+                                    10,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Am8Wj",
+                                      "name": "Finding Text",
+                                      "fill": "$ink",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Denní odškodné za dobu nezbytného léčení úrazu (karenční doba 7 dní)",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "nssMM",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 1, 2, 3",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "I5ygRO",
+                                  "name": "Finding",
+                                  "width": "fill_container",
+                                  "stroke": "#CFE3D8",
+                                  "strokeWidth": {
+                                    "top": 1
+                                  },
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "padding": [
+                                    10,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "dlPQG",
+                                      "name": "Finding Text",
+                                      "fill": "$ink",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Hospitalizace pro děti",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "UsXM2",
+                                      "name": "Finding Person",
+                                      "fill": "$muted",
+                                      "content": "Pojištěný 2",
+                                      "lineHeight": 1.45,
+                                      "fontFamily": "Geist",
+                                      "fontSize": 12
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "zpMjn",
+                          "name": "Summary Note",
+                          "fill": "$muted",
+                          "content": "Cenu případných změn určí pojišťovna.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 12
                         }
                       ]
                     }
@@ -12001,7 +12130,8 @@
                           "content": "Hodnocení vychází jen z údajů ve smlouvě a z vašich odpovědí a nezná všechny podmínky pojištění. Ukazuje, kde krytí podle našich pravidel nestačí, ne co máte udělat. Než na smlouvě cokoli změníte, proberte to s finančním poradcem nebo pojišťovnou. Stávající pojistku nerušte dřív, než máte sjednanou novou.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -14116,7 +14246,8 @@
                               "content": "Nahrajte pojistné podmínky (PDF) a doplníme, kdy pojišťovna plní a kdy ne. Pojišťovna je posílá spolu se smlouvou.",
                               "lineHeight": 1.5,
                               "fontFamily": "Geist",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -14195,7 +14326,8 @@
                           "content": "Podmínky jsou obecný dokument bez vašich údajů. Uložíme jen přehled výluk, ne dokument. Smlouvu sem nenahrávejte.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 12.5
+                          "fontSize": 12.5,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "text",
@@ -14258,7 +14390,8 @@
                       "content": "státní dávky, přepočet výpadku příjmu, invalidita, výluky",
                       "lineHeight": 1.5,
                       "fontFamily": "Geist",
-                      "fontSize": 13
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -14548,7 +14681,8 @@
                               "content": "Znáte někoho, kdo má životní pojistku a neví, co kryje?",
                               "lineHeight": 1.45,
                               "fontFamily": "Geist",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             },
                             {
                               "type": "frame",
@@ -14610,7 +14744,8 @@
                                   "content": "Sdílíte jen odkaz, ne svůj výsledek.",
                                   "lineHeight": 1.45,
                                   "fontFamily": "Geist",
-                                  "fontSize": 12
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
                                 }
                               ]
                             }
@@ -14701,7 +14836,8 @@
                                       "content": "Domácnost a nemovitost",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 14
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 },
@@ -14754,7 +14890,8 @@
                                       "content": "Auto – povinné ručení a havarijní",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 14
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 }
@@ -14804,7 +14941,8 @@
                                       "content": "Výpis z účtu – kolik platím za pojištění",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 14
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 },
@@ -14845,7 +14983,8 @@
                                       "content": "Penzijní spoření",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 14
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 }
@@ -14889,7 +15028,8 @@
                                       "content": "E-mail, až to spustíme (nepovinné)",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 14
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 },
@@ -14929,7 +15069,8 @@
                               "content": "E-mail použijeme jen pro tuto zprávu.",
                               "lineHeight": 1.45,
                               "fontFamily": "Geist",
-                              "fontSize": 12
+                              "fontSize": 12,
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -16389,7 +16530,8 @@
                   "content": "•  Odstranit malé zelené nadpisky nad H2 („Jak to funguje“, „Co dostanete“, „Průvodce“, „Orientační částky“, „Slovníček“). Ponechat jen „Časté otázky“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16401,7 +16543,8 @@
                   "content": "•  H2 sekce kroků: „Jak kontrola probíhá“. H2 ukázky výsledku: „Co ve výsledku uvidíte“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16413,7 +16556,8 @@
                   "content": "•  „Co ve výsledku uvidíte“ a „Jak vysoké má být pojistné plnění?“: popis pod nadpisem (mezera 14 px, max. 620 px), ne vedle.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16425,7 +16569,8 @@
                   "content": "•  Slovníček ve dvou sloupcích: vlevo (380 px) H2 + popis „Pojmy, na které ve smlouvě narazíte nejčastěji, vysvětlené jednou větou.“, vpravo seznam řádků pojem (220 px, tučně) + vysvětlení, horní linka, padding 18 px. Mřížka 3 × 2 se ruší.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16450,7 +16595,8 @@
                   "content": "•  Odstranit krokovník 1–5 pod textem úvodu. Slogan, nadpis, text a karta pro nahrání zůstávají.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16475,7 +16621,8 @@
                   "content": "•  Záře zůstává jen u tečky v logu, u tečky sloganu v úvodu a u tří kontrolek u počtů ve verdiktu (krok 5).",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16487,7 +16634,8 @@
                   "content": "•  Odebrat box-shadow bez posunu u teček ve štítcích stavů (krok 5, ukázka na homepage, OG obrázek), u teček v seznamu nálezů „Shrnutí“ a u karty kroku 05. Tečky zůstávají plné.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16512,7 +16660,8 @@
                   "content": "•  Odebrat spodní řádek s ikonou ve všech pěti kartách („Ve vašem prohlížeči“, „Jen anonymní text“, „Do AI se neposílá“). Karty stejně vysoké, ukázka zarovnaná dolů.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16537,7 +16686,8 @@
                   "content": "•  Panel „Pomohla vám kontrola?“ zjednodušen na dva sloupce přímo na tmavě zeleném podkladu (bez karet uvnitř), oddělené svislou linkou brandLine (#2A5A48), odsazení 32 px. Vlevo (360 px): odpověď Ano / Ne (ikony thumbs-up / thumbs-down; po „Ne“ volitelně „Co chybělo?“ se štítky), pod linkou sdílení – jedno tlačítko „Sdílet odkaz“ (mobil: Web Share API, počítač: kopírovat odkaz + „Zkopírováno“), poznámka „Sdílíte jen odkaz, ne svůj výsledek.“ Vpravo: „Co dalšího byste chtěli zkontrolovat?“ – 4 zaškrtávací štítky (Domácnost a nemovitost; Auto – povinné ručení a havarijní; Výpis z účtu – kolik platím za pojištění; Penzijní spoření), nepovinný e-mail + Odeslat, poznámka „E-mail použijeme jen pro tuto zprávu.“ Zrušeno: škála 1–5, cestovní pojištění, tlačítka E-mail / Zpráva / Sdílet.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16562,7 +16712,8 @@
                   "content": "•  Krok 4, „Proč to potřebujeme vědět“: ikona lightbulb → circle-question-mark (help-circle).",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16574,7 +16725,8 @@
                   "content": "•  Nový OG obrázek bez záře u štítků: design/exports/og-image.png a og-image@2x.png.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16586,7 +16738,8 @@
                   "content": "Beze změny: paleta a písmo, krok 2, tabulka v kroku 3, povinná pole v kroku 4, verdikt, disclaimer, Shrnutí a karty hodnocení v kroku 5, Průvodce, tabulka částek, FAQ, závěrečná výzva a patička.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16611,7 +16764,8 @@
                   "content": "•  Box „Na co si dát pozor“ zrušit. Výhrady k riziku zobrazit přímo v řádku rizika v kartě podrobného hodnocení: ikona triangle-alert (#A86A00) + text 13 px (#8A5600), např. u invalidity „Částka každý rok klesá. Počítáme s částkou ze smlouvy, dnešní krytí může být nižší. Platí pro všechny stupně invalidity.“ Výhrady k celé smlouvě patří do Shrnutí.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16623,7 +16777,8 @@
                   "content": "•  Box „Doplňte výluky“ nahradit pruhem „Výsledek zatím nezahrnuje výluky“ přes celou šířku pod kartami hodnocení: mátový podklad (tint), ikona file-plus v bílém kruhu, text „Nahrajte pojistné podmínky (PDF) a doplníme, kdy pojišťovna plní a kdy ne. Pojišťovna je posílá spolu se smlouvou.“, vpravo hlavní tlačítko „Nahrát pojistné podmínky“. Pod linkou drobně se zámkem: „Podmínky jsou obecný dokument bez vašich údajů. Uložíme jen přehled výluk, ne dokument. Smlouvu sem nenahrávejte.“ + odkaz „Co se s podmínkami stane?“ (dlouhé vysvětlení o ukládání a sdílení přehledu výluk).",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16635,7 +16790,8 @@
                   "content": "•  Box „Z čeho hodnocení vychází“ nahradit rozbalovacím řádkem „Jak jsme počítali“ (bez rámečku, linky nahoře a dole, výchozí stav zavřený, šedý teaser „státní dávky, přepočet výpadku příjmu, invalidita, výluky“). Po rozbalení odrážky ve dvou sloupcích (3 + 2). Odrážka o ceně změn odpadá (je ve Shrnutí). Viz frame „Jak jsme počítali – rozbalený stav“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16645,6 +16801,56 @@
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
                   "content": "•  Pořadí kroku 5: Verdikt + Shrnutí → Disclaimer → karty hodnocení (s výhradami u rizik) → pruh výluk → Jak jsme počítali → tlačítka Stáhnout / Zkontrolovat další → panel zpětné vazby.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "cac6Y",
+                  "name": "Sub",
+                  "fill": "$accent",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "8. Krok 5: verdikt a Shrnutí",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "tF9LE",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Verdikt = nízký tmavě zelený pruh přes celou šířku: věta vlevo (26 px), tři kontrolky s počty vpravo. Výška podle obsahu, nikdy se nenatahuje podle Shrnutí.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "XqgZo",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Shrnutí = samostatná mátová karta pod verdiktem přes celou šířku, dva sloupce oddělené svislou linkou: „Pod minimem (n)“ (červená tečka) a „S malým užitkem (n) – podle našich pravidel“ (šedá tečka). Položka = text nálezu (14 px, 500) + pod ním šedě, koho se týká.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "mTdXm",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Stejné připojištění u více osob = jeden řádek s výčtem osob („Pojištěný 1, 2, 3“). Při více než 3 položkách ve sloupci zobrazit 3 + „Zobrazit další (n)“. Prázdný sloupec se nezobrazuje, druhý se roztáhne. Pod sloupci „Cenu případných změn určí pojišťovna.“",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14
@@ -19959,7 +20165,8 @@
                           "content": "Státní dávky jsou odhad podle parametrů pro rok 2026. Přesný podklad je informativní osobní list důchodového pojištění od ČSSZ.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -19998,7 +20205,8 @@
                           "content": "Dlouhodobý výpadek příjmu přepočítáváme na jednorázovou částku s reálným výnosem 2 % ročně.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -20037,7 +20245,8 @@
                           "content": "Při invaliditě II. a III. stupně nepočítáme s žádným vlastním výdělkem, při I. stupni s polovičním.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -20086,7 +20295,8 @@
                           "content": "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek uvádíme zvlášť a do stavu se nepromítají.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -20125,7 +20335,8 @@
                           "content": "Připojištění invalidity, které kryje víc stupňů, započítáváme do všech z nich.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
