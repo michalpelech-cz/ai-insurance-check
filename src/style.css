@@ -1819,23 +1819,6 @@ button {
   font-size: 14px;
   line-height: 1.5;
 }
-.disclaimer {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  background: var(--surface);
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.disclaimer svg {
-  flex: none;
-  margin-top: 2px;
-}
 .leak-note svg {
   flex: none;
   margin-top: 2px;
@@ -2561,30 +2544,86 @@ button {
   font-weight: 700;
   line-height: 1.25;
 }
-.fix-list {
+.findings li {
+  position: relative;
   display: flex;
   flex-direction: column;
+  gap: 1px;
+  padding: 10px 0 10px 20px;
+}
+.findings li + li {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.findings li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bad);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--bad) 60%, transparent);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.findings li.low::before {
+  background: var(--faint);
+  box-shadow: none;
+}
+.f-person {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.f-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.findings-note {
+  margin-top: -8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.findings-empty {
   font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
 }
-.fix-list .price {
-  color: var(--ink);
-  font-weight: 500;
-  white-space: nowrap;
+.advice {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: var(--edge-soft);
+  box-shadow: inset 0 0 0 1px #ebd3a3;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
-.fix-total {
-  padding-top: 14px;
-  box-shadow: inset 0 1px 0 var(--line-tint);
+.advice-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f5e2b8;
+  color: var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.advice h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.advice p {
+  margin-top: 4px;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--muted);
-}
-.fix-total b {
-  display: block;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
+  color: #4a3a1a;
 }
 .panel {
   background: var(--surface);

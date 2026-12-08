@@ -3,6 +3,9 @@ import { vyberMoznost, type Finding, type Report } from "./evaluate";
 export interface Krok {
   druh: "navysit" | "zrusit" | "zvazit";
   text: string;
+  osoba: string;
+  /** Věta do shrnutí, bez jména osoby a bez ceny. */
+  popis: string;
   /** Dopad na měsíční pojistné: kladný zdražuje, záporný zlevňuje, null neumíme odhadnout. */
   mesicne: number | null;
 }
@@ -66,6 +69,11 @@ export function souhrn(report: Report, soucasnePojistne: number | null): Souhrn 
     kroky.push({
       druh: "navysit",
       text: `${n.osoba}: ${n.riziko} – do minima chybí ${castka(n.minimum - n.ma, n.jednotka)}`,
+      osoba: n.osoba,
+      popis:
+        n.ma > 0
+          ? `${n.riziko}, do minima chybí ${castka(n.minimum - n.ma, n.jednotka)}.`
+          : `${n.riziko} chybí, minimum je ${castka(n.minimum, n.jednotka)}.`,
       mesicne: n.cenaDoplneni,
     });
   }
@@ -73,6 +81,8 @@ export function souhrn(report: Report, soucasnePojistne: number | null): Souhrn 
     kroky.push({
       druh: "zrusit",
       text: `${u.osoba}: ${u.nazev} – pojištění s malým užitkem`,
+      osoba: u.osoba,
+      popis: `${u.nazev}, pojištění s malým užitkem.`,
       mesicne: -u.pojistne,
     });
   }
@@ -82,6 +92,8 @@ export function souhrn(report: Report, soucasnePojistne: number | null): Souhrn 
     kroky.push({
       druh: "zvazit",
       text: `${n.osoba}: ${n.riziko} – každých ${castka(krok, n.jednotka)} navíc`,
+      osoba: n.osoba,
+      popis: `${n.riziko}, každých ${castka(krok, n.jednotka)} navíc.`,
       mesicne: Math.round(krok * n.sazba!),
     });
   }

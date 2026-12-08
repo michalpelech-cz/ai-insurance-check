@@ -8,6 +8,7 @@ import calendar from "lucide-static/icons/calendar.svg?raw";
 import download from "lucide-static/icons/download.svg?raw";
 import eyeOff from "lucide-static/icons/eye-off.svg?raw";
 import flag from "lucide-static/icons/flag.svg?raw";
+import info from "lucide-static/icons/info.svg?raw";
 import x from "lucide-static/icons/x.svg?raw";
 import link from "lucide-static/icons/link.svg?raw";
 import lightbulb from "lucide-static/icons/lightbulb.svg?raw";
@@ -41,6 +42,7 @@ const IKONY = {
   calendar,
   "eye-off": eyeOff,
   flag,
+  info,
   x,
 } as const;
 

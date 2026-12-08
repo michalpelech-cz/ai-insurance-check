@@ -7,7 +7,7 @@ import { PDFDocument, rgb, type PDFFont, type PDFPage, type RGB } from "pdf-lib"
 import { kc, mezery } from "../jadro/dom";
 import type { Finding, Report } from "./evaluate";
 import type { ConditionNote } from "./produkty";
-import { popisNalezu, POPISKY, textZmeny, tvarZmen, UPOZORNENI, V_CENE } from "./report-texty";
+import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, textZmeny, UPOZORNENI, UPOZORNENI_NADPIS, V_CENE } from "./report-texty";
 import type { Contract } from "./schema";
 import { souhrn, type Prideleni } from "./souhrn";
 
@@ -191,30 +191,24 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   });
   y += 50 + 16;
 
-  // ---------- Navrhované úpravy ----------
+  // ---------- Shrnutí ----------
   const nutne = s.kroky.filter((k) => k.druh === "navysit" || k.druh === "zrusit");
   const keZvazeni = s.kroky.filter((k) => k.druh === "zvazit");
   {
     const vnitrni = OBSAH - 36;
-    const titulek = nutne.length ? `${nutne.length} ${tvarZmen(nutne.length)}` : "Žádná změna krytí není nutná";
+    const titulek = nadpisShrnuti(pocet("nedostatecne"));
     const polozky = nutne.length
-      ? nutne.map((k) => zalom(`${k.text} (${textZmeny(k.mesicne)})`, S.text, vnitrni - 12))
-      : [zalom("Všechna hodnocená rizika pokrývají aspoň nezbytné minimum.", S.text, vnitrni - 12)];
-    const dopad = !nutne.length
-      ? null
-      : s.bilance !== null
-        ? `Dopad na pojistné: ${textZmeny(s.bilance)}${
-            s.novePojistne !== null && c.pojistneMesicne ? `, z ${kc(c.pojistneMesicne)} na zhruba ${kc(s.novePojistne)}` : ""
-          }`
-        : "Celkový dopad na pojistné neumíme spočítat, protože smlouva neuvádí ceny jednotlivých pojištění.";
-    const radkyDopadu = dopad ? zalom(dopad, S.silny, vnitrni) : [];
+      ? nutne.map((k) => zalom(`${k.osoba}: ${k.popis}`, S.text, vnitrni - 12))
+      : [zalom(BEZ_MEZER, S.text, vnitrni - 12)];
+    const dopad = nutne.length ? POZNAMKA_K_CENE : null;
+    const radkyDopadu = dopad ? zalom(dopad, S.maly, vnitrni) : [];
     const h =
-      18 + 12 + 6 + S.h2.lh + 8 + polozky.reduce((a, p) => a + p.length * S.text.lh + 3, 0) + (radkyDopadu.length ? 8 + radkyDopadu.length * S.silny.lh : 0) + 14;
+      18 + 12 + 6 + S.h2.lh + 8 + polozky.reduce((a, p) => a + p.length * S.text.lh + 3, 0) + (radkyDopadu.length ? 8 + radkyDopadu.length * S.maly.lh : 0) + 14;
     misto(h);
     obdelnik(OKRAJ, y, OBSAH, h, B.tint, 10);
     const x = OKRAJ + 18;
     let yy = y + 18;
-    radek("NAVRHOVANÉ ÚPRAVY", { font: medium, size: 7.5, color: B.accent, lh: 12 }, x, yy);
+    radek("SHRNUTÍ", { font: medium, size: 7.5, color: B.accent, lh: 12 }, x, yy);
     yy += 12 + 6;
     radek(titulek, S.h2, x, yy);
     yy += S.h2.lh + 8;
@@ -229,8 +223,8 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
     if (radkyDopadu.length) {
       yy += 8;
       for (const r of radkyDopadu) {
-        radek(r, S.silny, x, yy);
-        yy += S.silny.lh;
+        radek(r, S.maly, x, yy);
+        yy += S.maly.lh;
       }
     }
     y += h;
@@ -322,11 +316,12 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   // ---------- Upozornění ----------
   {
     const radky = zalom(UPOZORNENI, S.maly, OBSAH - 28);
-    const h = radky.length * S.maly.lh + 24;
+    const h = radky.length * S.maly.lh + 24 + S.silny.lh + 2;
     misto(h + 18);
     y += 18;
     obdelnik(OKRAJ, y, OBSAH, h, B.white, 8, B.line);
-    radky.forEach((r, i) => radek(r, S.maly, OKRAJ + 14, y + 12 + i * S.maly.lh));
+    radek(UPOZORNENI_NADPIS, S.silny, OKRAJ + 14, y + 12);
+    radky.forEach((r, i) => radek(r, S.maly, OKRAJ + 14, y + 14 + S.silny.lh + i * S.maly.lh));
     y += h;
   }
 

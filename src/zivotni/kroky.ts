@@ -9,7 +9,7 @@ import { aktualniCastka, type Contract, type Coverage, type Person } from "./sch
 import { TYPY_UDAJU, type TypUdaje } from "../jadro/uniky";
 import type { DataReportu } from "./report-pdf";
 import { stahniReport } from "./report-stazeni";
-import { popisNalezu, POPISKY, textZmeny, tvarZmen, UPOZORNENI, V_CENE } from "./report-texty";
+import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, textZmeny, UPOZORNENI, UPOZORNENI_NADPIS, V_CENE } from "./report-texty";
 import { rozdelRozpocet, souhrn } from "./souhrn";
 import { zaznamStatistiky } from "./statistika";
 
@@ -519,25 +519,24 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
           </div>
         </div>
         <div class="fix-card">
-          <span class="fix-eyebrow">Co by krytí doplnilo</span>
-          <h2>${nutne.length ? `${nutne.length} ${tvarZmen(nutne.length)}` : "Žádná změna krytí není nutná"}</h2>
+          <span class="fix-eyebrow">Shrnutí</span>
+          <h2>${nadpisShrnuti(pocet("nedostatecne"))}</h2>
           ${
             nutne.length
-              ? `<div class="fix-list">${nutne
-                  .map((k) => `<span>${t(k.text)} <span class="price">(${zmena(k.mesicne)})</span></span>`)
-                  .join("")}</div>
-                 <p class="fix-total">${
-                   s.bilance !== null
-                     ? `<b>Dopad na pojistné: ${zmena(s.bilance)}</b>${
-                         s.novePojistne !== null && c.pojistneMesicne
-                           ? `z ${kc(c.pojistneMesicne)} na zhruba ${kc(s.novePojistne)}`
-                           : ""
-                       }`
-                     : t("Celkový dopad na pojistné neumíme spočítat, protože smlouva neuvádí ceny jednotlivých pojištění.")
-                 }</p>`
-              : `<div class="fix-list"><span>${t("Všechna hodnocená rizika pokrývají aspoň nezbytné minimum.")}</span></div>`
+              ? `<ul class="findings">${nutne
+                  .map(
+                    (k) =>
+                      `<li class="${k.druh === "navysit" ? "bad" : "low"}"><span class="f-person">${t(k.osoba)}</span><span class="f-text">${t(k.popis)}</span></li>`,
+                  )
+                  .join("")}</ul>
+                 <p class="findings-note">${POZNAMKA_K_CENE}</p>`
+              : `<p class="findings-empty">${t(BEZ_MEZER)}</p>`
           }
         </div>
+      </div>
+      <div class="advice">
+        <span class="advice-icon">${ikona("info", 18)}</span>
+        <div><h2>${t(UPOZORNENI_NADPIS)}</h2><p>${t(UPOZORNENI)}</p></div>
       </div>
       ${
         lzeRozdelit
@@ -579,9 +578,6 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         <div class="panel"><h2>Z čeho hodnocení vychází</h2><ul>${report.predpoklady.map((p) => `<li>${t(p)}</li>`).join("")}</ul></div>
         ${podminkyHtml(c)}
       </div>
-      <p class="disclaimer">${ikona("circle-alert", 18)}<span>${t(
-        UPOZORNENI,
-      )}</span></p>
       <div class="step-actions">
         <span>Smlouva a odpovědi se smažou po zavření okna.</span>
         <button type="button" class="btn secondary" id="dalsi">Zkontrolovat další smlouvu${ikona("rotate-ccw")}</button>
