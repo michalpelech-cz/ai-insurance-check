@@ -17,6 +17,7 @@ const TYPY: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".ico": "image/x-icon",
+  ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
   ".ttf": "font/ttf",
   ".txt": "text/plain; charset=utf-8",
@@ -38,7 +39,12 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join("; ");
 
-export const maWeb = () => existsSync(join(KOREN, "index.html"));
+/** Zjišťuje se jednou při startu; sestavený web se za běhu nemění. */
+const JE_WEB = existsSync(join(KOREN, "index.html"));
+export const maWeb = () => JE_WEB;
+
+/** Obsah už vydaných souborů. Web má pár desítek malých souborů, z disku se tak každý čte jen jednou. */
+const pamet = new Map<string, Buffer>();
 
 export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
   let rel: string;
@@ -57,7 +63,8 @@ export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
     return;
   }
   try {
-    const obsah = await readFile(soubor);
+    const obsah = pamet.get(soubor) ?? (await readFile(soubor));
+    pamet.set(soubor, obsah);
     res.writeHead(200, {
       "content-type": TYPY[extname(soubor)] ?? "application/octet-stream",
       "content-length": obsah.length,

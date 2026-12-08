@@ -11,6 +11,10 @@ import { souhrn } from "./souhrn";
 
 const TRIDA = { ok: "ok", hrana: "edge", nedostatecne: "bad", info: "" };
 
+/** Panel s nadpisem a odrážkami. */
+const panelSeznam = (nadpis: string, polozky: string[]) =>
+  `<div class="panel"><h2>${t(nadpis)}</h2><ul>${polozky.map((p) => `<li>${t(p)}</li>`).join("")}</ul></div>`;
+
 function nalezHtml(n: Finding): string {
   const podil = (x: number) => (n.optimum > 0 ? Math.min(100, (x / n.optimum) * 100).toFixed(2) : "0");
   const { vpravo, doplneni, mate } = popisNalezu(n);
@@ -81,12 +85,8 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         )
         .join("")}
       <div class="notes">
-        ${
-          report.varovani.length
-            ? `<div class="panel"><h2>Na co si dát pozor</h2><ul>${report.varovani.map((v) => `<li>${t(v)}</li>`).join("")}</ul></div>`
-            : ""
-        }
-        <div class="panel"><h2>Z čeho hodnocení vychází</h2><ul>${report.predpoklady.map((p) => `<li>${t(p)}</li>`).join("")}</ul></div>
+        ${report.varovani.length ? panelSeznam("Na co si dát pozor", report.varovani) : ""}
+        ${panelSeznam("Z čeho hodnocení vychází", report.predpoklady)}
         ${podminkyHtml(c)}
       </div>
       <div class="step-actions">

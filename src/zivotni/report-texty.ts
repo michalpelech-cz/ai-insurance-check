@@ -13,7 +13,7 @@ export function popisNalezu(n: Finding) {
   const j = n.jednotka === "Kč/den" ? "Kč / den" : n.jednotka;
   const vpravo = n.optimum <= 0 ? "není potřeba" : n.minimum > 0 ? `min. ${kc(n.minimum, j)} · opt. ${kc(n.optimum, j)}` : `opt. ${kc(n.optimum, j)}`;
   const doplneni =
-    n.stav === "nedostatecne" ? ` K minimu chybí ${kc(n.minimum - n.ma, j)}${n.cenaDoplneni === 0 ? ", doplní ho navýšení jiného stupně" : ""}.` : "";
+    n.stav === "nedostatecne" ? ` K minimu chybí ${kc(n.minimum - n.ma, j)}${n.doplniJinyStupen ? ", doplní ho navýšení jiného stupně" : ""}.` : "";
   return { j, vpravo, doplneni, mate: `Máte ${kc(n.ma, j)}` };
 }
 

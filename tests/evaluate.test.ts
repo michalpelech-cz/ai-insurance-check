@@ -20,7 +20,6 @@ describe("evaluate", () => {
     const n = najdi("Pojištěný 1", "Invalidita II. stupně");
     expect(n.stav).toBe("nedostatecne");
     expect(n.minimum).toBeGreaterThanOrEqual(DEMO_PROFILE.dluhy);
-    expect(n.cenaDoplneni).toBeGreaterThan(0);
   });
 
   it("nevyžaduje minimum tam, kde domácnost vyjde z příjmu partnera", () => {
@@ -66,13 +65,22 @@ describe("výpočty", () => {
 });
 
 describe("doplnění invalidity na minimum", () => {
-  it("navýšení II. stupně kumulativním připojištěním zvedne i III. stupeň", () => {
-    const { nalezy } = evaluate(DEMO_CONTRACT, DEMO_PROFILE);
-    const ii = nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 2)!;
-    const iii = nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 3)!;
-    expect(ii.poNutnychUpravach).toBe(ii.minimum);
-    const kryjeOba = ii.moznosti!.some((m) => m.stupne.includes(2) && m.stupne.includes(3));
-    if (kryjeOba) expect(iii.poNutnychUpravach).toBe(iii.ma + (ii.minimum - ii.ma));
+  const invalidita = (profil: typeof DEMO_PROFILE, stupen: string) =>
+    evaluate(DEMO_CONTRACT, profil).nalezy.find((n) => n.osoba === "Pojištěný 1" && n.riziko === `Invalidita ${stupen} stupně`)!;
+
+  it("III. stupeň doplní navýšení II. stupně, když je kryje stejné připojištění a II. chybí víc", () => {
+    const profil = { ...DEMO_PROFILE, dluhy: 6_000_000, vydaje: 90_000 };
+    const ii = invalidita(profil, "II.");
+    const iii = invalidita(profil, "III.");
+    expect(ii.stav).toBe("nedostatecne");
+    expect(iii.stav).toBe("nedostatecne");
+    expect(ii.minimum - ii.ma).toBeGreaterThanOrEqual(iii.minimum - iii.ma);
+    expect(iii.doplniJinyStupen).toBe(true);
+    expect(ii.doplniJinyStupen).toBe(false);
+  });
+
+  it("u stupně, který je v pořádku, nic nedoplňuje", () => {
+    expect(invalidita(DEMO_PROFILE, "III.").doplniJinyStupen).toBeUndefined();
   });
 });
 
@@ -85,14 +93,14 @@ describe("klesající částky", () => {
   it("počítá s částkou sníženou o uplynulá výročí", () => {
     const pred = evaluate(smlouva, DEMO_PROFILE, new Date(2026, 4, 31));
     const po = evaluate(smlouva, DEMO_PROFILE, new Date(2026, 5, 1));
-    const iii = (r: typeof pred) => r.nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 3)!.ma;
+    const iii = (r: typeof pred) => r.nalezy.find((n) => n.osoba === "Pojištěný 1" && n.riziko === "Invalidita III. stupně")!.ma;
     expect(iii(pred)).toBe(3_000_000 - 500_000);
     expect(iii(po)).toBe(3_000_000 - 600_000);
   });
 
   it("bez ročního poklesu nebo počátku nechá částku ze smlouvy", () => {
     const r = evaluate(DEMO_CONTRACT, DEMO_PROFILE, new Date(2040, 0, 1));
-    expect(r.nalezy.find((n) => n.osoba === "Pojištěný 1" && n.stupen === 3)!.ma).toBe(3_000_000);
+    expect(r.nalezy.find((n) => n.osoba === "Pojištěný 1" && n.riziko === "Invalidita III. stupně")!.ma).toBe(3_000_000);
     expect(r.varovani.some((v) => v.includes("dnešní krytí může být nižší"))).toBe(true);
   });
 });

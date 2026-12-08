@@ -41,14 +41,25 @@ function precti(req: import("node:http").IncomingMessage, limit = MAX_BODY): Pro
 
 const CESTY = ["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik", "/api/krok"];
 
-createServer((req, res) => {
+const server = createServer((req, res) => {
   // Žádná chyba při obsluze nesmí shodit celý server.
   obsluz(req, res).catch((e) => {
     nahlasChybu(e, req.url?.split("?")[0] ?? "");
     if (!res.headersSent) res.writeHead(500, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ chyba: "Chyba serveru." }));
   });
-}).listen(PORT, () => console.log(`API běží na http://localhost:${PORT}, model ${MODEL}`));
+});
+server.listen(PORT, () => console.log(`API běží na http://localhost:${PORT}, model ${MODEL}`));
+
+// Při nasazení nové verze hosting pošle SIGTERM: rozdělané kontroly se nechají doběhnout, nové se už nepřijmou.
+for (const signal of ["SIGTERM", "SIGINT"] as const) {
+  process.once(signal, () => {
+    server.close(() => process.exit(0));
+    server.closeIdleConnections();
+    // Pojistka, kdyby některé spojení zůstalo viset.
+    setTimeout(() => process.exit(0), 25_000).unref();
+  });
+}
 
 async function obsluz(req: import("node:http").IncomingMessage, res: import("node:http").ServerResponse) {
   const odpovez = (kod: number, telo: unknown) => {

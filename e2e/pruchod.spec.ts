@@ -4,12 +4,12 @@ import { DEMO_CONTRACT } from "../src/zivotni/demo";
 import { OSOBNI, PORADCE, zkusebniSmlouva } from "./smlouva";
 
 /** Zachytí vše, co stránka pošle na server, a odpoví místo něj. */
-async function nahradServer(page: Page) {
+async function nahradServer(page: Page, smlouva: object = DEMO_CONTRACT) {
   const odeslano: { cesta: string; telo: string }[] = [];
   await page.route("**/api/**", async (route) => {
     const cesta = new URL(route.request().url()).pathname;
     odeslano.push({ cesta, telo: route.request().postData() ?? "" });
-    const telo = cesta === "/api/extract" ? { ...DEMO_CONTRACT, zbyleUdaje: [] } : { ok: true };
+    const telo = cesta === "/api/extract" ? { ...smlouva, zbyleUdaje: [] } : { ok: true };
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(telo) });
   });
   return odeslano;
@@ -158,4 +158,40 @@ test("po obnovení stránky se kontrola smaže a začíná se znovu", async ({ p
   await page.reload();
   await expect(page.locator("#landing")).toBeVisible();
   await expect(page.locator("#app")).toBeHidden();
+});
+
+test("značky v odpovědi modelu se vypíšou jako text, nespustí se", async ({ page }) => {
+  // Model čte text od uživatele; kdyby vrátil kus HTML, nesmí se z něj stát součást stránky.
+  const utok = '<img src=x onerror="window.__utok=1"><script>window.__utok=1</script>';
+  const smlouva = {
+    ...DEMO_CONTRACT,
+    pojistovna: `Pojišťovna ${utok}`,
+    produkt: `Produkt ${utok}`,
+    osoby: DEMO_CONTRACT.osoby.map((o) => ({
+      ...o,
+      oznaceni: `${o.oznaceni} ${utok}`,
+      pojisteni: o.pojisteni.map((k) => ({ ...k, kod: utok, nazev: `${k.nazev} ${utok}` })),
+    })),
+  };
+  await nahradServer(page, smlouva);
+  await nahrajSmlouvu(page);
+  await page.locator("#odeslat").click();
+  const bezZnacek = async () => {
+    expect(await page.locator("#krok img[src='x'], #krok script").count()).toBe(0);
+    expect(await page.evaluate(() => (window as { __utok?: number }).__utok)).toBeUndefined();
+  };
+  await expect(page.locator("#pokracovat")).toBeVisible();
+  await expect(page.locator("#krok")).toContainText("<img src=x");
+  await bezZnacek();
+  await page.locator("#pokracovat").click();
+  await page.fill("#prijem-0", "40000");
+  await page.fill("#prijem-1", "30000");
+  await page.fill("#vydaje", "45000");
+  await page.fill("#splatky", "0");
+  await page.fill("#dluhy", "0");
+  await page.fill("#rezervy", "0");
+  await bezZnacek();
+  await page.locator("#vyhodnotit").click();
+  await expect(page.locator(".verdict-card")).toBeVisible();
+  await bezZnacek();
 });

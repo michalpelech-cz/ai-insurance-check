@@ -15,7 +15,11 @@ export const VYCHOZI_MODEL = "claude-sonnet-5-5";
 /** Modely, u kterých API umí při odmítnutí samo přejít na záložní model. */
 export const SE_ZALOHOU = /^claude-(opus-5|sonnet-5-5|fable-5)/;
 
-const client = new Anthropic();
+/**
+ * Jeden klient pro všechna volání modelu. Bez omezení by knihovna čekala až deset minut
+ * a zkoušela to třikrát; člověk u obrazovky tak dlouho čekat nebude.
+ */
+export const client = new Anthropic({ timeout: Number(process.env.LIMIT_MODELU_MS) || 120_000, maxRetries: 1 });
 
 const SYSTEM = `Jsi nástroj na čtení českých smluv životního pojištění. Dostaneš text smlouvy, ze kterého byly odstraněny osobní údaje. Převeď ho do zadané struktury.
 

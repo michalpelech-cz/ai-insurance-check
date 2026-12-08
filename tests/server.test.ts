@@ -143,6 +143,23 @@ describe("web", () => {
     expect(await r.text()).toBe("");
   });
 
+  it("vydá ikonu webu se správným typem, i opakovaně z paměti", async () => {
+    const html = await (await fetch(adresa)).text();
+    for (const [cesta, typ] of [
+      ["/favicon.ico", "image/x-icon"],
+      ["/favicon.svg", "image/svg+xml"],
+      ["/apple-touch-icon.png", "image/png"],
+      ["/site.webmanifest", "application/manifest+json"],
+    ]) {
+      expect(html).toContain(`href="${cesta}"`);
+      const prvni = await fetch(adresa + cesta);
+      const druhe = await fetch(adresa + cesta);
+      expect(prvni.status).toBe(200);
+      expect(prvni.headers.get("content-type")).toBe(typ);
+      expect(Buffer.from(await druhe.arrayBuffer()).equals(Buffer.from(await prvni.arrayBuffer()))).toBe(true);
+    }
+  });
+
   it("soubory s otiskem v názvu povolí držet v mezipaměti", async () => {
     const soubor = readdirSync("dist/assets").find((n) => n.endsWith(".css"));
     const r = await fetch(`${adresa}/assets/${soubor}`);

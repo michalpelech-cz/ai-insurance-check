@@ -39,50 +39,8 @@ export interface Finding {
   optimum: number;
   jednotka: "Kč" | "Kč/den";
   text: string;
-  /** Odhad ceny navýšení na minimum podle sazeb ve smlouvě (Kč/měsíc). */
-  cenaDoplneni: number | null;
-  /** Nejlevnější sazba ve smlouvě pro toto riziko (Kč měsíčně za jednotku krytí). */
-  sazba: number | null;
-  /** Krytí po nutných úpravách, včetně toho, co přinese navýšení jiného stupně invalidity. */
-  poNutnychUpravach: number;
-  /** Jen invalidita: stupeň a připojištění, kterými ho lze ve smlouvě navýšit. */
-  stupen?: 1 | 2 | 3;
-  moznosti?: MoznostInvalidity[];
-}
-
-/** Druh připojištění invalidity ve smlouvě: které stupně kryje a za kolik (Kč měsíčně za 1 Kč částky). */
-export interface MoznostInvalidity {
-  stupne: number[];
-  sazba: number;
-}
-
-/** Různé druhy připojištění invalidity u osoby, od každého nejlevnější sazba. Kombinace se smrtí se nepočítají. */
-export function moznostiInvalidity(p: Person): MoznostInvalidity[] {
-  const podleStupnu = new Map<string, MoznostInvalidity>();
-  for (const c of p.pojisteni) {
-    if (!c.invaliditaStupne.length || c.kryjeSmrt || !c.pojistneMesicne || c.castka <= 0) continue;
-    const stupne = [...c.invaliditaStupne].sort();
-    const klic = stupne.join(",");
-    const sazba = c.pojistneMesicne / c.castka;
-    const dosud = podleStupnu.get(klic);
-    if (!dosud || sazba < dosud.sazba) podleStupnu.set(klic, { stupne, sazba });
-  }
-  return [...podleStupnu.values()];
-}
-
-/**
- * Vybere připojištění, které je nejlevnější v přepočtu na jeden potřebný stupeň.
- * `potrebne` jsou stupně, které se mají navýšit, `zakazane` ty, které už růst nesmí.
- */
-export function vyberMoznost(moznosti: MoznostInvalidity[], potrebne: number[], zakazane: number[] = []): MoznostInvalidity | null {
-  let nej: MoznostInvalidity | null = null;
-  let nejCena = Infinity;
-  for (const m of moznosti) {
-    const uzitek = m.stupne.filter((x) => potrebne.includes(x)).length;
-    if (!uzitek || m.stupne.some((x) => zakazane.includes(x))) continue;
-    if (m.sazba / uzitek < nejCena) [nej, nejCena] = [m, m.sazba / uzitek];
-  }
-  return nej;
+  /** Jen invalidita: chybějící částku do minima doplní navýšení nižšího stupně stejným připojištěním. */
+  doplniJinyStupen?: boolean;
 }
 
 export interface Report {
@@ -132,12 +90,6 @@ export function pozustalostniDuchody(zemrely: AdultProfile, maDeti: boolean): nu
   return Math.round(vdovsky + sirotci);
 }
 
-/** Nejlevnější sazba (Kč měsíčně za 1 Kč pojistné částky) mezi pojištěními, která riziko kryjí. */
-function sazba(p: Person, f: (c: Coverage) => boolean): number | null {
-  const sazby = p.pojisteni.filter((c) => f(c) && c.pojistneMesicne && c.castka > 0).map((c) => c.pojistneMesicne! / c.castka);
-  return sazby.length ? Math.min(...sazby) : null;
-}
-
 function stav(ma: number, minimum: number, optimum: number): Stav {
   if (ma < minimum * 0.95) return "nedostatecne";
   if (ma < optimum * 0.8) return "hrana";
@@ -170,9 +122,8 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     const ostatniPrijem = profile.dospeli.reduce((s, d, j) => (j === i ? s : s + d.prijem), 0);
     const vek = osoba.vek ?? 40;
     const letDoDuchodu = Math.max(1, PARAMS.duchodovyVek - vek);
-    const pridej = (riziko: string, ma: number, minimum: number, optimum: number, text: string, rate: number | null, jednotka: "Kč" | "Kč/den" = "Kč") => {
+    const pridej = (riziko: string, ma: number, minimum: number, optimum: number, text: string, jednotka: "Kč" | "Kč/den" = "Kč") => {
       const s = stav(ma, minimum, optimum);
-      const chybi = Math.max(0, minimum - ma);
       nalezy.push({
         osoba: osoba.oznaceni,
         riziko,
@@ -182,9 +133,6 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         optimum,
         jednotka,
         text,
-        cenaDoplneni: s === "nedostatecne" && rate ? Math.round(chybi * rate) : null,
-        sazba: rate,
-        poNutnychUpravach: s === "nedostatecne" ? Math.max(ma, minimum) : ma,
       });
     };
 
@@ -206,7 +154,6 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         pozustali
           ? `Pozůstalí by od státu dostávali odhadem ${kc(duchody)} měsíčně. Minimum pokrývá doplacení dluhů a chybějící příjem rodiny, optimum přidává dva roční příjmy.`
           : "Podle vašich odpovědí na příjmu této osoby nikdo nezávisí, pojištění smrti proto nehodnotíme jako nutné.",
-        sazba(osoba, (c) => c.kryjeSmrt),
       );
     }
 
@@ -227,42 +174,22 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         `Stát by vyplácel odhadem ${kc(duchod)} měsíčně${
           stupen === 1 ? ", počítáme s polovičním výdělkem" : ", počítáme bez vlastního výdělku"
         }. Minimum udrží domácnost v chodu, optimum nahradí příjem do ${PARAMS.duchodovyVek} let.`,
-        sazba(osoba, (c) => c.invaliditaStupne.includes(stupen)),
       );
     }
 
-    // Připojištění invalidity často kryje víc stupňů najednou, proto se
-    // doplnění na minimum počítá pro všechny tři stupně společně.
+    // Připojištění invalidity často kryje víc stupňů najednou. Když stejné
+    // připojištění kryje i nižší stupeň, kterému do minima chybí aspoň tolik,
+    // doplní se vyšší stupeň jeho navýšením.
     {
-      const moznosti = moznostiInvalidity(osoba);
+      const stupne = [3, 2, 1] as const;
       const inv = nalezy.slice(-3);
+      const chybi = (k: number) => (inv[k].stav === "nedostatecne" ? inv[k].minimum - inv[k].ma : 0);
+      const spolecne = (x: number, y: number) =>
+        osoba.pojisteni.some((c) => !c.kryjeSmrt && c.castka > 0 && c.invaliditaStupne.includes(x) && c.invaliditaStupne.includes(y));
       inv.forEach((n, k) => {
-        n.stupen = ([3, 2, 1] as const)[k];
-        n.moznosti = moznosti;
+        if (chybi(k) <= 0) return;
+        n.doplniJinyStupen = stupne.some((nizsi, j) => nizsi < stupne[k] && chybi(j) >= chybi(k) && spolecne(stupne[k], nizsi));
       });
-      const chybi = new Map<number, number>(inv.map((n) => [n.stupen!, n.stav === "nedostatecne" ? n.minimum - n.ma : 0]));
-      const pridano = new Map<number, number>(inv.map((n) => [n.stupen!, 0]));
-      const cena = new Map<number, number>(inv.map((n) => [n.stupen!, 0]));
-      for (;;) {
-        const potrebne = [...chybi].filter(([, x]) => x > 0).map(([st]) => st);
-        const m = vyberMoznost(moznosti, potrebne);
-        if (!m) break;
-        const kryte = m.stupne.filter((x) => potrebne.includes(x));
-        const castka = Math.min(...kryte.map((x) => chybi.get(x)!));
-        for (const x of m.stupne) {
-          chybi.set(x, (chybi.get(x) ?? 0) - castka);
-          pridano.set(x, (pridano.get(x) ?? 0) + castka);
-        }
-        // Cena se uvádí u nejnižšího z doplňovaných stupňů.
-        const kam = Math.min(...kryte);
-        cena.set(kam, cena.get(kam)! + castka * m.sazba);
-      }
-      for (const n of inv) {
-        n.poNutnychUpravach = Math.max(n.poNutnychUpravach, n.ma + pridano.get(n.stupen!)!);
-        if (n.stav === "nedostatecne" && chybi.get(n.stupen!)! <= 0) {
-          n.cenaDoplneni = Math.round(cena.get(n.stupen!)!);
-        }
-      }
     }
 
     // Závažná onemocnění
@@ -275,7 +202,6 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         zaokrouhli(zaklad * 6, 50_000),
         zaokrouhli(zaklad * 24, 50_000),
         "Minimum odpovídá půl roku příjmu, optimum dvěma rokům léčby a rekonvalescence.",
-        sazba(osoba, (c) => c.typ === "zavazna_onemocneni"),
       );
     }
 
@@ -294,7 +220,6 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         `Od státu by při nemoci přišlo odhadem ${kc(odStatuDen * 30)} měsíčně. Úspory pokryjí zhruba ${Math.floor(mesiceRezerv)} měsíců výdajů${
           mesiceRezerv >= 12 ? ", proto toto pojištění není nezbytné" : ""
         }.`,
-        sazba(osoba, (c) => c.typ === "pracovni_neschopnost"),
         "Kč/den",
       );
     }
@@ -302,14 +227,7 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     // Trvalé následky úrazu
     {
       const ma = soucet(osoba, (c) => c.typ === "trvale_nasledky");
-      pridej(
-        "Trvalé následky úrazu",
-        ma,
-        0,
-        1_000_000,
-        "Doplňkové krytí; těžké následky úrazu řeší hlavně pojištění invalidity.",
-        sazba(osoba, (c) => c.typ === "trvale_nasledky"),
-      );
+      pridej("Trvalé následky úrazu", ma, 0, 1_000_000, "Doplňkové krytí; těžké následky úrazu řeší hlavně pojištění invalidity.");
     }
 
     const konecRok = contract.konecPojisteni ? Number(contract.konecPojisteni.slice(0, 4)) : null;
@@ -343,9 +261,6 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
       optimum: 500_000,
       jednotka: "Kč",
       text: `Závažná onemocnění ${kc(vo)}, trvalé následky úrazu ${kc(tn)}. U dítěte jde o náklady na péči a výpadek příjmu rodiče, který s ním zůstane doma.`,
-      cenaDoplneni: null,
-      sazba: null,
-      poNutnychUpravach: Math.min(vo, tn),
     });
   }
 

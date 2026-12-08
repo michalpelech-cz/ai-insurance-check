@@ -2,12 +2,9 @@
  * Čtení pojistných podmínek modelem. Podmínky jsou obecný dokument bez
  * osobních údajů; text se nikam neukládá ani nezapisuje do logu.
  */
-import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { type Podminky, PodminkySchema, type TypSekce } from "../src/zivotni/podminky";
-import { SE_ZALOHOU, VYCHOZI_MODEL } from "./extract";
-
-const client = new Anthropic();
+import { client, SE_ZALOHOU, VYCHOZI_MODEL } from "./extract";
 
 const SYSTEM = `Jsi nástroj na čtení pojistných podmínek českého životního pojištění. Dostaneš text podmínek a seznam druhů pojištění, které má klient sjednané. Vypiš, co klient potřebuje vědět, než nastane pojistná událost.
 

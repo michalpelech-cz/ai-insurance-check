@@ -50,17 +50,6 @@
   color: var(--accent);
   white-space: nowrap;
 }
-.search-result {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--accent);
-}
-.search-result.found,
-.search-result.found + * .search-count,
 .search-count.found {
   color: var(--bad);
 }
@@ -480,24 +469,6 @@
 .footer-note svg {
   flex: none;
   color: var(--accent);
-}
-.footer-note.warn {
-  color: var(--edge);
-  font-weight: 500;
-}
-.viewer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.viewer-actions .btn {
-  padding: 12px 20px;
-  line-height: 1.45;
-}
-.viewer-actions .btn.secondary {
-  padding-inline: 18px;
-  font-weight: 500;
 }
 .dev-link {
   background: none;
