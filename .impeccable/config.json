@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-07T15:58:01.653Z",
         "reason": "brand decision: Finkontrolka logo is a glowing indicator light (kontrolka); user approved the glowing light motif in this session"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "soukromi.html"
+        ],
+        "createdAt": "2026-12-08T14:32:51.852Z",
+        "reason": "false positive: src/styly/dokument.css sets h1 40px, h2 22px, body 16px (2.5x and 1.375x steps); only lead 18px sits close to h2, intentional for a legal text page"
       }
     ]
   }
