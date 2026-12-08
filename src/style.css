@@ -2651,25 +2651,9 @@ button {
   font-size: 15px;
   font-weight: 600;
 }
-.panel .price,
 .panel strong {
   color: var(--ink);
   font-weight: 600;
-}
-.budget-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 40px;
-}
-.budget-row .field {
-  width: 240px;
-  flex: none;
-}
-.budget-row #rozpocet-vysledek {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 .notes {
   display: grid;
@@ -2803,8 +2787,7 @@ button {
   .verdict-row,
   .step.two-col,
   .group,
-  .why-body,
-  .budget-row {
+  .why-body {
     flex-direction: column;
     align-items: stretch;
   }
@@ -2828,8 +2811,7 @@ button {
   .step-left,
   .group-label,
   .fix-card,
-  .why-example,
-  .budget-row .field {
+  .why-example {
     width: auto;
   }
   .flow-step {

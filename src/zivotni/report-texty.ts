@@ -3,11 +3,6 @@ import type { Finding } from "./evaluate";
 
 /** Texty společné pro výsledek na obrazovce a pro PDF report. */
 export const POPISKY = { ok: "V pořádku", hrana: "Na hraně", nedostatecne: "Pod minimem", info: "Informace" } as const;
-export const V_CENE = "bez příplatku, součást navýšení jiného stupně";
-
-export const textZmeny = (x: number | null) =>
-  x === null ? "cenu určí pojišťovna" : x === 0 ? V_CENE : `${x > 0 ? "+" : "−"}${kc(Math.abs(x))} měsíčně`;
-
 /** Nadpis shrnutí podle počtu rizik pod minimem. */
 export const nadpisShrnuti = (n: number) =>
   n === 0 ? "Žádné místo pod minimem" : `${n} ${n === 1 ? "místo" : n <= 4 ? "místa" : "míst"} pod minimem`;
@@ -26,12 +21,7 @@ export function popisNalezu(n: Finding) {
   const doplneni =
     n.stav === "nedostatecne"
       ? ` K minimu chybí ${kc(n.minimum - n.ma, j)}${
-          n.cenaDoplneni === 0
-            ? ", doplní ho navýšení jiného stupně"
-            : n.cenaDoplneni !== null
-              ? `, doplnění vyjde zhruba na ${kc(n.cenaDoplneni)} měsíčně`
-              : ""
-        }.`
+n.cenaDoplneni === 0 ? ", doplní ho navýšení jiného stupně" : ""}.`
       : "";
   return { j, vpravo, doplneni, mate: `Máte ${kc(n.ma, j)}` };
 }

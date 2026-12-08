@@ -7,10 +7,9 @@ import { prehledOsoby, spolecnaDoba, type Polozka, type Skupina } from "./prehle
 import { najdiProdukt, podminkyProSmlouvu, type ProductRecord } from "./produkty";
 import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
 import { TYPY_UDAJU, type TypUdaje } from "../jadro/uniky";
-import type { DataReportu } from "./report-pdf";
 import { stahniReport } from "./report-stazeni";
-import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, textZmeny, UPOZORNENI, UPOZORNENI_NADPIS, V_CENE } from "./report-texty";
-import { rozdelRozpocet, souhrn } from "./souhrn";
+import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
+import { souhrn } from "./souhrn";
 import { zaznamStatistiky } from "./statistika";
 
 const DATABAZE = Object.values(
@@ -497,14 +496,8 @@ function nahraniPodminek(c: Contract) {
 export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dalsi: () => void) {
   const pocet = (s: string) => report.nalezy.filter((n) => n.stav === s).length;
   const osoby = [...new Set(report.nalezy.map((n) => n.osoba))];
-  const s = souhrn(report, c.pojistneMesicne);
-  const zmena = textZmeny;
+  const s = souhrn(report);
   const nutne = s.kroky.filter((k) => k.druh === "navysit" || k.druh === "zrusit");
-  const keZvazeni = s.kroky.filter((k) => k.druh === "zvazit");
-
-  const poUpravach = s.novePojistne;
-  const lzeRozdelit = poUpravach !== null && rozdelRozpocet(report.nalezy, 1e9).polozky.length > 0;
-  const vychoziRozpocet = Math.max(c.pojistneMesicne ?? 0, poUpravach ?? 0);
 
   kam.innerHTML = `
     <section class="step">
@@ -538,23 +531,6 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
         <span class="advice-icon">${ikona("info", 18)}</span>
         <div><h2>${t(UPOZORNENI_NADPIS)}</h2><p>${t(UPOZORNENI)}</p></div>
       </div>
-      ${
-        lzeRozdelit
-          ? `<div class="panel no-print-empty">
-               <h2>Rozdělení dalšího rozpočtu</h2>
-               <p>${t("Zadejte, kolik chcete za pojištění platit celkem. Ukážeme, kam by šla částka nad rámec nutných změn, tedy tam, kde krytí nejvíc zaostává za plnou náhradou příjmu.")}</p>
-               <div class="budget-row">
-                 <div class="field"><label for="rozpocet">Měsíční pojistné celkem</label>
-                   <div class="input"><input type="text" inputmode="numeric" id="rozpocet" value="${tisice(vychoziRozpocet)}" autocomplete="off" /><span class="unit">Kč</span></div></div>
-                 <div id="rozpocet-vysledek"></div>
-               </div>
-             </div>`
-          : keZvazeni.length
-            ? `<div class="panel"><h2>Ke zvážení</h2>
-                 <p>${t("Tyto změny nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.")}</p>
-                 <ul>${keZvazeni.map((k) => `<li>${t(k.text)} <span class="price">(${zmena(k.mesicne)})</span></li>`).join("")}</ul></div>`
-            : ""
-      }
       ${osoby
         .map(
           (o) => `<div class="detail-card">
@@ -590,8 +566,6 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
   $("dalsi").addEventListener("click", dalsi);
   nahraniPodminek(c);
   ohlasChovani();
-  // Rozdělení rozpočtu, jak ho má uživatel právě zadané; přenáší se do PDF.
-  let rozpocet: DataReportu["rozpocet"] = null;
   const tlacitko = $<HTMLButtonElement>("pdf");
   const popisek = tlacitko.innerHTML;
   tlacitko.addEventListener("click", async () => {
@@ -605,7 +579,6 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
       await stahniReport({
         contract: c,
         report,
-        rozpocet,
         podminky: p && {
           uvod: zDatabaze
             ? `${p.produkt}, verze ${p.verze}. Ověřte, že vaše smlouva odkazuje na stejnou verzi.`
@@ -621,30 +594,6 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
     tlacitko.disabled = false;
     tlacitko.innerHTML = popisek;
   });
-
-  if (lzeRozdelit && poUpravach !== null) {
-    const vstup = $<HTMLInputElement>("rozpocet");
-    const prekresli = () => {
-      const cil = cislo(vstup.value) || 0;
-      const volne = cil - poUpravach;
-      const { polozky, vycerpano } = rozdelRozpocet(report.nalezy, volne);
-      rozpocet = volne >= 0 && polozky.length ? { polozky, celkem: poUpravach + vycerpano } : null;
-      $("rozpocet-vysledek").innerHTML =
-        volne < 0
-          ? `<p>Samotné nutné změny vyjdou na zhruba ${kc(poUpravach)} měsíčně, tedy o ${kc(-volne)} víc.</p>`
-          : !polozky.length
-            ? `<p>Po nutných změnách zbývá ${kc(volne)} měsíčně, což na další krok navýšení nestačí.</p>`
-            : `<ul>${polozky
-                .map(
-                  (p) =>
-                    `<li>${t(p.osoba)}: ${t(p.riziko)} – o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} <span class="price">(${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})</span></li>`,
-                )
-                .join("")}</ul>
-               <p><strong>Pojistné po všech změnách: zhruba ${kc(poUpravach + vycerpano)} měsíčně.</strong></p>`;
-    };
-    vstup.addEventListener("input", prekresli);
-    prekresli();
-  }
 }
 
 export { evaluate };

@@ -7,15 +7,14 @@ import { PDFDocument, rgb, type PDFFont, type PDFPage, type RGB } from "pdf-lib"
 import { kc, mezery } from "../jadro/dom";
 import type { Finding, Report } from "./evaluate";
 import type { ConditionNote } from "./produkty";
-import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, textZmeny, UPOZORNENI, UPOZORNENI_NADPIS, V_CENE } from "./report-texty";
+import { popisNalezu, POPISKY, BEZ_MEZER, nadpisShrnuti, POZNAMKA_K_CENE, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
 import type { Contract } from "./schema";
-import { souhrn, type Prideleni } from "./souhrn";
+import { souhrn } from "./souhrn";
 
 export interface DataReportu {
   contract: Contract;
   report: Report;
   /** Rozdělení rozpočtu, pokud ho uživatel ve výsledku zadal. */
-  rozpocet: { polozky: Prideleni[]; celkem: number } | null;
   /** Přehled z pojistných podmínek, pokud je k dispozici. */
   podminky: { uvod: string; poznamky: ConditionNote[] } | null;
   dnes: Date;
@@ -175,7 +174,7 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
   }
 
   // ---------- Verdikt ----------
-  const s = souhrn(report, c.pojistneMesicne);
+  const s = souhrn(report);
   odstavec(s.veta, S.h1);
   y += 12;
   const pocet = (stav: Finding["stav"]) => report.nalezy.filter((n) => n.stav === stav).length;
@@ -193,7 +192,6 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
 
   // ---------- Shrnutí ----------
   const nutne = s.kroky.filter((k) => k.druh === "navysit" || k.druh === "zrusit");
-  const keZvazeni = s.kroky.filter((k) => k.druh === "zvazit");
   {
     const vnitrni = OBSAH - 36;
     const titulek = nadpisShrnuti(pocet("nedostatecne"));
@@ -228,24 +226,6 @@ export async function sestavPdf(data: DataReportu, pisma: Pisma): Promise<Uint8A
       }
     }
     y += h;
-  }
-
-  // ---------- Další peníze / ke zvážení ----------
-  if (data.rozpocet?.polozky.length) {
-    nadpis("Rozdělení dalšího rozpočtu");
-    odstavec(`Při celkovém pojistném ${kc(data.rozpocet.celkem)} měsíčně vychází rozdělení částky nad nutné změny takto:`, S.tlumeny);
-    y += 6;
-    odrazky(
-      data.rozpocet.polozky.map(
-        (p) =>
-          `${p.osoba}: ${p.riziko} – o dalších ${kc(p.navyseni, p.jednotka)} na ${kc(p.vysledne, p.jednotka)} (${p.mesicne === 0 ? V_CENE : `+${kc(p.mesicne)} měsíčně`})`,
-      ),
-    );
-  } else if (keZvazeni.length) {
-    nadpis("Ke zvážení");
-    odstavec("Tyto změny nejsou nezbytné. Přiblížily by krytí plné náhradě příjmu; kolik přidat, záleží na rozpočtu.", S.tlumeny);
-    y += 6;
-    odrazky(keZvazeni.map((k) => `${k.text} (${textZmeny(k.mesicne)})`));
   }
 
   // ---------- Podrobné hodnocení ----------

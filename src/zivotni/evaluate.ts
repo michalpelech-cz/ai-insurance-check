@@ -406,8 +406,8 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
       `Dlouhodobý výpadek příjmu se přepočítává na jednorázovou částku s reálným výnosem ${PARAMS.realnyVynos * 100} % ročně.`,
       "Při invaliditě II. a III. stupně se nepočítá s žádným vlastním výdělkem, při I. stupni s polovičním.",
       "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek jsou uvedené zvlášť a do stavu se nepromítají.",
-      "Připojištění invalidity, které kryje víc stupňů, se v návrhu započítává do všech z nich; jeho cena je uvedená u nejnižšího doplňovaného stupně.",
-      "Ceny navýšení jsou odhad ze sazeb v nahrané smlouvě; skutečnou cenu a případné zkoumání zdravotního stavu určí pojišťovna.",
+      "Připojištění invalidity, které kryje víc stupňů, se započítává do všech z nich.",
+      "Cenu případných změn a případné zkoumání zdravotního stavu určí pojišťovna.",
     ],
   };
 }
