@@ -5,7 +5,9 @@ import { redact } from "./jadro/redact";
 import { TYPY_UDAJU, type TypUdaje } from "./jadro/uniky";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./zivotni/demo";
 import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
-import { krokDotaznik, krokSmlouva, krokVysledek } from "./zivotni/kroky";
+import { krokDotaznik } from "./zivotni/krok-dotaznik";
+import { krokSmlouva } from "./zivotni/krok-smlouva";
+import { krokVysledek } from "./zivotni/krok-vysledek";
 import { type Contract, ContractSchema } from "./zivotni/schema";
 import { zaznamStatistiky } from "./zivotni/statistika";
 

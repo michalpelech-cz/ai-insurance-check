@@ -1,0 +1,61 @@
+/* ---------- Tisk reportu (Stáhnout report jako PDF) ---------- */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+  }
+  .focus-bar .stepper,
+  .bar-actions,
+  .privacy-strip,
+  .step-actions,
+  .no-print,
+  .step-short {
+    display: none !important;
+  }
+  .focus-bar {
+    padding: 0 0 12px;
+  }
+  .focus-bar .logo-word {
+    display: inline;
+  }
+  .logo-mark,
+  .logo-light {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #app {
+    min-height: 0;
+  }
+  .step {
+    padding: 20px 0;
+    gap: 20px;
+  }
+  .focus-footer {
+    padding: 12px 0;
+  }
+  .verdict-card,
+  .fix-card,
+  .badge,
+  .bar::before,
+  .bar .have,
+  .bar .min,
+  .sw {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .result,
+  .panel,
+  .verdict-row {
+    break-inside: avoid;
+  }
+  .bar-col {
+    width: 300px;
+  }
+}
+@media (max-width: 900px) {
+  .rp-row span:last-child {
+    width: 110px;
+  }
+}

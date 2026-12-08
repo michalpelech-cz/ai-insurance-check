@@ -1,0 +1,260 @@
+/* ---------- Užší obrazovky: jeden sloupec ---------- */
+@media (max-width: 1180px) {
+  .stepper {
+    width: auto;
+    flex: 1;
+  }
+  .step-text {
+    display: none;
+  }
+  .help-link {
+    display: none;
+  }
+  .focus-bar .logo,
+  .bar-actions {
+    flex: none;
+  }
+  .steps-flow {
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    flex: 1 1 30%;
+    min-height: 0;
+  }
+  .bar-col {
+    width: 320px;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --pad: 20px;
+  }
+  .nav-links a {
+    display: none;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 40px 56px;
+    gap: 40px;
+  }
+  .hero h1 {
+    font-size: 38px;
+    letter-spacing: -1.2px;
+  }
+  .upload-card {
+    width: auto;
+  }
+  .section {
+    padding-block: 64px;
+  }
+  .section.split,
+  .section-head,
+  .final-cta,
+  .footer-top,
+  .footer-bottom,
+  .verdict-row,
+  .step.two-col,
+  .group,
+  .why-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .section.split,
+  .section-head {
+    gap: 24px;
+  }
+  .section h2 {
+    font-size: 30px;
+    letter-spacing: -0.8px;
+  }
+  .cta-copy h2 {
+    font-size: 32px;
+  }
+  .cta-button {
+    align-self: flex-start;
+  }
+  .head-side,
+  .guide-intro,
+  .faq-intro,
+  .step-left,
+  .group-label,
+  .fix-card,
+  .why-example {
+    width: auto;
+  }
+  .flow-step {
+    flex-basis: 100%;
+  }
+  .ai-visibility {
+    flex-direction: column;
+  }
+  .av-half {
+    padding: 20px;
+  }
+  .av-half li {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .glossary,
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .amounts-table th:first-child {
+    width: auto;
+  }
+  .amounts-table table,
+  .amounts-table tbody,
+  .amounts-table tr,
+  .amounts-table th,
+  .amounts-table td {
+    display: block;
+  }
+  .amounts-table thead {
+    display: none;
+  }
+  .amounts-table tbody th,
+  .amounts-table td {
+    padding: 6px 20px;
+    border: 0;
+  }
+  .amounts-table tbody tr {
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .amounts-table td::before {
+    content: attr(data-th);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .result {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+  }
+  .detail-head {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+  }
+  .bar-col {
+    width: auto;
+  }
+  .bar-nums {
+    flex-wrap: wrap;
+  }
+  .focus-bar {
+    padding: 12px 20px;
+    gap: 12px;
+  }
+  .focus-bar .logo-word {
+    display: none;
+  }
+  .stepper {
+    display: none;
+  }
+  .step-short {
+    display: block;
+    flex: 1;
+  }
+  .privacy-strip {
+    padding: 10px 20px;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .privacy-strip .ik {
+    margin-top: 3px;
+  }
+  .focus-footer {
+    padding: 20px;
+  }
+  .step {
+    padding-block: 32px 56px;
+    gap: 28px;
+  }
+  .step.two-col {
+    gap: 28px;
+  }
+  .step h1 {
+    font-size: 28px;
+    letter-spacing: -0.6px;
+  }
+  .verdict-card,
+  .fix-card,
+  .panel {
+    padding: 24px;
+  }
+  .verdict-card h2 {
+    font-size: 22px;
+  }
+  .counts {
+    gap: 20px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .group {
+    gap: 20px;
+  }
+  .why summary {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+  .why summary .teaser {
+    display: none;
+  }
+  .why summary b {
+    flex: 1;
+  }
+  .why-body {
+    padding: 0 16px 16px;
+    gap: 16px;
+  }
+  .quick-checks {
+    margin-left: 0;
+  }
+  .doc-lines .ln {
+    padding-inline: 14px;
+  }
+  .doc-lines .no {
+    padding-inline: 10px;
+  }
+  .cl-head,
+  .cl-person,
+  .cl-group-head,
+  .cl-rest summary,
+  .cl-foot {
+    padding-inline: 16px;
+  }
+  .cl-item {
+    padding: 8px 16px 8px 28px;
+  }
+  .coverage-list.editing .cl-group-head,
+  .coverage-list.editing .cl-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hs-chips {
+    flex-basis: 100%;
+  }
+  .tb-divider {
+    display: none;
+  }
+  .search-field {
+    width: 100%;
+  }
+  .step-actions,
+  .form-footer,
+  .viewer-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .viewer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

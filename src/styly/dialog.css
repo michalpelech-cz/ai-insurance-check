@@ -1,0 +1,47 @@
+/* Dialog */
+.dialog {
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px #0e15121f;
+  padding: 28px;
+  color: var(--ink);
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dialog::backdrop {
+  background: #0e151266;
+}
+.warn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  display: grid;
+  place-items: center;
+}
+.dialog h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.dialog p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+}
+.dialog-actions .btn {
+  padding: 12px 16px;
+  line-height: 1.45;
+}

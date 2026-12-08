@@ -1,0 +1,258 @@
+.guide-intro,
+.faq-intro {
+  width: 380px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.faq-intro {
+  gap: 14px;
+}
+.guide-intro .head-side {
+  width: auto;
+}
+.guide-points {
+  flex: 1;
+  min-width: 0;
+}
+.guide-points li {
+  display: flex;
+  gap: 28px;
+  padding-block: 28px;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.point-no {
+  font-size: 14px;
+}
+.guide-points div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.guide-points h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+.guide-points p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.amounts-table {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.amounts-table table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+.amounts-table th,
+.amounts-table td {
+  padding: 22px 16px;
+  vertical-align: top;
+  font-size: 15px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line);
+}
+.amounts-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.amounts-table th:first-child {
+  width: 304px;
+  padding-left: 28px;
+  font-weight: 600;
+}
+.amounts-table td {
+  color: var(--ink-soft);
+}
+.amounts-table td:last-child,
+.amounts-table th:last-child {
+  padding-right: 28px;
+}
+.amounts-table thead th {
+  background: var(--paper);
+  padding-block: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.table-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.glossary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.glossary div {
+  box-shadow: inset 0 1px 0 var(--line);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.glossary dt {
+  font-size: 17px;
+  font-weight: 600;
+}
+.glossary dd {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.faq-list {
+  flex: 1;
+  min-width: 0;
+  border-top: 1px solid var(--line-tint);
+}
+.faq-list details {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line-tint);
+}
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--accent);
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list h3 {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.faq-list details[open] .plus,
+.faq-list details:not([open]) .minus {
+  display: none;
+}
+.faq-list p {
+  max-width: 640px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.final-cta {
+  background: var(--brand);
+  padding-block: 96px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+.cta-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cta-copy h2 {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1.3px;
+  color: #fff;
+}
+.cta-copy p {
+  font-size: 17px;
+  color: var(--on-brand);
+}
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--lime);
+  color: var(--brand);
+  border-radius: 8px;
+  padding: 18px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cta-button:hover {
+  background: #d4f58a;
+}
+
+.footer {
+  background: var(--brand);
+  color: #fff;
+  padding-block: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-privacy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--on-brand);
+}
+.footer-privacy .ik {
+  color: var(--lime);
+}
+.operator {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--on-brand);
+}
+.op-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8fb3a2;
+}
+.op-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+.operator a {
+  color: var(--lime);
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  box-shadow: inset 0 1px 0 var(--brand-line);
+  font-size: 12px;
+  color: #8fb3a2;
+}
+
+.footer-bottom a,
+.focus-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
