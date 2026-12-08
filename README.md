@@ -95,7 +95,7 @@ Jedna služba vydává web i API (`server/web.ts` vydává sestavenou složku `d
    - `ANTHROPIC_API_KEY` – klíč z Claude Console,
    - `DATABASE_URL` – odkaz na proměnnou databáze: `${{Postgres.DATABASE_URL}}`,
    - `ZA_PROXY=1` – počet proxy před serverem: `1` jen Railway, `2` když je před ním ještě Cloudflare,
-   - volitelně `SENTRY_DSN`, `UNIKY_WEBHOOK`, `MODEL`, limity.
+   - volitelně `SENTRY_DSN`, `UNIKY_WEBHOOK`, `SLACK_WEBHOOK`, `MODEL`, limity.
 4. Railway sám spustí `npm run build` a `npm start`. Port si server vezme z proměnné `PORT`.
 5. V Settings → Networking vygenerujte adresu nebo připojte vlastní doménu.
 6. V Claude Console nastavte měsíční limit útraty.
@@ -127,6 +127,11 @@ knihovna pdf-lib). Na server se kvůli němu nic neposílá. Knihovna a písma G
   nejde obejít chybou v našem kódu.
 - S proměnnou `SENTRY_DSN` server hlásí chyby do Sentry (`server/chyby.ts`). Posílá se jen chyba,
   bez těla požadavku, hlaviček a adresy uživatele.
+- S proměnnou `SLACK_WEBHOOK` (adresa příchozího webhooku Slacku) server posílá krátké zprávy
+  (`server/slack.ts`): když někdo nahraje smlouvu, při 80 % a při vyčerpání denního stropu volání
+  modelu a když někdo narazí na limit z jedné adresy. Zprávy obsahují jen název události a počty.
+  Které kroky se oznamují, určuje `SLACK_KROKY` (výchozí `nahrani`; například `nahrani,vysledek`,
+  prázdná hodnota oznámení kroků vypne). Do kanálu jde nejvýš 30 zpráv za hodinu.
 
 ## Odložené úkoly
 

@@ -4,6 +4,7 @@
  * nezapisují a po restartu zmizí.
  */
 import type { IncomingMessage } from "node:http";
+import { oznam } from "./slack";
 
 const HODINA = 3_600_000;
 const DEN = 24 * HODINA;
@@ -45,14 +46,23 @@ export function povol(req: IncomingMessage, druh: Druh, ted = Date.now()): Verdi
   const [zaHodinu, zaDen] = LIMITY[druh];
   if (moje.filter((t) => ted - t < HODINA).length >= zaHodinu || moje.length >= zaDen) {
     casy.set(klic, moje);
+    if (druh !== "drobne") oznam("Finkontrolka: někdo narazil na limit kontrol z jedné adresy.", "limit-adresa");
     return { ok: false, kod: 429, chyba: "Dosáhli jste limitu kontrol z jedné adresy. Zkuste to prosím později." };
   }
   if (druh !== "drobne") {
     volaniModelu = volaniModelu.filter((t) => ted - t < DEN);
     if (volaniModelu.length >= DENNI_STROP) {
+      oznam(`Finkontrolka: denní strop ${DENNI_STROP} volání modelu je vyčerpaný, další kontroly se odmítají.`, "strop-100", 6 * HODINA);
       return { ok: false, kod: 503, chyba: "Dnešní kapacita služby je vyčerpaná. Zkuste to prosím zítra." };
     }
     volaniModelu.push(ted);
+    if (volaniModelu.length === Math.ceil(DENNI_STROP * 0.8)) {
+      oznam(
+        `Finkontrolka: využito 80 % denního stropu volání modelu (${volaniModelu.length} z ${DENNI_STROP} za posledních 24 hodin).`,
+        "strop-80",
+        6 * HODINA,
+      );
+    }
   }
   moje.push(ted);
   casy.set(klic, moje);

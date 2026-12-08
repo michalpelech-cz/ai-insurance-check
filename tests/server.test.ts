@@ -19,6 +19,7 @@ const LIMIT_SMLUV = 5;
 /** Co má náhražka modelu odpovědět na další dotaz. */
 let rezimModelu: "ok" | "odmitnuti" | "spatny-klic" = "ok";
 const dotazyNaModel: string[] = [];
+const slack: string[] = [];
 
 let model: Server;
 let server: ChildProcess;
@@ -52,6 +53,11 @@ beforeAll(async () => {
       telo += c;
     });
     req.on("end", () => {
+      if (req.url === "/slack") {
+        slack.push(JSON.parse(telo).text);
+        res.end("ok");
+        return;
+      }
       dotazyNaModel.push(telo);
       res.setHeader("content-type", "application/json");
       if (rezimModelu === "spatny-klic") {
@@ -88,6 +94,8 @@ beforeAll(async () => {
       ZA_PROXY: "0",
       LIMIT_SMLUV_HODINA: String(LIMIT_SMLUV),
       LIMIT_SMLUV_DEN: "10",
+      DENNI_STROP: "6",
+      SLACK_WEBHOOK: `http://127.0.0.1:${(model.address() as AddressInfo).port}/slack`,
       STATISTIKY: join(data, "statistiky"),
       OHLASY: join(data, "ohlasy"),
       UNIKY: join(data, "uniky"),
@@ -283,6 +291,19 @@ describe("API: čtení smlouvy", () => {
   it("limit nejde obejít podvrženou hlavičkou s adresou", async () => {
     const r = await posli("/api/extract", { text: SMLOUVA }, { "content-type": "application/json", "x-forwarded-for": "203.0.113.9" });
     expect(r.status).toBe(429);
+  });
+
+  it("do Slacku pošle nahrání smlouvy a blížící se limity, bez adresy a bez textu", async () => {
+    expect((await posli("/api/krok", { krok: "nahrani" })).status).toBe(200);
+    expect((await posli("/api/krok", { krok: "uvod" })).status).toBe(200);
+    await new Promise((r) => setTimeout(r, 300));
+    expect(slack.filter((z) => z.includes("nahráli smlouvu"))).toHaveLength(1);
+    expect(slack.some((z) => z.includes("úvodní stránku"))).toBe(false);
+    expect(slack.filter((z) => z.includes("80 %"))).toHaveLength(1);
+    // Na limit z jedné adresy se narazilo dvakrát, zpráva přijde jen jednou za hodinu.
+    expect(slack.filter((z) => z.includes("limit kontrol z jedné adresy"))).toHaveLength(1);
+    expect(slack.join("\n")).not.toMatch(/127\.0\.0\.1|203\.0\.113/);
+    expect(slack.join("\n")).not.toContain(ZNACKA);
   });
 
   it("po všech požadavcích na disku není text smlouvy", () => {
