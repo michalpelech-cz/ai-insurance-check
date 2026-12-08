@@ -88,3 +88,33 @@ export function souhrn(report: Report): Souhrn {
     kroky,
   };
 }
+
+/** Řádek ve shrnutí: zjištění a koho se týká. */
+export interface PolozkaShrnuti {
+  text: string;
+  osoby: string;
+}
+
+/** „Pojištěný 1“, „Pojištěný 2“ → „Pojištěný 1, 2“; různorodá označení se jen spojí čárkou. */
+export function vycetOsob(osoby: string[]): string {
+  const casti = osoby.map((o) => o.match(/^(.*\D) (\d+)$/));
+  const stejne = casti.every((m) => m && m[1] === casti[0]![1]);
+  return stejne && osoby.length > 1 ? `${casti[0]![1]} ${casti.map((m) => m![2]).join(", ")}` : osoby.join(", ");
+}
+
+/** Dva sloupce shrnutí. Stejné zjištění u více osob je jeden řádek s výčtem osob. */
+export function sloupceShrnuti(report: Report): { podMinimem: PolozkaShrnuti[]; malyUzitek: PolozkaShrnuti[] } {
+  const slouc = (radky: { text: string; osoba: string }[]) => {
+    const podleTextu = new Map<string, string[]>();
+    for (const r of radky) podleTextu.set(r.text, [...(podleTextu.get(r.text) ?? []), r.osoba]);
+    return [...podleTextu].map(([text, osoby]) => ({ text, osoby: vycetOsob([...new Set(osoby)]) }));
+  };
+  return {
+    podMinimem: slouc(
+      souhrn(report)
+        .kroky.filter((k) => k.druh === "navysit")
+        .map((k) => ({ text: k.popis, osoba: k.osoba })),
+    ),
+    malyUzitek: slouc(report.uspory.map((u) => ({ text: u.nazev, osoba: u.osoba }))),
+  };
+}

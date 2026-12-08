@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/zivotni/demo";
 import { evaluate } from "../src/zivotni/evaluate";
-import { souhrn } from "../src/zivotni/souhrn";
+import { sloupceShrnuti, souhrn, vycetOsob } from "../src/zivotni/souhrn";
 
 const report = evaluate(DEMO_CONTRACT, DEMO_PROFILE);
 const s = souhrn(report);
@@ -26,5 +26,36 @@ describe("souhrn", () => {
     expect(r.verdikt).toBe("dobre");
     expect(r.kroky).toHaveLength(0);
     expect(r.problemy).toHaveLength(0);
+  });
+});
+
+describe("sloupce shrnutí", () => {
+  const nalez = (osoba: string, riziko: string, ma: number, minimum: number) =>
+    ({ osoba, riziko, stav: "nedostatecne", ma, minimum, optimum: minimum * 2, jednotka: "Kč", text: "" }) as const;
+
+  it("stejné připojištění u více osob je jeden řádek s výčtem osob", () => {
+    const r = sloupceShrnuti({
+      nalezy: [nalez("Pojištěný 1", "Závažná onemocnění", 230_000, 300_000), nalez("Pojištěný 2", "Invalidita I. stupně", 0, 180_000)],
+      uspory: [
+        { osoba: "Pojištěný 1", nazev: "Denní odškodné", pojistne: 100 },
+        { osoba: "Pojištěný 2", nazev: "Denní odškodné", pojistne: 100 },
+        { osoba: "Pojištěný 3", nazev: "Denní odškodné", pojistne: 100 },
+        { osoba: "Pojištěný 2", nazev: "Hospitalizace", pojistne: 50 },
+      ],
+      varovani: [],
+      predpoklady: [],
+    });
+    expect(r.malyUzitek).toEqual([
+      { text: "Denní odškodné", osoby: "Pojištěný 1, 2, 3" },
+      { text: "Hospitalizace", osoby: "Pojištěný 2" },
+    ]);
+    // Řadí se podle závažnosti, ne podle osob.
+    expect(r.podMinimem.map((x) => x.osoby).sort()).toEqual(["Pojištěný 1", "Pojištěný 2"]);
+    expect(r.podMinimem.find((x) => x.osoby === "Pojištěný 2")?.text).toBe("Invalidita I. stupně chybí, minimum je 180 000 Kč.");
+  });
+
+  it("různorodá označení osob jen spojí čárkou", () => {
+    expect(vycetOsob(["Pojištěný 1", "Dítě 2"])).toBe("Pojištěný 1, Dítě 2");
+    expect(vycetOsob(["Pojištěný 2"])).toBe("Pojištěný 2");
   });
 });

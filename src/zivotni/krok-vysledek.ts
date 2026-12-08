@@ -5,9 +5,9 @@ import type { Finding, Report } from "./evaluate";
 import { DATABAZE, NAHRANE, nahraniPodminek, podminkyHtml } from "./podminky-panel";
 import { najdiProdukt, podminkyProSmlouvu } from "./produkty";
 import { stahniReport } from "./report-stazeni";
-import { BEZ_MEZER, nadpisShrnuti, POPISKY, POZNAMKA_K_CENE, popisNalezu, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
+import { BEZ_MEZER, POPISKY, POZNAMKA_K_CENE, popisNalezu, UPOZORNENI, UPOZORNENI_NADPIS } from "./report-texty";
 import type { Contract } from "./schema";
-import { souhrn } from "./souhrn";
+import { type PolozkaShrnuti, sloupceShrnuti, souhrn } from "./souhrn";
 
 const TRIDA = { ok: "ok", hrana: "edge", nedostatecne: "bad", info: "" };
 
@@ -40,7 +40,22 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
   const pocet = (s: string) => report.nalezy.filter((n) => n.stav === s).length;
   const osoby = [...new Set(report.nalezy.map((n) => n.osoba))];
   const s = souhrn(report);
-  const nutne = s.kroky.filter((k) => k.druh === "navysit" || k.druh === "zrusit");
+  const { podMinimem, malyUzitek } = sloupceShrnuti(report);
+  /** Sloupec shrnutí; nad tři položky se zbytek schová pod „Zobrazit další“. Prázdný sloupec se nezobrazuje. */
+  const sloupec = ([trida, nadpis, pod, polozky]: [string, string, string, PolozkaShrnuti[]]) =>
+    `<div class="sum-col ${trida}">
+      <h3>${nadpis}<b>${polozky.length}</b>${pod ? `<span>${pod}</span>` : ""}</h3>
+      <ul class="findings">${polozky
+        .map((x, i) => `<li${i >= 3 ? " hidden" : ""}><span class="f-text">${t(x.text)}</span><span class="f-person">${t(x.osoby)}</span></li>`)
+        .join("")}</ul>
+      ${polozky.length > 3 ? `<button type="button" class="sum-more">Zobrazit další (${polozky.length - 3})</button>` : ""}
+    </div>`;
+  const sloupce = (
+    [
+      ["bad", "Pod minimem", "", podMinimem],
+      ["low", "S malým užitkem", "podle našich pravidel", malyUzitek],
+    ] as [string, string, string, PolozkaShrnuti[]][]
+  ).filter((x) => x[3].length);
 
   kam.innerHTML = `
     <section class="step">
@@ -55,20 +70,10 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
           </div>
         </div>
         <div class="fix-card">
-          <span class="fix-eyebrow">Shrnutí</span>
-          <h2>${nadpisShrnuti(pocet("nedostatecne"))}</h2>
-          ${nutne.length ? "" : `<p class="findings-empty">${t(BEZ_MEZER)}</p>`}
-          ${
-            nutne.length || report.varovani.length
-              ? `<ul class="findings">${nutne
-                  .map(
-                    (k) =>
-                      `<li class="${k.druh === "navysit" ? "bad" : "low"}"><span class="f-person">${t(k.osoba)}</span><span class="f-text">${t(k.popis)}</span></li>`,
-                  )
-                  .join("")}${report.varovani.map((v) => `<li class="low"><span class="f-text">${t(v)}</span></li>`).join("")}</ul>`
-              : ""
-          }
-          ${nutne.length ? `<p class="findings-note">${POZNAMKA_K_CENE}</p>` : ""}
+          <h2 class="fix-eyebrow">Shrnutí</h2>
+          ${sloupce.length ? `<div class="sum-cols">${sloupce.map(sloupec).join("")}</div>` : `<p class="findings-empty">${t(BEZ_MEZER)}</p>`}
+          ${report.varovani.map((v) => `<p class="caveat">${ikona("triangle-alert", 13)}<span>${t(v)}</span></p>`).join("")}
+          ${sloupce.length ? `<p class="findings-note">${POZNAMKA_K_CENE}</p>` : ""}
         </div>
       </div>
       <div class="advice">
@@ -101,6 +106,12 @@ export function krokVysledek(kam: HTMLElement, c: Contract, report: Report, dals
     </section>`;
 
   $("dalsi").addEventListener("click", dalsi);
+  kam.querySelectorAll<HTMLButtonElement>(".sum-more").forEach((b) =>
+    b.addEventListener("click", () => {
+      b.previousElementSibling!.querySelectorAll("li[hidden]").forEach((li) => li.removeAttribute("hidden"));
+      b.remove();
+    }),
+  );
   nahraniPodminek(c);
   ohlasChovani();
   const tlacitko = $<HTMLButtonElement>("pdf");

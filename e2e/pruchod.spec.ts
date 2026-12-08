@@ -145,7 +145,6 @@ test("celá kontrola: osobní údaje neopustí prohlížeč", async ({ page }) =
   // Krok 5: výsledek, shrnutí a upozornění.
   await expect(page.locator(".verdict-card")).toBeVisible();
   await expect(page.locator(".fix-card")).toContainText("Shrnutí");
-  await expect(page.locator(".fix-card")).toContainText("pod minimem");
   await expect(page.locator(".advice")).toContainText("Nejde o finanční poradenství");
   await expect(page.locator("#krok .detail-card").first()).toContainText("Podrobné hodnocení");
   await expect(page.locator("#krok")).not.toContainText("měsíčně navíc");
