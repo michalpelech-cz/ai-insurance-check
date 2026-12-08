@@ -5,6 +5,7 @@
 import { createServer } from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
 import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/podminky";
+import { mluviOPojisteni } from "../src/zivotni/rozpoznani";
 import { nahlasChybu } from "./chyby";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
 import { povol } from "./limity";
@@ -121,6 +122,8 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
     if (typeof text !== "string" || text.trim().length < 50) {
       return odpovez(400, { chyba: "Chybí text smlouvy." });
     }
+    // Text, kde se o pojištění vůbec nemluví, se modelu neposílá.
+    if (!mluviOPojisteni(text)) return odpovez(400, { chyba: "Tento dokument nevypadá jako smlouva životního pojištění." });
     if (prekrocen()) return;
     const { contract, udaje } = await rozpoznej(text, MODEL);
     if (!contract) return odpovez(502, { chyba: "Smlouvu se nepodařilo přečíst. Zkuste to znovu." });

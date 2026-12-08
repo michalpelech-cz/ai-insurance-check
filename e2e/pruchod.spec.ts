@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { DEMO_CONTRACT } from "../src/zivotni/demo";
-import { OSOBNI, PORADCE, zkusebniSmlouva } from "./smlouva";
+import { OSOBNI, PORADCE, zkusebniFaktura, zkusebniSmlouva } from "./smlouva";
 
 /** Zachytí vše, co stránka pošle na server, a odpoví místo něj. */
 async function nahradServer(page: Page, smlouva: object = DEMO_CONTRACT) {
@@ -60,6 +60,19 @@ test("jiný soubor než PDF odmítne se srozumitelnou hláškou", async ({ page 
   await page.setInputFiles("#soubor", { name: "smlouva.jpg", mimeType: "image/jpeg", buffer: Buffer.from("obrazek") });
   await expect(page.locator("#chyba-nahrani")).toContainText("Fotky a skeny zatím neumíme přečíst");
   await expect(page.locator("#landing")).toBeVisible();
+});
+
+test("fakturu místo smlouvy zastaví už při nahrání a nic neodešle k rozpoznání", async ({ page }) => {
+  const odeslano = await nahradServer(page);
+  await page.goto("/");
+  await page.setInputFiles("#soubor", { name: "faktura.pdf", mimeType: "application/pdf", buffer: await zkusebniFaktura() });
+  await expect(page.locator("#chyba-nahrani")).toContainText("nevypadá jako smlouva životního pojištění");
+  await expect(page.locator("#landing")).toBeVisible();
+  expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(0);
+  // Odhad se může splést, proto jde pokračovat i tak; text se i potom odešle až po kliknutí.
+  await page.locator("#chyba-nahrani button").click();
+  await expect(page.locator("#dokument .ln").first()).toBeVisible();
+  expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(0);
 });
 
 test("celá kontrola: osobní údaje neopustí prohlížeč", async ({ page }) => {

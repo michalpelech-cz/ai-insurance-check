@@ -8,6 +8,7 @@ import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
 import { krokDotaznik } from "./zivotni/krok-dotaznik";
 import { krokSmlouva } from "./zivotni/krok-smlouva";
 import { krokVysledek } from "./zivotni/krok-vysledek";
+import { vypadaJakoSmlouva } from "./zivotni/rozpoznani";
 import { type Contract, ContractSchema } from "./zivotni/schema";
 import { zaznamStatistiky } from "./zivotni/statistika";
 
@@ -214,9 +215,22 @@ async function nactiSoubor(file: File) {
         "V souboru není čitelný text, nejspíš jde o sken. Zkuste PDF, které si stáhnete z klientského portálu pojišťovny nebo které vám poslala e-mailem.";
       return;
     }
-    stav = { ...prazdny(), text: redact(text).text };
-    chybaAnalyzy = null;
-    jdi(2);
+    const pokracuj = () => {
+      chyba.textContent = "";
+      stav = { ...prazdny(), text: redact(text).text };
+      chybaAnalyzy = null;
+      jdi(2);
+    };
+    if (vypadaJakoSmlouva(text)) return pokracuj();
+    // Jiný dokument se k rozpoznání neposílá. Odhad se ale může splést, proto jde pokračovat i tak.
+    zaznamenej("jiny_dokument");
+    chyba.textContent = "Tento dokument nevypadá jako smlouva životního pojištění. Nahrajte prosím pojistnou smlouvu v PDF. ";
+    const presto = document.createElement("button");
+    presto.type = "button";
+    presto.className = "dz-anyway";
+    presto.textContent = "Je to smlouva, pokračovat";
+    presto.addEventListener("click", pokracuj);
+    chyba.append(presto);
   } catch {
     chyba.textContent = "Soubor se nepodařilo přečíst. Zkuste jiné PDF.";
   } finally {

@@ -13,6 +13,7 @@ export const UDALOSTI = {
   pdf: "Stáhli report v PDF",
   sken: "Nahráli sken nebo fotku (neumíme přečíst)",
   jiny_format: "Nahráli jiný soubor než PDF",
+  jiny_dokument: "Nahráli PDF, které nevypadá jako smlouva životního pojištění",
 } as const;
 export type Udalost = keyof typeof UDALOSTI;
 

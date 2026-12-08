@@ -28,13 +28,28 @@ const RADKY = [
   "Celkové měsíční pojistné 1 211 Kč",
 ];
 
+/** Jiný dokument než pojistná smlouva, dost dlouhý na to, aby nevypadal jako sken. */
+const FAKTURA = [
+  "Faktura – daňový doklad č. 2026001",
+  "Dodavatel: Vzorová firma s.r.o., IČ 00000000, Dlouhá 1, 110 00 Praha 1",
+  "Odběratel: Jiná vzorová firma a.s., IČ 11111111, Krátká 2, 602 00 Brno",
+  "Datum vystavení 1. 1. 2026, datum splatnosti 15. 1. 2026",
+  "Položka: Tvorba webových stránek, 40 hodin, 1 500 Kč za hodinu",
+  "Základ daně 60 000 Kč, DPH 21 % 12 600 Kč",
+  "Celkem k úhradě 72 600 Kč, variabilní symbol 2026001",
+];
+
+export const zkusebniFaktura = () => pdfZRadku(FAKTURA);
+
 /** PDF smlouvy se smyšlenými údaji; vzniká až při testu, v repozitáři žádná smlouva není. */
-export async function zkusebniSmlouva(): Promise<Buffer> {
+export const zkusebniSmlouva = () => pdfZRadku(RADKY);
+
+async function pdfZRadku(radky: string[]): Promise<Buffer> {
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
   const pismo = await pdf.embedFont(readFileSync("src/jadro/pisma/Geist-Regular.ttf"));
   const strana = pdf.addPage([595, 842]);
-  RADKY.forEach((radek, i) => {
+  radky.forEach((radek, i) => {
     strana.drawText(radek, { x: 50, y: 780 - i * 22, size: 11, font: pismo });
   });
   return Buffer.from(await pdf.save());

@@ -249,6 +249,14 @@ describe("API: čtení smlouvy", () => {
     expect(dotazyNaModel.length).toBe(pred);
   });
 
+  it("jiný dokument než pojistnou smlouvu modelu nepošle a do limitu nepočítá", async () => {
+    const pred = dotazyNaModel.length;
+    const r = await posli("/api/extract", { text: "Faktura č. 2026001. Dodavatel, odběratel, datum splatnosti, celkem k úhradě 72 600 Kč včetně DPH." });
+    expect(r.status).toBe(400);
+    expect((await r.json()).chyba).toContain("nevypadá jako smlouva");
+    expect(dotazyNaModel.length).toBe(pred);
+  });
+
   it("přečtenou smlouvu vrátí a text nikam neuloží", async () => {
     rezimModelu = "ok";
     const r = await posli("/api/extract", { text: SMLOUVA });
