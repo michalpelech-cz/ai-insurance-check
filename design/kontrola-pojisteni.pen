@@ -20269,6 +20269,74 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "CTsyg",
+          "x": 11080,
+          "y": -320,
+          "name": "Favicon",
+          "clip": true,
+          "width": 512,
+          "height": 512,
+          "fill": "$brand",
+          "cornerRadius": 112,
+          "layout": "none",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "LnSjH",
+              "x": 96,
+              "y": 96,
+              "name": "Halo",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 1,
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#C8F06E59",
+                    "position": 0
+                  },
+                  {
+                    "color": "#C8F06E1F",
+                    "position": 0.6
+                  },
+                  {
+                    "color": "#C8F06E00",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 320,
+              "height": 320
+            },
+            {
+              "type": "ellipse",
+              "id": "Jwe0Q",
+              "x": 136,
+              "y": 136,
+              "name": "Ring",
+              "fill": "#C8F06E2E",
+              "width": 240,
+              "height": 240
+            },
+            {
+              "type": "ellipse",
+              "id": "z4H7Vy",
+              "x": 186,
+              "y": 186,
+              "name": "Light",
+              "fill": "$lime",
+              "width": 140,
+              "height": 140
+            }
+          ]
         }
       ]
     }
