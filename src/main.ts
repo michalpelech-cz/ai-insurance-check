@@ -6,9 +6,9 @@ import { TYPY_UDAJU, type TypUdaje } from "./jadro/uniky";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "./zivotni/demo";
 import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
 import { krokDotaznik } from "./zivotni/krok-dotaznik";
-import { krokSmlouva } from "./zivotni/krok-smlouva";
+import { krokSmlouva, neniCoHodnotit } from "./zivotni/krok-smlouva";
 import { krokVysledek } from "./zivotni/krok-vysledek";
-import { vypadaJakoSmlouva } from "./zivotni/rozpoznani";
+import { type DruhDokumentu, druhDokumentu } from "./zivotni/rozpoznani";
 import { type Contract, ContractSchema } from "./zivotni/schema";
 import { zaznamStatistiky } from "./zivotni/statistika";
 
@@ -21,6 +21,8 @@ import { zaznamStatistiky } from "./zivotni/statistika";
 interface Stav {
   /** Anonymizovaný text, přesně jak se odešle. */
   text: string | null;
+  /** Text, ze kterého vznikla přečtená smlouva; stejný text se podruhé neposílá. */
+  precteny: string | null;
   contract: Contract | null;
   profil: Profile | null;
   report: Report | null;
@@ -31,7 +33,7 @@ interface Stav {
   /** Souhrn se za jednu smlouvu posílá nejvýš jednou. */
   odeslano: boolean;
 }
-const prazdny = (): Stav => ({ text: null, contract: null, profil: null, report: null, prispet: true, odeslano: false, udaje: [] });
+const prazdny = (): Stav => ({ text: null, precteny: null, contract: null, profil: null, report: null, prispet: true, odeslano: false, udaje: [] });
 
 let stav = prazdny();
 let krok = 1;
@@ -39,6 +41,13 @@ let analyzuje = false;
 let chybaAnalyzy: string | null = null;
 
 const MAX_VELIKOST = 20 * 1024 * 1024;
+/** Co říct, když nahraný dokument není smlouva životního pojištění. */
+const JINY_DOKUMENT: Record<Exclude<DruhDokumentu, "smlouva">, string> = {
+  podminky: "Tohle vypadá jako pojistné podmínky, ne smlouva. Nahrajte prosím pojistnou smlouvu; podmínky můžete přidat na konci kontroly.",
+  jine_pojisteni: "Tohle vypadá jako smlouva jiného pojištění než životního. Zatím umíme zkontrolovat jen životní pojištění.",
+  cizi_jazyk: "Tento dokument není v češtině. Zatím umíme číst jen české smlouvy životního pojištění.",
+  jiny: "Tento dokument nevypadá jako smlouva životního pojištění. Nahrajte prosím pojistnou smlouvu v PDF.",
+};
 const KROKY: [string, string][] = [
   ["Nahrání", "Vy"],
   ["Anonymizace", "Aplikace"],
@@ -56,7 +65,7 @@ const SOUKROMI: Record<number, string> = {
 /** Nejvyšší krok, na který má uživatel podle stavu nárok. */
 function dostupny(): number {
   if (stav.report) return 5;
-  if (stav.contract) return 4;
+  if (stav.contract) return neniCoHodnotit(stav.contract) ? 3 : 4;
   if (stav.text) return 2;
   return 1;
 }
@@ -116,7 +125,7 @@ function vykresli() {
       odeslat: analyzuj,
     });
   } else if (krok === 3) {
-    krokSmlouva(kam, stav.contract!, stav.udaje, () => jdi(4));
+    krokSmlouva(kam, stav.contract!, stav.udaje, () => jdi(4), smaz);
   } else if (krok === 4) {
     krokDotaznik(kam, stav.contract!, stav.profil, stav.prispet, (profil, prispet) => {
       stav.profil = profil;
@@ -144,6 +153,8 @@ function vykresli() {
 
 /** Odešle anonymizovaný text k rozpoznání. Jediné místo, kde něco opouští prohlížeč. */
 async function analyzuj() {
+  // Návrat o krok zpět a nové odeslání beze změny textu: přečtená smlouva (i s opravami) zůstává.
+  if (stav.contract && stav.precteny === stav.text) return jdi(3);
   analyzuje = true;
   chybaAnalyzy = null;
   zaznamenej("odeslani");
@@ -157,6 +168,7 @@ async function analyzuj() {
     const data = await res.json().catch(() => null);
     if (!res.ok) throw new Error(data?.chyba ?? "Smlouvu se nepodařilo přečíst. Zkuste to znovu.");
     stav.contract = ContractSchema.parse(data);
+    stav.precteny = stav.text;
     stav.udaje = (Array.isArray(data.zbyleUdaje) ? data.zbyleUdaje : []).filter(
       (x: unknown): x is TypUdaje => typeof x === "string" && Object.hasOwn(TYPY_UDAJU, x),
     );
@@ -221,18 +233,22 @@ async function nactiSoubor(file: File) {
       chybaAnalyzy = null;
       jdi(2);
     };
-    if (vypadaJakoSmlouva(text)) return pokracuj();
+    const druh = druhDokumentu(text);
+    if (druh === "smlouva") return pokracuj();
     // Jiný dokument se k rozpoznání neposílá. Odhad se ale může splést, proto jde pokračovat i tak.
     zaznamenej("jiny_dokument");
-    chyba.textContent = "Tento dokument nevypadá jako smlouva životního pojištění. Nahrajte prosím pojistnou smlouvu v PDF. ";
+    chyba.textContent = `${JINY_DOKUMENT[druh]} `;
     const presto = document.createElement("button");
     presto.type = "button";
     presto.className = "dz-anyway";
-    presto.textContent = "Je to smlouva, pokračovat";
+    presto.textContent = "Je to smlouva životního pojištění, pokračovat";
     presto.addEventListener("click", pokracuj);
     chyba.append(presto);
-  } catch {
-    chyba.textContent = "Soubor se nepodařilo přečíst. Zkuste jiné PDF.";
+  } catch (e) {
+    chyba.textContent =
+      (e as { name?: string } | null)?.name === "PasswordException"
+        ? "PDF je chráněné heslem. Uložte si ho bez hesla (například tiskem do PDF) a nahrajte znovu."
+        : "Soubor se nepodařilo přečíst. Zkuste jiné PDF.";
   } finally {
     nadpis.textContent = "Nahrajte PDF smlouvy";
   }

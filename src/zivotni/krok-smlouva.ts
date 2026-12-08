@@ -37,7 +37,24 @@ function patickaSeznamu(c: Contract, spolecna: string | null, vyjimky: boolean):
   return `${veta}${vyjimky ? " Výjimky jsou vyznačené u řádku." : ""}`;
 }
 
-export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], pokracovat: () => void) {
+/** Proč smlouvu nejde hodnotit; null, když je co hodnotit. */
+export function neniCoHodnotit(c: Contract): string | null {
+  const dospeli = c.osoby.filter((o) => o.role === "dospely");
+  if (!c.osoby.some((o) => o.pojisteni.length))
+    return "AI ve smlouvě nenašla žádné pojištění. Nejspíš nejde o smlouvu životního pojištění, nebo se text nepřečetl správně.";
+  if (!dospeli.some((o) => o.pojisteni.length))
+    return "AI ve smlouvě nenašla žádného dospělého pojištěného s pojištěním. Hodnotíme krytí dospělých, tady není co porovnat.";
+  return null;
+}
+
+/** Datum konce pojištění česky, když už uplynulo; jinak null. */
+export function skoncilo(c: Contract, dnes = new Date()): string | null {
+  const m = c.konecPojisteni?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m || new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59) >= dnes) return null;
+  return `${+m[3]}. ${+m[2]}. ${m[1]}`;
+}
+
+export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], pokracovat: () => void, jinaSmlouva: () => void) {
   let upravy = false;
 
   const seznam = () => {
@@ -110,6 +127,8 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
   };
 
   const vykresli = () => {
+    const prazdna = neniCoHodnotit(c);
+    const konec = skoncilo(c);
     const maDite = c.osoby.some((o) => o.role === "dite");
     const meta = [c.pojistovna, c.produkt].filter(Boolean).join(" · ");
     kam.innerHTML = `
@@ -122,6 +141,14 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
           ${
             meta || c.pojistneMesicne
               ? `<p class="contract-meta">${meta ? `<b>${t(meta)}</b>` : ""}${c.pojistneMesicne ? `Celkové pojistné ${kc(c.pojistneMesicne)} měsíčně` : ""}</p>`
+              : ""
+          }
+          ${prazdna ? `<p class="leak-note" role="alert">${ikona("circle-alert", 18)}<span>${t(prazdna)}</span></p>` : ""}
+          ${
+            konec && !prazdna
+              ? `<p class="leak-note" role="status">${ikona("circle-alert", 18)}<span>${t(
+                  `Podle smlouvy pojištění skončilo ${konec}. Hodnocení ukáže, jak by krytí vypadalo, kdyby smlouva platila. Pokud datum nesedí, pokračujte.`,
+                )}</span></p>`
               : ""
           }
           ${
@@ -139,7 +166,11 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
                 }</p>`
           }
           <div class="step-actions-col">
-            <button type="button" class="btn primary full" id="pokracovat">Údaje sedí, pokračovat${ikona("arrow-right")}</button>
+            ${
+              prazdna
+                ? `<button type="button" class="btn primary full" id="jina">Nahrát jinou smlouvu${ikona("rotate-ccw")}</button>`
+                : `<button type="button" class="btn primary full" id="pokracovat">Údaje sedí, pokračovat${ikona("arrow-right")}</button>`
+            }
             <button type="button" class="btn secondary full" id="opravit">${upravy ? `Hotovo${ikona("check")}` : `Opravit údaj${ikona("pencil")}`}</button>
             ${import.meta.env.DEV ? `<button type="button" class="dev-link" id="stahnout-json">Stáhnout jako JSON</button>` : ""}
           </div>
@@ -147,7 +178,8 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
         ${seznam()}
       </section>`;
 
-    $("pokracovat").addEventListener("click", pokracovat);
+    document.getElementById("pokracovat")?.addEventListener("click", pokracovat);
+    document.getElementById("jina")?.addEventListener("click", jinaSmlouva);
     $("opravit").addEventListener("click", () => {
       upravy = !upravy;
       vykresli();

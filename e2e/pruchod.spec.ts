@@ -75,6 +75,34 @@ test("fakturu místo smlouvy zastaví už při nahrání a nic neodešle k rozpo
   expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(0);
 });
 
+test("stejný text se k rozpoznání podruhé neposílá", async ({ page }) => {
+  const odeslano = await nahradServer(page);
+  await nahrajSmlouvu(page);
+  await page.locator("#odeslat").click();
+  await expect(page.locator("#pokracovat")).toBeVisible();
+  await page.goBack();
+  await page.locator("#odeslat").click();
+  await expect(page.locator("#pokracovat")).toBeVisible();
+  expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(1);
+});
+
+test("smlouvu, ve které není co hodnotit, k dotazníku nepustí; skončenou označí", async ({ page }) => {
+  await nahradServer(page, { ...DEMO_CONTRACT, osoby: DEMO_CONTRACT.osoby.map((o) => ({ ...o, pojisteni: [] })) });
+  await nahrajSmlouvu(page);
+  await page.locator("#odeslat").click();
+  await expect(page.locator("#krok")).toContainText("nenašla žádné pojištění");
+  await expect(page.locator("#pokracovat")).toHaveCount(0);
+  await page.goto("/kontrola?krok=4");
+  await expect(page.locator("#landing")).toBeVisible();
+
+  await page.unrouteAll();
+  await nahradServer(page, { ...DEMO_CONTRACT, konecPojisteni: "2020-01-31" });
+  await nahrajSmlouvu(page);
+  await page.locator("#odeslat").click();
+  await expect(page.locator("#krok")).toContainText("pojištění skončilo 31. 1. 2020");
+  await expect(page.locator("#pokracovat")).toBeVisible();
+});
+
 test("celá kontrola: osobní údaje neopustí prohlížeč", async ({ page }) => {
   const chyby: string[] = [];
   page.on("pageerror", (e) => chyby.push(String(e)));
