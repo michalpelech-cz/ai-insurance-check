@@ -256,3 +256,14 @@ test("značky v odpovědi modelu se vypíšou jako text, nespustí se", async ({
   await expect(page.locator(".verdict-card")).toBeVisible();
   await bezZnacek();
 });
+
+test("při vyčerpaném limitu to řekne hned při nahrání a smlouvu dál nepustí", async ({ page }) => {
+  await page.route("**/api/**", async (route) => {
+    const limit = new URL(route.request().url()).pathname === "/api/limit";
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(limit ? { volno: false, zaMinut: 42 } : { ok: true }) });
+  });
+  await page.goto("/");
+  await page.setInputFiles("#soubor", { name: "smlouva.pdf", mimeType: "application/pdf", buffer: await zkusebniSmlouva() });
+  await expect(page.locator("#chyba-nahrani")).toContainText("přibližně za 42 min");
+  await expect(page.locator("#landing")).toBeVisible();
+});

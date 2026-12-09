@@ -81,6 +81,20 @@ export function povol(req: IncomingMessage, druh: Druh, ted = Date.now()): Verdi
   return { ok: true };
 }
 
+/**
+ * Řekne, jestli adresa smí právě teď poslat další smlouvu ke čtení, a když ne, za kolik minut to půjde.
+ * Nic nezapočítává; stránka se tím ptá předem, aby člověk nepřipravoval smlouvu zbytečně.
+ */
+export function volnoProSmlouvu(req: IncomingMessage, ted = Date.now()): { volno: boolean; zaMinut: number } {
+  const moje = (casy.get(`extract|${adresa(req)}`) ?? []).filter((t) => ted - t < DEN).sort((a, b) => a - b);
+  const zaHodinu = moje.filter((t) => ted - t < HODINA);
+  const [limitHodina, limitDen] = LIMITY.extract;
+  // Limit se uvolní, až z okna vypadne tolik nejstarších požadavků, aby jich zbylo pod limit.
+  const uvolni = (seznam: number[], limit: number, okno: number) => (seznam.length >= limit ? seznam[seznam.length - limit] + okno : ted);
+  const kdy = Math.max(uvolni(zaHodinu, limitHodina, HODINA), uvolni(moje, limitDen, DEN));
+  return { volno: kdy <= ted, zaMinut: Math.max(0, Math.ceil((kdy - ted) / 60_000)) };
+}
+
 // Úklid, aby paměť nerostla s počtem adres.
 setInterval(() => {
   const ted = Date.now();

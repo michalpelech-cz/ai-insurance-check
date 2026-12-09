@@ -8,7 +8,7 @@ import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/po
 import { mluviOPojisteni, podezrelePokyny } from "../src/zivotni/rozpoznani";
 import { nahlasChybu } from "./chyby";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
-import { povol } from "./limity";
+import { povol, volnoProSmlouvu } from "./limity";
 import { ulozKrok } from "./mereni";
 import { ulozOhlas } from "./ohlasy";
 import { prectiPodminky } from "./podminky";
@@ -40,7 +40,7 @@ function precti(req: import("node:http").IncomingMessage, limit = MAX_BODY): Pro
   });
 }
 
-const CESTY = ["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik", "/api/krok"];
+const CESTY = ["/api/extract", "/api/podminky", "/api/ohlas", "/api/statistika", "/api/unik", "/api/krok", "/api/limit"];
 
 const server = createServer((req, res) => {
   // Žádná chyba při obsluze nesmí shodit celý server.
@@ -89,6 +89,7 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
   if (druh === "drobne" && prekrocen()) return;
 
   try {
+    if (req.url === "/api/limit") return odpovez(200, volnoProSmlouvu(req));
     if (req.url === "/api/krok") {
       const ok = await ulozKrok(JSON.parse(await precti(req, 200)));
       return odpovez(ok ? 200 : 400, ok ? { ok: true } : { chyba: "Odeslání se nepovedlo. Zkuste to prosím znovu." });

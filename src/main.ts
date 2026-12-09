@@ -201,6 +201,26 @@ function smaz() {
 
 // ---------- Krok 1: nahrání na homepage ----------
 
+/** Zeptá se serveru, jestli z této adresy půjde poslat další smlouvu ke čtení. Když se zeptat nejde, nebrání. */
+async function hlaskaLimitu(): Promise<string | null> {
+  try {
+    const res = await fetch("/api/limit", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const { volno, zaMinut } = (await res.json()) as { volno?: boolean; zaMinut?: number };
+    if (volno !== false || typeof zaMinut !== "number") return null;
+    const hodin = Math.ceil(zaMinut / 60);
+    const kdy = zaMinut <= 60 ? `${zaMinut} min` : `${hodin} ${hodin < 5 ? "hodiny" : "hodin"}`;
+    return `Z vaší adresy už bylo odesláno tolik smluv, kolik limit dovoluje. Další půjde zkontrolovat přibližně za ${kdy}.`;
+  } catch {
+    return null;
+  }
+}
+
 async function nactiSoubor(file: File) {
   const chyba = $("chyba-nahrani");
   const nadpis = $("dz-title");
@@ -219,6 +239,11 @@ async function nactiSoubor(file: File) {
   }
   nadpis.textContent = "Načítám smlouvu…";
   try {
+    const limit = await hlaskaLimitu();
+    if (limit) {
+      chyba.textContent = limit;
+      return;
+    }
     const { extractText } = await import("./jadro/pdf");
     const text = await extractText(await file.arrayBuffer());
     if (text.replace(/\s/g, "").length < 200) {

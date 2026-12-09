@@ -1,6 +1,6 @@
 import type { IncomingMessage } from "node:http";
 import { describe, expect, it } from "vitest";
-import { povol } from "../server/limity";
+import { povol, volnoProSmlouvu } from "../server/limity";
 
 const req = (ip: string) => ({ headers: {}, socket: { remoteAddress: ip } }) as unknown as IncomingMessage;
 const HODINA = 3_600_000;
@@ -24,6 +24,19 @@ describe("limit požadavků", () => {
   it("drobné požadavky mají volnější limit", () => {
     for (let i = 0; i < 60; i++) expect(povol(req("4.4.4.4"), "drobne", i).ok).toBe(true);
     expect(povol(req("4.4.4.4"), "drobne", 100).ok).toBe(false);
+  });
+});
+
+describe("dotaz na volný limit", () => {
+  it("řekne předem, že je limit vyčerpaný a za jak dlouho se uvolní, a nic nezapočítá", () => {
+    const start = 100 * 24 * HODINA;
+    expect(volnoProSmlouvu(req("7.7.7.7"), start)).toEqual({ volno: true, zaMinut: 0 });
+    for (let i = 0; i < 3; i++) povol(req("7.7.7.7"), "extract", start + i * 60_000);
+    // Nejstarší ze tří vypadne z hodinového okna 60 minut po svém odeslání.
+    expect(volnoProSmlouvu(req("7.7.7.7"), start + 10 * 60_000)).toEqual({ volno: false, zaMinut: 50 });
+    expect(volnoProSmlouvu(req("7.7.7.7"), start + HODINA)).toEqual({ volno: true, zaMinut: 0 });
+    // Samotný dotaz limit nespotřebuje.
+    expect(povol(req("7.7.7.7"), "extract", start + HODINA).ok).toBe(true);
   });
 });
 
