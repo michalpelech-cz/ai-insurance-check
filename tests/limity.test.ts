@@ -40,4 +40,20 @@ describe("adresa za proxy", () => {
     expect(zaProxy(pozadavek("9.9.9.99, 5.5.5.5"), "extract", 10).ok).toBe(false);
     expect(zaProxy(pozadavek("6.6.6.6"), "extract", 10).ok).toBe(true);
   });
+
+  it("s nastavenou hlavičkou bere adresu z ní, i když se X-Forwarded-For mění", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    process.env.HLAVICKA_ADRESY = "X-Real-IP";
+    process.env.ZA_PROXY = "2";
+    const { povol: zHlavicky } = await import("../server/limity");
+    delete process.env.HLAVICKA_ADRESY;
+    delete process.env.ZA_PROXY;
+    const pozadavek = (real: string, xff: string) =>
+      ({ headers: { "x-real-ip": real, "x-forwarded-for": xff }, socket: { remoteAddress: "10.0.0.1" } }) as unknown as IncomingMessage;
+    // Za Cloudflare a Railway jsou v X-Forwarded-For jen adresy proxy a ty se střídají.
+    for (let i = 0; i < 3; i++) expect(zHlavicky(pozadavek("5.5.5.5", `172.70.0.${i}, 100.64.0.${i}`), "extract", i).ok).toBe(true);
+    expect(zHlavicky(pozadavek("5.5.5.5", "172.70.0.9, 100.64.0.9"), "extract", 10).ok).toBe(false);
+    expect(zHlavicky(pozadavek("6.6.6.6", "172.70.0.9, 100.64.0.9"), "extract", 10).ok).toBe(true);
+  });
 });

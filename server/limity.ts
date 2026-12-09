@@ -25,10 +25,22 @@ const DENNI_STROP = Number(process.env.DENNI_STROP ?? 300);
  */
 const ZA_PROXY = Math.max(0, Math.floor(Number(process.env.ZA_PROXY ?? 0)) || 0);
 
+/**
+ * Hlavička, do které hosting zapisuje adresu návštěvníka (na Railway `x-real-ip`). Má přednost před
+ * X-Forwarded-For: za Cloudflare a Railway v X-Forwarded-For adresa návštěvníka vůbec není.
+ * Nastavovat jen tehdy, když hlavičku přepisuje sám hosting, jinak by si ji mohl odesílatel vymyslet.
+ */
+const HLAVICKA_ADRESY = (process.env.HLAVICKA_ADRESY ?? "").trim().toLowerCase();
+
 const casy = new Map<string, number[]>();
 let volaniModelu: number[] = [];
 
 function adresa(req: IncomingMessage): string {
+  if (HLAVICKA_ADRESY) {
+    const h = req.headers[HLAVICKA_ADRESY];
+    const hodnota = (Array.isArray(h) ? h[0] : h)?.trim();
+    if (hodnota) return hodnota;
+  }
   const hlavicka = req.headers["x-forwarded-for"];
   const retez = (Array.isArray(hlavicka) ? hlavicka.join(",") : (hlavicka ?? ""))
     .split(",")
@@ -37,36 +49,10 @@ function adresa(req: IncomingMessage): string {
   return (ZA_PROXY > 0 && retez[retez.length - ZA_PROXY]) || req.socket.remoteAddress || "?";
 }
 
-/**
- * Dočasná diagnostika: u prvních několika čtení smlouvy po startu vypíše do logu jen tvar hlaviček,
- * podle kterých se určuje adresa (počty a shody), nikdy adresy samotné.
- */
-let zbyvaVypisu = process.env.DIAGNOSTIKA_ADRES === "1" ? 8 : 0;
-function vypisTvarHlavicek(req: IncomingMessage) {
-  if (zbyvaVypisu <= 0) return;
-  zbyvaVypisu -= 1;
-  const jedna = (nazev: string) => {
-    const h = req.headers[nazev];
-    return (Array.isArray(h) ? h[0] : h)?.trim();
-  };
-  const xff = (jedna("x-forwarded-for") ?? "")
-    .split(",")
-    .map((x) => x.trim())
-    .filter(Boolean);
-  const cf = jedna("cf-connecting-ip");
-  const real = jedna("x-real-ip");
-  const spojeni = req.socket.remoteAddress;
-  const kde = (hodnota: string | undefined) => (hodnota ? xff.indexOf(hodnota) : -2);
-  console.log(
-    `[adresy] xff=${xff.length} cf=${cf ? "ano" : "ne"} real=${real ? "ano" : "ne"} poziceCfVXff=${kde(cf)} poziceRealVXff=${kde(real)} poziceSpojeniVXff=${kde(spojeni)} cfJeReal=${cf && real ? cf === real : "-"} ZA_PROXY=${ZA_PROXY}`,
-  );
-}
-
 export type Verdikt = { ok: true } | { ok: false; kod: 429 | 503; chyba: string };
 
 /** Započítá požadavek; když je přes limit, vrátí důvod a nezapočítá ho. */
 export function povol(req: IncomingMessage, druh: Druh, ted = Date.now()): Verdikt {
-  if (druh === "extract") vypisTvarHlavicek(req);
   const klic = `${druh}|${adresa(req)}`;
   const moje = (casy.get(klic) ?? []).filter((t) => ted - t < DEN);
   const [zaHodinu, zaDen] = LIMITY[druh];

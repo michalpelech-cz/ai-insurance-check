@@ -94,7 +94,7 @@ Jedna služba vydává web i API (`server/web.ts` vydává sestavenou složku `d
 3. U služby s aplikací nastavte proměnné:
    - `ANTHROPIC_API_KEY` – klíč z Claude Console,
    - `DATABASE_URL` – odkaz na proměnnou databáze: `${{Postgres.DATABASE_URL}}`,
-   - `ZA_PROXY=1` – počet proxy před serverem: `1` jen Railway, `2` když je před ním ještě Cloudflare,
+   - `HLAVICKA_ADRESY=x-real-ip` – hlavička, do které Railway zapisuje adresu návštěvníka (pro limity),
    - volitelně `SENTRY_DSN`, `UNIKY_WEBHOOK`, `SLACK_WEBHOOK`, `MODEL`, limity.
 4. Railway sám spustí `npm run build` a `npm start`. Port si server vezme z proměnné `PORT`.
 5. V Settings → Networking vygenerujte adresu nebo připojte vlastní doménu.
@@ -116,7 +116,10 @@ knihovna pdf-lib). Na server se kvůli němu nic neposílá. Knihovna a písma G
   pojistné podmínky 3 za hodinu) a drží denní strop volání modelu za celý server (výchozí 300).
   Hodnoty jdou změnit proměnnými `LIMIT_SMLUV_HODINA`, `LIMIT_SMLUV_DEN` a `DENNI_STROP`.
   Adresy jsou jen v paměti, nikam se nezapisují.
-- `ZA_PROXY` říká, kolik důvěryhodných proxy stojí před serverem (`1` jen hosting, `2` Cloudflare
+- `HLAVICKA_ADRESY` říká, ze které hlavičky se bere adresa návštěvníka pro limity. Na Railway je to
+  `x-real-ip`; ověřeno i s Cloudflare před Railway, kde v X-Forwarded-For adresa návštěvníka není.
+  Nastavujte ji jen tam, kde hlavičku přepisuje sám hosting.
+- Pro jiný hosting je tu `ZA_PROXY`: říká, kolik důvěryhodných proxy stojí před serverem (`1` jen hosting, `2` Cloudflare
   a hosting). Adresa uživatele se bere z hlavičky X-Forwarded-For od konce, protože začátek
   hlavičky si může odesílatel vymyslet. Bez nastavení by všichni uživatelé sdíleli jeden limit;
   s příliš vysokým číslem by šel limit obejít.
