@@ -1,5 +1,5 @@
 import { PARAMS } from "./params";
-import { aktualniCastka, type Contract, type Coverage, type Person } from "./schema";
+import { aktualniCastka, type Contract, type Coverage, type Person, uplynuleRoky } from "./schema";
 
 export type StatusPrijmu = "zamestnanec" | "osvc" | "rodicovska" | "bez_prijmu";
 
@@ -146,6 +146,13 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
   if (contract.typProduktu === "investicni" || contract.typProduktu === "kapitalove") {
     varovani.push(
       "Smlouva obsahuje spořicí nebo investiční složku. Část pojistného nejde na krytí rizik a bývá zatížena poplatky; vyplatí se zkontrolovat roční výpis.",
+    );
+  }
+
+  const stariSmlouvy = uplynuleRoky(contract.pocatekPojisteni, dnes);
+  if (stariSmlouvy >= 5 && contract.pocatekPojisteni) {
+    varovani.push(
+      `Pojištění začalo v roce ${contract.pocatekPojisteni.slice(0, 4)}. Částky sjednané před lety mají dnes nižší kupní sílu; je dobré je porovnat s dnešním příjmem a dluhy.`,
     );
   }
 

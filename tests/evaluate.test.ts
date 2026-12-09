@@ -224,3 +224,17 @@ describe("měsíční renta", () => {
     expect(n.ma).toBe(500);
   });
 });
+
+describe("stáří smlouvy", () => {
+  const dnes = new Date("2026-12-09");
+  const varovani = (pocatek: string | null) => evaluate({ ...DEMO_CONTRACT, pocatekPojisteni: pocatek }, DEMO_PROFILE, dnes).varovani;
+
+  it("u smlouvy starší pěti let upozorní na kupní sílu částek", () => {
+    expect(varovani("2019-03-01").some((v) => v.includes("roce 2019") && v.includes("kupní sílu"))).toBe(true);
+  });
+
+  it("u novější smlouvy nebo bez data počátku mlčí", () => {
+    expect(varovani("2023-03-01").some((v) => v.includes("kupní sílu"))).toBe(false);
+    expect(varovani(null).some((v) => v.includes("kupní sílu"))).toBe(false);
+  });
+});
