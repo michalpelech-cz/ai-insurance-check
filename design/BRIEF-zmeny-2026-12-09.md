@@ -31,3 +31,60 @@ AI. Funkci proto skoro nikdo nepoužije.
   neukládá).
 - Na mobilu musí jít text označit podržením prstu. Plovoucí bublina
   „Skrýt označené“ se zobrazí i u výběru prstem.
+
+---
+
+# Články: výpis a detail (9. 12. 2026)
+
+Návrh: frame `Články – výpis` a `Článek – detail` (pod homepage na plátně).
+Hlavička, patička a závěrečná výzva jsou stejné jako na homepage, v navigaci
+je odkaz „Články“.
+
+## Výpis `/clanky`
+
+- H1 „Články o životním pojištění“, perex (max. 640 px).
+- Filtr kategorií jako štítky: Vše, Základy, Invalidita, Závažná onemocnění,
+  Hypotéka, Rodina, Úrazy. Aktivní je tmavý.
+- Hlavní článek: kategorie, doba čtení, datum, velký nadpis, výňatek, odkaz
+  „Číst článek“. Vpravo mátový box „Z článku“ s jednou klíčovou větou.
+- Řádky článků:
+  - vlevo (200 px) kategorie, datum a doba čtení,
+  - uprostřed nadpis (24 px) a perex,
+  - vpravo šipka.
+- Po 2. řádku tmavě zelený CTA pruh „Stačí vám vaše životní pojištění?“
+  s tlačítkem „Zkontrolovat smlouvu“, které vede na kontrolu.
+- Dole tlačítko „Další články“ (stránkování).
+
+## Detail `/clanky/[slug]`
+
+- Drobečková navigace (Články › kategorie), H1 (max. 900 px), autor
+  s iniciálami, datum a doba čtení.
+- Dva sloupce:
+  - text (cca 700 px),
+  - sidebar 340 px: obsah článku s aktivní sekcí (zelená linka vlevo)
+    a sticky tmavá CTA karta se svítící tečkou, nadpisem „Stačí vám vaše
+    životní pojištění?“, tlačítkem „Zkontrolovat smlouvu“ a poznámkou
+    o soukromí.
+- Text článku:
+  - perex 21 px,
+  - box „Ve zkratce“ (3 body),
+  - H2 30 px s větší mezerou nad nimi, odstavce 18 px / 1,7,
+  - příkladová tabulka,
+  - mátové CTA uprostřed textu („Stačí vaše invalidita?“ + tlačítko),
+  - FAQ k článku (rozbalovací),
+  - disclaimer: „Článek je obecná informace, ne finanční poradenství ani
+    doporučení. Změny ve smlouvě proberte s finančním poradcem nebo
+    pojišťovnou.“
+- Pod článkem „Další články“ (3 řádky), pak závěrečná výzva a patička.
+- Na mobilu sidebar zmizí, obsah článku je rozbalovací nahoře a CTA karta je
+  pod textem.
+
+## SEO
+
+- Statické HTML (server-rendered).
+- JSON-LD: `Article` (autor, `datePublished`, `dateModified`),
+  `BreadcrumbList`, `FAQPage`.
+- Kanonická URL, meta description = perex, vlastní OG obrázek článku.
+- Články přidat do sitemap.xml.
+- Texty článků jsou obecné vysvětlení, ne doporučení. Platí pravidlo
+  formulací bez pokynů.
