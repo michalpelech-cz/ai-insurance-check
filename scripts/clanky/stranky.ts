@@ -5,7 +5,7 @@
  */
 import type { Cast, Clanek, Vyzva } from "./clanek";
 import { type Blok, esc, holyText, kotva, radek } from "./markdown";
-import { AUTOR, type Nastaveni } from "./nastaveni";
+import type { Nastaveni } from "./nastaveni";
 
 const WEB = "https://finkontrolka.cz";
 export type Polozka = Clanek & Nastaveni;
@@ -175,7 +175,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
         inLanguage: "cs",
         datePublished: c.datumIso,
         dateModified: c.datumIso,
-        author: { "@type": "Person", name: AUTOR.jmeno },
+        author: { "@type": "Organization", name: "Finkontrolka.cz", url: `${WEB}/` },
         publisher: ORGANIZACE,
         image: `${WEB}${obrazekClanku(c.slug)}`,
         mainEntityOfPage: `${WEB}${adresa}`,
@@ -217,12 +217,9 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
     <main>
       <article>
         <header class="art-head wrap">
-          <nav class="art-crumbs" aria-label="Drobečková navigace"><a href="/pruvodce">Průvodce</a><i data-i="chevron-right" data-s="14"></i><a class="art-crumb-cat" href="/pruvodce">${esc(c.kategorie)}</a><i data-i="chevron-right" data-s="14"></i><span aria-current="page">${esc(c.h1)}</span></nav>
+          <nav class="art-crumbs" aria-label="Drobečková navigace"><a class="art-crumb-back" href="/pruvodce"><i data-i="chevron-left" data-s="14"></i>Průvodce</a><i data-i="chevron-right" data-s="14"></i><a class="art-crumb-cat" href="/pruvodce">${esc(c.kategorie)}</a><i data-i="chevron-right" data-s="14"></i><span aria-current="page">${esc(c.h1)}</span></nav>
           <h1>${radek(c.h1)}</h1>
-          <div class="art-meta">
-            <span class="art-avatar" aria-hidden="true">${esc(AUTOR.inicialy)}</span>
-            <div><b>${esc(AUTOR.jmeno)}</b><span>Aktualizováno <time datetime="${c.datumIso}">${esc(c.datum)}</time> · ${c.minut} min čtení</span></div>
-          </div>
+          <p class="art-meta">Aktualizováno <time datetime="${c.datumIso}">${esc(c.datum)}</time> · ${c.minut} min čtení</p>
         </header>
         <div class="art-cols wrap">
           <div class="art-body">

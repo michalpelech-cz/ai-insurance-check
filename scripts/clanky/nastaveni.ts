@@ -7,8 +7,6 @@ export interface Nastaveni {
   veta: string;
 }
 
-export const AUTOR = { jmeno: "Michal Pelech", inicialy: "MP" };
-
 export const CLANKY: Nastaveni[] = [
   {
     slug: "kontrola-zivotniho-pojisteni",
