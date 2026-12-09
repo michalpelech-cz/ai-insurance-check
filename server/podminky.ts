@@ -13,8 +13,9 @@ Pravidla:
 - Vyplň sekci jen pro druhy pojištění ze seznamu. Každý druh nejvýše jednou.
 - Piš jen to, co v textu skutečně je. Nic nedomýšlej a neodhaduj; co podmínky neuvádějí, je null nebo prázdný seznam.
 - Každý údaj napiš jednou krátkou větou běžnou češtinou a na konec dej do závorky odkaz na článek nebo odstavec, ze kterého pochází.
-- Do omezeni dej výluky a omezení, které klienta nejspíš překvapí: duševní onemocnění, alkohol a návykové látky, rizikové sporty, následky dřívějších onemocnění a úrazů, krácení plnění, pracovní úrazy, těhotenství, zkrácení doby plnění pojišťovnou.
-- Do obecne dej výluky platné pro všechna pojištění (sebevražda, válka a terorismus, řízení bez oprávnění, úmyslné jednání). Nejvýše osm položek, nejdůležitější první.
+- Do omezeni dej výluky a omezení, které klienta nejspíš překvapí: onemocnění a úrazy, které vznikly nebo se léčily před počátkem pojištění, duševní onemocnění, alkohol a návykové látky, rizikové sporty, krácení plnění, pracovní úrazy, těhotenství, zkrácení doby plnění pojišťovnou.
+- Do obecne dej výluky a omezení platné pro všechna pojištění. Jako první uveď, pokud je podmínky obsahují: onemocnění a úrazy z doby před počátkem pojištění; následky nepravdivých nebo neúplných odpovědí ve zdravotním dotazníku (odmítnutí nebo snížení plnění, odstoupení od smlouvy); sebevraždu včetně doby od počátku pojištění, po kterou se neplní. Dále válku, nepokoje a terorismus, jaderné události, extrémní a letecké sporty, motoristické závody, řízení bez oprávnění, pobyt v rizikových zemích, úmyslné jednání a trestnou činnost, alkohol a návykové látky. Nejvýše deset položek.
+- U krácení plnění uveď, o kolik může pojišťovna plnění snížit, když to podmínky říkají.
 - kombinovanePojisteni je pojištění, které plní při smrti i při invaliditě nebo závažném onemocnění.
 - Nevracej žádné osobní údaje, i kdyby v textu byly.`;
 

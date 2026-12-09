@@ -129,7 +129,11 @@ const kc = (x: number) => `${Math.round(x).toLocaleString("cs-CZ")} Kč`;
 
 export function evaluate(contract: Contract, profile: Profile, dnes: Date = new Date()): Report {
   /** Součet dnešních částek; klesající pojištění se počítají v aktuální výši. */
-  const soucet = (p: Person, f: (c: Coverage) => boolean) => p.pojisteni.filter(f).reduce((s, c) => s + aktualniCastka(c, contract.pocatekPojisteni, dnes), 0);
+  const soucet = (p: Person, f: (c: Coverage) => boolean, prepocet: (castka: number, c: Coverage) => number = (x) => x) =>
+    p.pojisteni.filter(f).reduce((s, c) => s + prepocet(aktualniCastka(c, contract.pocatekPojisteni, dnes), c), 0);
+  /** Měsíční rentu převede na jednorázovou částku, jako by se vyplácela po daný počet let. */
+  const renta = (let_: number) => (castka: number, c: Coverage) => (c.jednotka === "mesicni" ? Math.round(kapitalizace(castka, let_)) : castka);
+  const maRentu = (p: Person, f: (c: Coverage) => boolean) => p.pojisteni.some((c) => f(c) && c.jednotka === "mesicni" && c.castka > 0);
   const nalezy: Finding[] = [];
   const varovani: string[] = [];
   const uspory: Report["uspory"] = [];
@@ -167,14 +171,14 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
 
     // Smrt
     {
-      const ma = soucet(osoba, (c) => c.kryjeSmrt);
+      const letPodpory = profile.vekNejmladsihoDitete !== null ? Math.max(3, 20 - profile.vekNejmladsihoDitete) : 3;
+      const ma = soucet(osoba, (c) => c.kryjeSmrt, renta(letPodpory));
       const pozustali = dospeli.length > 1 || maDeti;
       const vdovsky = dospeli.length > 1 ? vdovskyDuchod(a) : 0;
       const sirotci = maDeti ? sirotciDuchod(a) : 0;
       // Vdovský důchod trvá rok; déle jen při péči o nezaopatřené dítě. Bez dětí ho proto počítáme jen v prvním roce.
       const trvale = maDeti ? vdovsky + sirotci : 0;
       const vydajePo = vydajeBezSplatek * 0.8;
-      const letPodpory = profile.vekNejmladsihoDitete !== null ? Math.max(3, 20 - profile.vekNejmladsihoDitete) : 3;
       const rodinaVyjde = ostatniPrijem + trvale >= vydajePo + profile.splatky;
       const mezera = Math.max(0, vydajePo - ostatniPrijem - trvale);
       const prvniRok = maDeti ? 0 : 12 * Math.min(mezera, vdovsky);
@@ -192,11 +196,15 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
           ? `${odStatu} Minimum pokrývá doplacení dluhů a chybějící příjem rodiny. Optimum vychází z trojnásobku ročního příjmu, který pro případ smrti uvádí Ministerstvo financí.`
           : "Podle vašich odpovědí na příjmu této osoby nikdo nezávisí, pojištění smrti proto nehodnotíme jako nutné.",
       );
+      if (maRentu(osoba, (c) => c.kryjeSmrt)) {
+        nalezy[nalezy.length - 1].vyhrada =
+          `Část krytí se vyplácí jako měsíční renta. Přepočítáváme ji na jednorázovou částku, jako by se vyplácela ${letPodpory} ${letPodpory < 5 ? "roky" : "let"}; skutečnou dobu výplaty určuje smlouva.`;
+      }
     }
 
     // Invalidita
     for (const stupen of [3, 2, 1] as const) {
-      const ma = soucet(osoba, (c) => c.invaliditaStupne.includes(stupen));
+      const ma = soucet(osoba, (c) => c.invaliditaStupne.includes(stupen), renta(letDoDuchodu));
       const duchod = invalidniDuchod(a, stupen);
       const zbytkovyPrijem = stupen === 1 ? a.prijem * 0.5 : 0;
       const prijemDomacnosti = ostatniPrijem + duchod + zbytkovyPrijem;
@@ -212,6 +220,10 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
           stupen === 1 ? ", počítáme s polovičním výdělkem" : ", počítáme bez vlastního výdělku"
         }. Minimum udrží domácnost v chodu, optimum nahradí příjem do ${PARAMS.duchodovyVek} let.`,
       );
+      if (maRentu(osoba, (c) => c.invaliditaStupne.includes(stupen))) {
+        nalezy[nalezy.length - 1].vyhrada =
+          `Část krytí se vyplácí jako měsíční renta. Přepočítáváme ji na jednorázovou částku, jako by se vyplácela do ${PARAMS.duchodovyVek} let; skutečnou dobu výplaty určuje smlouva.`;
+      }
     }
 
     // Připojištění invalidity často kryje víc stupňů najednou. Když stejné
@@ -244,7 +256,11 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
 
     // Pracovní neschopnost
     if (a.status === "zamestnanec" || a.status === "osvc") {
-      const ma = soucet(osoba, (c) => c.typ === "pracovni_neschopnost" && c.jednotka === "denni");
+      const ma = soucet(
+        osoba,
+        (c) => c.typ === "pracovni_neschopnost" && c.jednotka !== "jednorazove",
+        (castka, c) => (c.jednotka === "mesicni" ? Math.round(castka / 30) : castka),
+      );
       const odStatuDen =
         a.status === "zamestnanec" ? nemocenskeDen(hrubaMzda(a.prijem)) : a.nemocenske ? nemocenskeDen(PARAMS.nemocenskeOsvcMinimalniZaklad) : 0;
       const optimum = Math.max(0, Math.round((a.prijem / 30 - odStatuDen) / 50) * 50);
@@ -290,9 +306,11 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
       const plati = stupne.length === 3 ? " Platí pro všechny stupně invalidity." : stupne.length === 2 ? ` Platí i pro ${RIMSKY[stupne[1]]} stupeň.` : "";
       if (nalez) {
         nalez.vyhrada =
+          (nalez.vyhrada ? `${nalez.vyhrada} ` : "") +
           (dopocitano
             ? `Částka každý rok klesá, dohromady o ${kc(rocne)}. Počítáme s dnešní výší; smlouvu je dobré zkontrolovat každé 2–3 roky.`
-            : "Částka každý rok klesá. Počítáme s částkou ze smlouvy, dnešní krytí může být nižší.") + plati;
+            : "Částka každý rok klesá. Počítáme s částkou ze smlouvy, dnešní krytí může být nižší.") +
+          plati;
       }
     }
   });

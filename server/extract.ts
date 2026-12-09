@@ -38,6 +38,8 @@ Pravidla:
 - Tabulky vývoje klesající pojistné částky nejsou samostatná pojištění, ignoruj je.
 - Věk ber jen ze značek [Osoba ...] nebo z údaje "věk N let". Nikdy ho nepočítej z data dokumentu, nabídky nebo počátku pojištění.
 - Pojištění smrti jen následkem úrazu má typ "jine" a kryjeSmrt false; kryjeSmrt true patří jen pojištění smrti z jakékoli příčiny.
+- Stejně tak pojištění invalidity jen následkem úrazu má typ "jine" a invaliditaStupne []; typ "invalidita" a vyplněné invaliditaStupne patří jen pojištění invalidity z jakékoli příčiny (úraz i nemoc). Pojištění pracovní neschopnosti jen následkem úrazu má typ "jine".
+- jednotka je "mesicni" u pojištění, které se vyplácí jako měsíční renta nebo měsíční důchod (například renta při invaliditě nebo důchod pro pozůstalé); castka je pak částka za měsíc, nikdy ne součet za celou dobu výplaty. "denni" je u dávek za den, "jednorazove" u všeho ostatního.
 - U klesajícího pojištění uveď jako castka částku při sjednání. Když smlouva uvádí roční snížení nebo tabulku, ve které částka klesá každý rok o stejnou hodnotu, dej ji do rocniPokles; když klesá nerovnoměrně nebo to ze smlouvy nejde určit, dej null. U neklesajících pojištění je rocniPokles null.
 - pocatekPojisteni je datum počátku pojištění, ne datum podpisu ani datum vystavení dokumentu.
 - Když smlouva neuvádí datum konce pojištění, ale uvádí počátek a pojistné doby v letech, dopočítej konecPojisteni jako počátek plus nejdelší pojistná doba mínus jeden den. Jinak je konecPojisteni null.
@@ -45,7 +47,7 @@ Pravidla:
 - Když pojištění invalidity neuvádí stupně, dej invaliditaStupne [3].
 - doba je pojistná doba daného pojištění tak, jak ji smlouva uvádí: počet let ("27 let"), věk ("do 65 let") nebo datum konce ("do 31. 12. 2054"). Když ji smlouva u pojištění neuvádí, dej null.
 - Do zbyleOsobniUdaje zapiš každý osobní údaj fyzické osoby, který v textu zůstal čitelný: jméno (i poradce nebo zprostředkovatele), adresu bydliště, rodné číslo, datum narození, telefon, e-mail, číslo účtu nebo číslo smlouvy. Uveď jen typ a popisek nebo nadpis, u kterého údaj stojí. Samotný údaj ani jeho část nikdy neopisuj. Značky v hranatých závorkách, věk, pohlaví a údaje pojišťovny nebo jiných firem osobní údaje nejsou. Když nic nezbylo, vrať prázdné pole.
-- Tabulky modelového vývoje hodnoty pojištění po letech ignoruj. U pojištění se spořicí nebo investiční složkou je typProduktu "investicni" nebo "kapitalove".`;
+- Tabulky modelového vývoje hodnoty pojištění po letech ignoruj. - typProduktu: "rizikove", když smlouva netvoří žádnou spořicí hodnotu a při dožití se nic nevyplácí. "investicni", když se část pojistného investuje do fondů nebo podílových jednotek a částka při dožití závisí na jejich hodnotě. "kapitalove", když smlouva uvádí pevnou pojistnou částku pro případ dožití nebo garantované zhodnocení. Když to ze smlouvy nejde poznat, dej "nezname"; nikdy to neodhaduj podle názvu pojišťovny.`;
 
 export interface Rozpoznani {
   /** null, když model odmítl nebo nevrátil platnou strukturu. */

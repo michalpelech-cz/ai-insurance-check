@@ -178,3 +178,49 @@ describe("smrt", () => {
     expect(smrt().text).toContain("vdovský a sirotčí důchod");
   });
 });
+
+describe("měsíční renta", () => {
+  const sRentou = (uprava: Partial<(typeof DEMO_CONTRACT.osoby)[0]["pojisteni"][0]>) => ({
+    ...DEMO_CONTRACT,
+    osoby: DEMO_CONTRACT.osoby.map((o, i) =>
+      i === 0
+        ? {
+            ...o,
+            pojisteni: [
+              {
+                kod: null,
+                nazev: "Renta",
+                typ: "invalidita" as const,
+                castka: 10_000,
+                jednotka: "mesicni" as const,
+                klesajici: false,
+                rocniPokles: null,
+                kryjeSmrt: false,
+                invaliditaStupne: [3],
+                pojistneMesicne: null,
+                doba: null,
+                ...uprava,
+              },
+            ],
+          }
+        : o,
+    ),
+  });
+  const nalez = (c: typeof DEMO_CONTRACT, riziko: string) => {
+    const n = evaluate(c, DEMO_PROFILE).nalezy.find((x) => x.osoba === "Pojištěný 1" && x.riziko === riziko);
+    if (!n) throw new Error("Chybí nález");
+    return n;
+  };
+
+  it("rentu při invaliditě přepočítá na jednorázovou částku a řekne to", () => {
+    const n = nalez(sRentou({}), "Invalidita III. stupně");
+    const vek = DEMO_CONTRACT.osoby[0].vek ?? 40;
+    expect(n.ma).toBe(Math.round(kapitalizace(10_000, 65 - vek)));
+    expect(n.vyhrada).toContain("měsíční renta");
+  });
+
+  it("měsíční dávku při pracovní neschopnosti převede na denní", () => {
+    const n = nalez(sRentou({ typ: "pracovni_neschopnost", invaliditaStupne: [], castka: 15_000 }), "Pracovní neschopnost");
+    expect(n.ma).toBe(500);
+  });
+});

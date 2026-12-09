@@ -5,7 +5,7 @@ export const CoverageSchema = z.object({
   kod: z.string().nullable().describe("Kód pojištění ze smlouvy, např. ID2C; null když chybí"),
   nazev: z.string().describe("Název pojištění přesně podle smlouvy"),
   typ: z.enum(["smrt", "invalidita", "zavazna_onemocneni", "pracovni_neschopnost", "trvale_nasledky", "denni_odskodne", "hospitalizace", "jine"]),
-  castka: z.number().describe("Pojistná částka v Kč (u denních dávek částka za den)"),
+  castka: z.number().describe("Pojistná částka v Kč (u denních dávek částka za den, u měsíční renty částka za měsíc)"),
   jednotka: z.enum(["jednorazove", "denni", "mesicni"]),
   klesajici: z.boolean().describe("true, když pojistná částka v čase klesá"),
   rocniPokles: z.number().nullable().describe("O kolik Kč se pojistná částka každý rok sníží, když klesá rovnoměrně; jinak null"),
