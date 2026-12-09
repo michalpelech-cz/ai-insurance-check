@@ -87,7 +87,10 @@ describe("články", () => {
 
   it("sekce na homepage odkazuje na články jejich názvem", () => {
     const html = sekceNaHomepage(clanky);
-    for (const c of clanky) expect(html).toContain(`<a href="/pruvodce/${c.slug}">${c.h1}</a>`);
+    for (const c of clanky) expect(html).toContain(`<a href="/pruvodce/${c.slug}">${c.karta.nadpis}</a>`);
+    expect(clanky.map((c) => c.karta.stitek)).toEqual(["Kontrola", "Investiční", "Výpověď"]);
+    // Štítek neopakuje název kategorie, ten už je v nadpisu sekce.
+    expect(html).not.toContain(">Životní pojištění<");
     expect(html).not.toMatch(/Číst více/);
   });
 });

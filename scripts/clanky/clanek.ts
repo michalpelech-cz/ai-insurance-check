@@ -18,6 +18,8 @@ export interface Clanek {
   kategorie: string;
   /** Shrnutí „Ve zkratce“ po větách. */
   zkratka: string[];
+  /** Karta na homepage: krátký štítek, nadpis a jedna věta. */
+  karta: { stitek: string; nadpis: string; popisek: string };
   title: string;
   popis: string;
   h1: string;
@@ -126,6 +128,7 @@ export function nactiClanek(slug: string, zdroj: string): Clanek {
     slug,
     kategorie: pole(hlava, "Kategorie"),
     zkratka,
+    karta: { stitek: pole(hlava, "Štítek na kartě \\(HP\\)"), nadpis: pole(hlava, "Nadpis karty \\(HP\\)"), popisek: pole(hlava, "Popisek karty \\(HP\\)") },
     title: pole(hlava, "Title"),
     popis: pole(hlava, "Meta description"),
     h1: prvni.text,

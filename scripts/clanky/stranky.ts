@@ -377,9 +377,9 @@ export function sekceNaHomepage(clanky: Polozka[]): string {
               .slice(0, 3)
               .map(
                 (c) => `<article class="ga-item">
-              <span class="art-cat">${esc(c.kategorie)}</span>
-              <h3><a href="${adresaClanku(c.slug)}">${esc(c.h1)}</a></h3>
-              <p>${esc(c.popis)}</p>
+              <span class="art-cat">${esc(c.karta.stitek)}</span>
+              <h3><a href="${adresaClanku(c.slug)}">${esc(c.karta.nadpis)}</a></h3>
+              <p>${esc(c.karta.popisek)}</p>
             </article>`,
               )
               .join("\n            ")}
