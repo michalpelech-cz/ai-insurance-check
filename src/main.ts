@@ -1,5 +1,5 @@
 import { $ } from "./jadro/dom";
-import { type Udalost, zaznamenej } from "./jadro/mereni";
+import { novaKontrola, type Udalost, zaznamenej } from "./jadro/mereni";
 import { krokNahled } from "./jadro/nahled";
 import { redact } from "./jadro/redact";
 import { TYPY_UDAJU, type TypUdaje } from "./jadro/uniky";
@@ -231,6 +231,7 @@ async function nactiSoubor(file: File) {
       chyba.textContent = "";
       stav = { ...prazdny(), text: redact(text).text };
       chybaAnalyzy = null;
+      novaKontrola();
       jdi(2);
     };
     // Text, který se obrací na AI s vlastními pokyny, se ke čtení neposílá vůbec.

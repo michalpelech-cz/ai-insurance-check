@@ -20,7 +20,12 @@ export type Udalost = keyof typeof UDALOSTI;
 
 const odeslane = new Set<Udalost>();
 
-/** Započítá krok nejvýš jednou za načtení stránky. Měření nesmí kontrolu zdržet ani rozbít. */
+/** Nová smlouva je nová kontrola: její kroky se počítají znovu. Otevření úvodní stránky zůstává započítané jednou. */
+export function novaKontrola() {
+  for (const u of odeslane) if (u !== "uvod") odeslane.delete(u);
+}
+
+/** Započítá krok nejvýš jednou za kontrolu jedné smlouvy. Měření nesmí kontrolu zdržet ani rozbít. */
 export function zaznamenej(udalost: Udalost) {
   if (import.meta.env?.DEV || odeslane.has(udalost)) return;
   odeslane.add(udalost);
