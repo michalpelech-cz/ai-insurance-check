@@ -4937,7 +4937,7 @@
                           "fill": "$muted",
                           "textGrowth": "fixed-width",
                           "width": 600,
-                          "content": "Jména, adresy, kontakty, čísla účtů i číslo smlouvy jsme odstranili nebo nahradili zástupnými značkami. Z rodného čísla zůstal jen věk a pohlaví. Prohledejte text a ověřte, že v něm nic osobního nezůstalo.",
+                          "content": "Jména, adresy, kontakty, čísla účtů i číslo smlouvy jsme odstranili nebo nahradili zástupnými značkami. Z rodného čísla zůstal jen věk a pohlaví. Prohledejte text a ověřte, že v něm nic osobního nezůstalo. Cokoli dalšího můžete myší označit a skrýt.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
                           "fontSize": 16,
@@ -5231,6 +5231,83 @@
                               "icon": "download",
                               "library": "lucide",
                               "fill": "$ink"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EFHGG",
+                      "name": "Hide Tip",
+                      "width": "fill_container",
+                      "fill": "#EEF4FF",
+                      "stroke": "#D5E2FB",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        10,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ODFmN",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "text-select",
+                          "library": "lucide",
+                          "fill": "#2F5BD3"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Nl8Nt",
+                          "name": "Tip Title",
+                          "fill": "$ink",
+                          "content": "Chcete skrýt ještě něco dalšího?",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Y6MGO",
+                          "name": "Tip Text",
+                          "fill": "#3A4440",
+                          "content": "Označte ho myší (na mobilu podržte prst) a klikněte na „Skrýt označené“.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 13
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HHyFg",
+                          "name": "Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U3tOo",
+                          "name": "Dismiss",
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QmJio",
+                              "name": "Dismiss Label",
+                              "fill": "#2F5BD3",
+                              "content": "Rozumím",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Geist",
+                              "fontSize": 13,
+                              "fontWeight": "500"
                             }
                           ]
                         }
@@ -5969,7 +6046,7 @@
                               "id": "FUXja",
                               "name": "Popover Label",
                               "fill": "#FFFFFF",
-                              "content": "Skrýt údaj",
+                              "content": "Skrýt označené",
                               "fontFamily": "Geist",
                               "fontSize": 13,
                               "fontWeight": "600"
@@ -11802,7 +11879,8 @@
                                       "content": "Pojištěný 1",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 },
@@ -11843,7 +11921,8 @@
                                       "content": "Pojištěný 2",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 },
@@ -11884,7 +11963,8 @@
                                       "content": "Pojištěný 2",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 }
@@ -11959,7 +12039,8 @@
                                       "content": "podle našich pravidel",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 13
+                                      "fontSize": 13,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 },
@@ -12000,7 +12081,8 @@
                                       "content": "Pojištěný 1, 2, 3",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 },
@@ -12041,7 +12123,8 @@
                                       "content": "Pojištěný 2",
                                       "lineHeight": 1.45,
                                       "fontFamily": "Geist",
-                                      "fontSize": 12
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
                                     }
                                   ]
                                 }
@@ -12057,7 +12140,8 @@
                           "content": "Cenu případných změn určí pojišťovna.",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 12
+                          "fontSize": 12,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -15992,7 +16076,7 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  Horní lišta = práce s textem: hledání s počtem výskytů, rychlá kontrola, „Skrýt označené“ (neaktivní bez výběru; bez výběru krátká neutrální bublina „Nejdřív označte text“), stažení textu. Po označení textu plovoucí bublina „Skrýt údaj“. Skrytý údaj = značka SKRYTO s ikonou. Po skrytí pruh „Skryto. O jaký údaj šlo?“ se štítky – jeden klik odešle jen typ údaje, Přeskočit pruh zavře. Pod rámečkem odkaz „Nahlásit jiný problém“ → dialog s volbami (zakryto zbytečně, údaj nezakrytý, nečitelný text, chybí část, jiné), bez volného textu. Dolní pruh = jen ujištění a Odeslat. Viz frame „krok 2 · údaj skrytý“ a „Dialog – Nahlásit jiný problém“.",
+                  "content": "•  Horní lišta = práce s textem: hledání s počtem výskytů, rychlá kontrola, „Skrýt označené“ (neaktivní bez výběru; bez výběru krátká neutrální bublina „Nejdřív označte text“), stažení textu. Po označení textu plovoucí bublina „Skrýt označené“. Skrytý údaj = značka SKRYTO s ikonou. Po skrytí pruh „Skryto. O jaký údaj šlo?“ se štítky – jeden klik odešle jen typ údaje, Přeskočit pruh zavře. Pod rámečkem odkaz „Nahlásit jiný problém“ → dialog s volbami (zakryto zbytečně, údaj nezakrytý, nečitelný text, chybí část, jiné), bez volného textu. Dolní pruh = jen ujištění a Odeslat. Viz frame „krok 2 · údaj skrytý“ a „Dialog – Nahlásit jiný problém“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14,
@@ -16829,7 +16913,8 @@
                   "content": "•  Verdikt = nízký tmavě zelený pruh přes celou šířku: věta vlevo (26 px), tři kontrolky s počty vpravo. Výška podle obsahu, nikdy se nenatahuje podle Shrnutí.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16841,7 +16926,8 @@
                   "content": "•  Shrnutí = samostatná mátová karta pod verdiktem přes celou šířku, dva sloupce oddělené svislou linkou: „Pod minimem (n)“ (červená tečka) a „S malým užitkem (n) – podle našich pravidel“ (šedá tečka). Položka = text nálezu (14 px, 500) + pod ním šedě, koho se týká.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -16851,6 +16937,44 @@
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
                   "content": "•  Stejné připojištění u více osob = jeden řádek s výčtem osob („Pojištěný 1, 2, 3“). Při více než 3 položkách ve sloupci zobrazit 3 + „Zobrazit další (n)“. Prázdný sloupec se nezobrazuje, druhý se roztáhne. Pod sloupci „Cenu případných změn určí pojišťovna.“",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "FNhkd",
+                  "name": "Sub",
+                  "fill": "$accent",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "9. Krok 2: nápověda ke skrývání textu",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "gzJye",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Popis pod nadpisem končí větou „Cokoli dalšího můžete myší označit a skrýt.“",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "a67Zl3",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Mezi horní lištou a textem světle modrý pruh (#EEF4FF, spodní linka #D5E2FB): ikona text-select, tučně „Chcete skrýt ještě něco dalšího?“, text „Označte ho myší (na mobilu podržte prst) a klikněte na „Skrýt označené“.“, vpravo odkaz „Rozumím“. Zobrazí se při prvním otevření kroku 2; zmizí po „Rozumím“ nebo po prvním skrytí (pak ho nahradí pruh „Skryto. O jaký údaj šlo?“). Stav pamatovat jen v paměti stránky, ne v localStorage.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14
@@ -18053,7 +18177,7 @@
                           "fill": "$muted",
                           "textGrowth": "fixed-width",
                           "width": 600,
-                          "content": "Jména, adresy, kontakty, čísla účtů i číslo smlouvy jsme odstranili nebo nahradili zástupnými značkami. Z rodného čísla zůstal jen věk a pohlaví. Prohledejte text a ověřte, že v něm nic osobního nezůstalo.",
+                          "content": "Jména, adresy, kontakty, čísla účtů i číslo smlouvy jsme odstranili nebo nahradili zástupnými značkami. Z rodného čísla zůstal jen věk a pohlaví. Prohledejte text a ověřte, že v něm nic osobního nezůstalo. Cokoli dalšího můžete myší označit a skrýt.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
                           "fontSize": 16,
