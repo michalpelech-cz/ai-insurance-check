@@ -155,3 +155,18 @@ describe("ochrana před podvrženými pokyny", () => {
     expect(p.sekce[0].pojistnaUdalost).toBe("Plní se při invaliditě (čl. 5).");
   });
 });
+
+describe("ukázková smlouva", () => {
+  it("vypadá jako smlouva a po anonymizaci v ní nezůstanou smyšlené osobní údaje", async () => {
+    const { ukazkovyText, DEMO_CONTRACT } = await import("../src/zivotni/demo");
+    const { redact } = await import("../src/jadro/redact");
+    const { druhDokumentu } = await import("../src/zivotni/rozpoznani");
+    const text = ukazkovyText(new Date(2026, 11, 9));
+    expect(druhDokumentu(text)).toBe("smlouva");
+    const cisty = redact(text).text;
+    for (const udaj of ["Vzorov", "0101/1234", "example.com", "601 234 567", "Dlouhá 12"]) expect(cisty).not.toContain(udaj);
+    // Věk v textu sedí s ukázkovou smlouvou, kterou aplikace ukáže v dalším kroku.
+    expect(cisty).toContain(`věk ${DEMO_CONTRACT.osoby[0].vek} let`);
+    expect(cisty).toContain(DEMO_CONTRACT.pojistovna);
+  });
+});

@@ -53,7 +53,11 @@ let uklid: AbortController | null = null;
  * Krok 2: náhled anonymizovaného textu s hledáním a ručním skrytím údajů.
  * `text` je přesně to, co se po kliknutí odešle.
  */
-export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: string | null; zmena: (text: string) => void; odeslat: () => void }) {
+export function krokNahled(
+  kam: HTMLElement,
+  vychozi: string,
+  volby: { chyba: string | null; zmena: (text: string) => void; odeslat: () => void; ukazka?: boolean },
+) {
   let text = vychozi;
   let hledani: Hledani = { vzor: null, popis: "" };
   /** Úseky textu, které pojistka před odesláním označila k ruční kontrole. */
@@ -111,8 +115,8 @@ export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: st
           <button type="button" class="selection-popover" id="skryt-vyber" hidden>${ikona("eye-off", 14)}Skrýt označené</button>
         </div>
         <div class="viewer-footer">
-          <span class="footer-note">${ikona("lock")}<span>Odejde jen tento text. Originál smlouvy zůstane u vás.</span></span>
-          <button type="button" class="btn primary" id="odeslat">Odeslat AI ke čtení${ikona("arrow-right")}</button>
+          <span class="footer-note">${ikona("lock")}<span>${volby.ukazka ? "Ukázka se smyšlenými údaji. Do AI se neposílá." : "Odejde jen tento text. Originál smlouvy zůstane u vás."}</span></span>
+          <button type="button" class="btn primary" id="odeslat">${volby.ukazka ? "Pokračovat na přečtenou smlouvu" : "Odeslat AI ke čtení"}${ikona("arrow-right")}</button>
         </div>
       </div>
       <p class="report-row">${ikona("flag", 14)}<span>Odstranili jsme něco zbytečně, nebo je text nečitelný?</span>

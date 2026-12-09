@@ -267,3 +267,19 @@ test("při vyčerpaném limitu to řekne hned při nahrání a smlouvu dál nepu
   await expect(page.locator("#chyba-nahrani")).toContainText("přibližně za 42 min");
   await expect(page.locator("#landing")).toBeVisible();
 });
+
+test("ukázková smlouva projde všemi kroky a do AI ani do statistik nic nepošle", async ({ page }) => {
+  const odeslano = await nahradServer(page);
+  await page.goto("/");
+  await page.locator("#ukazka").click();
+  // Krok 2 ukáže, že smyšlené osobní údaje z ukázky zmizely.
+  await expect(page.locator("#dokument")).toContainText("Ukázková pojišťovna");
+  await expect(page.locator("#dokument")).not.toContainText("Vzorov");
+  await expect(page.locator("#dokument")).not.toContainText("example.com");
+  await expect(page.locator("#privacy-text")).toContainText("Ukázková smlouva");
+  await page.locator("#odeslat").click();
+  await page.locator("#pokracovat").click();
+  await page.locator("#vyhodnotit").click();
+  await expect(page.locator("#pdf")).toBeVisible();
+  expect(odeslano.filter((o) => ["/api/extract", "/api/statistika", "/api/limit"].includes(o.cesta))).toEqual([]);
+});

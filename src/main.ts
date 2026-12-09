@@ -3,7 +3,7 @@ import { novaKontrola, type Udalost, zaznamenej } from "./jadro/mereni";
 import { krokNahled } from "./jadro/nahled";
 import { redact } from "./jadro/redact";
 import { TYPY_UDAJU, type TypUdaje } from "./jadro/uniky";
-import { DEMO_CONTRACT, DEMO_PROFILE } from "./zivotni/demo";
+import { DEMO_CONTRACT, DEMO_PROFILE, ukazkovyText } from "./zivotni/demo";
 import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
 import { krokDotaznik } from "./zivotni/krok-dotaznik";
 import { krokSmlouva, neniCoHodnotit } from "./zivotni/krok-smlouva";
@@ -32,8 +32,20 @@ interface Stav {
   udaje: TypUdaje[];
   /** Souhrn se za jednu smlouvu posílá nejvýš jednou. */
   odeslano: boolean;
+  /** Ukázková smlouva se smyšlenými údaji: nic se neposílá do AI ani do statistik. */
+  ukazka: boolean;
 }
-const prazdny = (): Stav => ({ text: null, precteny: null, contract: null, profil: null, report: null, prispet: true, odeslano: false, udaje: [] });
+const prazdny = (): Stav => ({
+  text: null,
+  precteny: null,
+  contract: null,
+  profil: null,
+  report: null,
+  prispet: true,
+  odeslano: false,
+  udaje: [],
+  ukazka: false,
+});
 
 let stav = prazdny();
 let krok = 1;
@@ -60,6 +72,14 @@ const SOUKROMI: Record<number, string> = {
   3: "Anonymní text jsme poslali AI ke čtení. Samotná smlouva zůstává jen v tomto okně a po zavření se smaže.",
   4: "Odpovědi se do AI neposílají. Do statistik jde jen hrubý anonymní souhrn, který můžete vypnout.",
   5: "Výsledek neukládáme. Než okno zavřete, stáhněte si ho jako PDF.",
+};
+
+/** Ukázková smlouva se neposílá do AI ani do statistik; řádek o soukromí to musí říkat pravdivě. */
+const SOUKROMI_UKAZKY: Record<number, string> = {
+  2: "Ukázková smlouva se smyšlenými údaji. Do AI se neposílá.",
+  3: "Ukázka: do AI jsme nic neposlali, přečtení smlouvy je připravené předem.",
+  4: "Ukázka: odpovědi jsou předvyplněné a můžete je změnit. Do AI ani do statistik se neposílají.",
+  5: "Ukázkový výsledek pro smyšlenou domácnost. Výsledek neukládáme.",
 };
 
 /** Nejvyšší krok, na který má uživatel podle stavu nárok. */
@@ -109,7 +129,7 @@ function vykresli() {
     $("stepper").after(kratky);
   }
   kratky.textContent = `Krok ${zobrazeny} z 5 · ${KROKY[zobrazeny - 1][0]}`;
-  $("privacy-text").textContent = SOUKROMI[zobrazeny];
+  $("privacy-text").textContent = (stav.ukazka ? SOUKROMI_UKAZKY : SOUKROMI)[zobrazeny];
 
   const kam = $("krok");
   if (analyzuje) {
@@ -123,6 +143,7 @@ function vykresli() {
       chyba: chybaAnalyzy,
       zmena: (text) => (stav.text = text),
       odeslat: analyzuj,
+      ukazka: stav.ukazka,
     });
   } else if (krok === 3) {
     krokSmlouva(kam, stav.contract!, stav.udaje, () => jdi(4), smaz);
@@ -131,7 +152,7 @@ function vykresli() {
       stav.profil = profil;
       stav.prispet = prispet;
       stav.report = evaluate(stav.contract!, profil);
-      if (prispet && !stav.odeslano) {
+      if (prispet && !stav.odeslano && !stav.ukazka) {
         stav.odeslano = true;
         // Bez čekání a bez hlášky: statistiky nesmí kontrolu zdržet ani rozbít.
         fetch("/api/statistika", {
@@ -146,7 +167,8 @@ function vykresli() {
     krokVysledek(kam, stav.contract!, stav.report!, smaz);
   }
   const udalost = ({ 2: "nahrani", 3: "prehled", 4: "dotaznik", 5: "vysledek" } as Record<number, Udalost>)[krok];
-  if (!analyzuje && udalost) zaznamenej(udalost);
+  // Ukázka se do průchodu kroky nepočítá, aby nezkreslila čísla o skutečných smlouvách.
+  if (!analyzuje && udalost && !stav.ukazka) zaznamenej(udalost);
   window.scrollTo(0, 0);
   kam.focus({ preventScroll: true });
 }
@@ -155,6 +177,13 @@ function vykresli() {
 async function analyzuj() {
   // Návrat o krok zpět a nové odeslání beze změny textu: přečtená smlouva (i s opravami) zůstává.
   if (stav.contract && stav.precteny === stav.text) return jdi(3);
+  if (stav.ukazka) {
+    // Ukázka se nikam neposílá: přečtená smlouva i odpovědi jsou připravené předem.
+    stav.contract = structuredClone(DEMO_CONTRACT);
+    stav.profil = structuredClone(DEMO_PROFILE);
+    stav.precteny = stav.text;
+    return jdi(3);
+  }
   analyzuje = true;
   chybaAnalyzy = null;
   zaznamenej("odeslani");
@@ -311,18 +340,21 @@ function nahrani() {
     if (file) void nactiSoubor(file);
   });
 
-  if (import.meta.env.DEV) {
-    const demo = Object.assign(document.createElement("button"), {
-      type: "button",
-      className: "dz-demo",
-      textContent: "Vyzkoušet na ukázkové smlouvě (jen při vývoji)",
-    });
-    demo.addEventListener("click", () => {
-      stav = { ...prazdny(), text: "[ukázková smlouva]", contract: structuredClone(DEMO_CONTRACT), profil: structuredClone(DEMO_PROFILE) };
-      jdi(3);
-    });
-    $("chyba-nahrani").before(demo);
-  }
+  const demo = Object.assign(document.createElement("button"), {
+    type: "button",
+    className: "dz-demo",
+    id: "ukazka",
+    textContent: "Nemáte smlouvu po ruce? Vyzkoušejte to na ukázkové",
+  });
+  demo.addEventListener("click", () => {
+    $("chyba-nahrani").textContent = "";
+    stav = { ...prazdny(), text: redact(ukazkovyText()).text, ukazka: true };
+    chybaAnalyzy = null;
+    novaKontrola();
+    zaznamenej("ukazka");
+    jdi(2);
+  });
+  $("chyba-nahrani").before(demo);
 }
 
 // ---------- Odchod ze stránky ----------
