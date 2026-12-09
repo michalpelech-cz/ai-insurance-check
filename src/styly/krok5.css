@@ -361,10 +361,20 @@
 .method ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(3, auto);
+  grid-template-rows: repeat(var(--radku, 3), auto);
   grid-auto-flow: column;
   column-gap: 48px;
   padding: 4px 4px 12px 30px;
+}
+.method-src {
+  padding: 0 4px 16px 30px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.method-src a,
+.table-note a {
+  color: var(--accent);
+  text-decoration: underline;
 }
 .method li {
   position: relative;

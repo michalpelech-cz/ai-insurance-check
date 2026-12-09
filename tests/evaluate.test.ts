@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_CONTRACT, DEMO_PROFILE } from "../src/zivotni/demo";
-import { evaluate, invalidniDuchod, kapitalizace } from "../src/zivotni/evaluate";
+import { evaluate, hrubaMzda, invalidniDuchod, kapitalizace, nemocenskeDen, sirotciDuchod, vdovskyDuchod } from "../src/zivotni/evaluate";
 import { nactiSmlouvu } from "../src/zivotni/schema";
 
 const najdi = (osoba: string, riziko: string, profile = DEMO_PROFILE) => {
@@ -112,5 +112,69 @@ describe("nactiSmlouvu", () => {
     delete stara.pocatekPojisteni;
     for (const o of stara.osoby) for (const c of o.pojisteni) delete c.rocniPokles;
     expect(nactiSmlouvu(stara)).toEqual(DEMO_CONTRACT);
+  });
+});
+
+describe("státní dávky podle zveřejněných parametrů", () => {
+  const zamestnanec = (prijem: number) => ({ prijem, status: "zamestnanec" as const, nemocenske: false, vymerovaciZaklad: null });
+
+  it("dopočítá hrubou mzdu z čisté", () => {
+    // 50 000 hrubého: pojistné 5 800, daň 7 500 − sleva 2 570 → čistého 39 270.
+    expect(Math.round(hrubaMzda(39_270))).toBe(50_000);
+    // U nízké mzdy sleva pokryje celou daň.
+    expect(Math.round(hrubaMzda(8_840))).toBe(10_000);
+    // Nad trojnásobkem průměrné mzdy platí sazba 23 %.
+    expect(hrubaMzda(110_395 + 6_540)).toBeCloseTo(156_901, -1);
+  });
+
+  it("nemocenské odpovídá příkladu ČSSZ: denní základ 300 Kč dá 162 Kč denně", () => {
+    expect(nemocenskeDen(9_125)).toBe(162);
+    expect(nemocenskeDen(9_000)).toBe(161);
+  });
+
+  it("nemocenské redukuje denní základ nad první hranicí", () => {
+    // 60 000 Kč měsíčně: denní základ 1 972,60 → 1 633 × 0,9 + 339,60 × 0,6 = 1 673,46 → 1 674 → 60 % = 1 004,4.
+    expect(nemocenskeDen(60_000)).toBe(1005);
+  });
+
+  it("invalidní důchod má zaručenou nejnižší procentní výměru", () => {
+    const a = zamestnanec(0);
+    expect(invalidniDuchod(a, 3)).toBe(9_800);
+    expect(invalidniDuchod(a, 2)).toBe(7_350);
+    expect(invalidniDuchod(a, 1)).toBe(6_533);
+  });
+
+  it("pozůstalostní důchody jsou 50 % a 40 % procentní výměry plus základní výměra", () => {
+    const a = zamestnanec(39_270);
+    const procentni = invalidniDuchod(a, 3) - 4_900;
+    expect(vdovskyDuchod(a)).toBe(Math.round(procentni * 0.5 + 4_900));
+    expect(sirotciDuchod(a)).toBe(Math.round(procentni * 0.4 + 4_900));
+  });
+});
+
+describe("smrt", () => {
+  const bezDeti = { ...DEMO_PROFILE, vekNejmladsihoDitete: null };
+  const smlouvaBezDeti = { ...DEMO_CONTRACT, osoby: DEMO_CONTRACT.osoby.filter((o) => o.role === "dospely") };
+  const smrt = (c = DEMO_CONTRACT, p = DEMO_PROFILE) => {
+    const n = evaluate(c, p).nalezy.find((x) => x.osoba === "Pojištěný 1" && x.riziko === "Smrt");
+    if (!n) throw new Error("Chybí nález");
+    return n;
+  };
+
+  it("optimum vychází z trojnásobku ročního příjmu a není pod minimem", () => {
+    const n = smrt();
+    expect(n.optimum).toBeGreaterThanOrEqual(n.minimum);
+    expect(n.optimum).toBeGreaterThanOrEqual(Math.round((36 * DEMO_PROFILE.dospeli[0].prijem) / 100_000) * 100_000);
+    expect(n.text).toContain("Ministerstvo financí");
+  });
+
+  it("bez dětí počítá vdovský důchod jen jeden rok", () => {
+    const n = smrt(smlouvaBezDeti, bezDeti);
+    expect(n.text).toContain("jen rok");
+    expect(n.text).not.toContain("sirotčí");
+  });
+
+  it("s dětmi uvádí vdovský i sirotčí důchod", () => {
+    expect(smrt().text).toContain("vdovský a sirotčí důchod");
   });
 });

@@ -126,6 +126,9 @@
     display: block;
     padding-left: 26px;
   }
+  .method-src {
+    padding-left: 26px;
+  }
   .glossary div {
     flex-direction: column;
     gap: 6px;

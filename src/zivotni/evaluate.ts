@@ -68,16 +68,28 @@ function redukovanyZaklad(ovz: number): number {
   return pasmo1 + pasmo2;
 }
 
+/** Hrubá měsíční mzda, které odpovídá daná čistá: pojistné zaměstnance, daň a základní sleva na poplatníka, bez dalších slev. */
+export function hrubaMzda(cista: number): number {
+  const p = PARAMS;
+  const poPojistnem = 1 - p.pojistneZamestnance;
+  // U nízkých mezd sleva pokryje celou daň a z hrubé se strhne jen pojistné.
+  const bezDane = cista / poPojistnem;
+  if (bezDane * p.dan <= p.slevaNaPoplatnika) return Math.max(0, bezDane);
+  const cistaNaHranici = p.hraniceVyssiDane * (poPojistnem - p.dan) + p.slevaNaPoplatnika;
+  if (cista <= cistaNaHranici) return (cista - p.slevaNaPoplatnika) / (poPojistnem - p.dan);
+  return p.hraniceVyssiDane + (cista - cistaNaHranici) / (poPojistnem - p.danVyssi);
+}
+
 /** Odhad osobního vyměřovacího základu z údajů v dotazníku. */
 export function odhadVymerovacihoZakladu(a: AdultProfile): number {
   if (a.status === "osvc") return a.vymerovaciZaklad ?? a.prijem * 0.5;
-  return a.prijem / 0.76; // hrubá mzda z čisté, orientačně
+  return hrubaMzda(a.prijem);
 }
 
 /** Procentní výměra invalidního důchodu III. stupně (bez základní výměry). */
 function procentniVymera3(a: AdultProfile): number {
   const roky = PARAMS.duchodovyVek - PARAMS.zacatekPojisteni;
-  return redukovanyZaklad(odhadVymerovacihoZakladu(a)) * PARAMS.procentoZaRok * roky;
+  return Math.max(PARAMS.minimalniProcentniVymera, redukovanyZaklad(odhadVymerovacihoZakladu(a)) * PARAMS.procentoZaRok * roky);
 }
 
 export function invalidniDuchod(a: AdultProfile, stupen: 1 | 2 | 3): number {
@@ -85,11 +97,26 @@ export function invalidniDuchod(a: AdultProfile, stupen: 1 | 2 | 3): number {
   return Math.round(procentniVymera3(a) / delitel + PARAMS.zakladniVymera);
 }
 
-export function pozustalostniDuchody(zemrely: AdultProfile, maDeti: boolean): number {
-  const pv = procentniVymera3(zemrely);
-  const vdovsky = pv * PARAMS.vdovskyPodil + PARAMS.zakladniVymera;
-  const sirotci = maDeti ? pv * PARAMS.sirotciPodil + PARAMS.zakladniVymera : 0;
-  return Math.round(vdovsky + sirotci);
+/** Vdovský nebo vdovecký důchod; náleží jen manželům a registrovaným partnerům. */
+export function vdovskyDuchod(zemrely: AdultProfile): number {
+  return Math.round(procentniVymera3(zemrely) * PARAMS.vdovskyPodil + PARAMS.zakladniVymera);
+}
+
+/** Sirotčí důchod jednoho dítěte. */
+export function sirotciDuchod(zemrely: AdultProfile): number {
+  return Math.round(procentniVymera3(zemrely) * PARAMS.sirotciPodil + PARAMS.zakladniVymera);
+}
+
+/** Denní nemocenské od 15. dne z měsíčního vyměřovacího základu. */
+export function nemocenskeDen(mesicniZaklad: number): number {
+  const denni = (mesicniZaklad * 12) / 365;
+  let redukovany = 0;
+  let od = 0;
+  PARAMS.nemocenskeHranice.forEach((hranice, i) => {
+    redukovany += Math.max(0, Math.min(denni, hranice) - od) * PARAMS.nemocenskeZapocet[i];
+    od = hranice;
+  });
+  return Math.ceil(Math.ceil(redukovany) * PARAMS.nemocenskeSazba);
 }
 
 function stav(ma: number, minimum: number, optimum: number): Stav {
@@ -141,20 +168,28 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     // Smrt
     {
       const ma = soucet(osoba, (c) => c.kryjeSmrt);
-      const duchody = dospeli.length > 1 || maDeti ? pozustalostniDuchody(a, maDeti) : 0;
       const pozustali = dospeli.length > 1 || maDeti;
+      const vdovsky = dospeli.length > 1 ? vdovskyDuchod(a) : 0;
+      const sirotci = maDeti ? sirotciDuchod(a) : 0;
+      // Vdovský důchod trvá rok; déle jen při péči o nezaopatřené dítě. Bez dětí ho proto počítáme jen v prvním roce.
+      const trvale = maDeti ? vdovsky + sirotci : 0;
       const vydajePo = vydajeBezSplatek * 0.8;
       const letPodpory = profile.vekNejmladsihoDitete !== null ? Math.max(3, 20 - profile.vekNejmladsihoDitete) : 3;
-      const rodinaVyjde = ostatniPrijem + duchody >= vydajePo + profile.splatky;
-      const minimum = !pozustali ? 0 : rodinaVyjde ? 0 : zaokrouhli(profile.dluhy + kapitalizace(vydajePo - ostatniPrijem - duchody, letPodpory));
-      const optimum = pozustali ? zaokrouhli((rodinaVyjde ? 0 : profile.dluhy) + 24 * a.prijem) : 0;
+      const rodinaVyjde = ostatniPrijem + trvale >= vydajePo + profile.splatky;
+      const mezera = Math.max(0, vydajePo - ostatniPrijem - trvale);
+      const prvniRok = maDeti ? 0 : 12 * Math.min(mezera, vdovsky);
+      const minimum = !pozustali || rodinaVyjde ? 0 : zaokrouhli(profile.dluhy + kapitalizace(mezera, letPodpory) - prvniRok);
+      const optimum = pozustali ? Math.max(minimum, zaokrouhli(PARAMS.smrtRocnichPrijmu * 12 * a.prijem)) : 0;
+      const odStatu = maDeti
+        ? `Pozůstalí by od státu dostávali odhadem ${kc(vdovsky + sirotci)} měsíčně${vdovsky ? " (vdovský a sirotčí důchod)" : " (sirotčí důchod)"}.`
+        : `Vdovský nebo vdovecký důchod, odhadem ${kc(vdovsky)} měsíčně, stát bez nezaopatřených dětí zpravidla vyplácí jen rok.`;
       pridej(
         "Smrt",
         ma,
         minimum,
         optimum,
         pozustali
-          ? `Pozůstalí by od státu dostávali odhadem ${kc(duchody)} měsíčně. Minimum pokrývá doplacení dluhů a chybějící příjem rodiny, optimum přidává dva roční příjmy.`
+          ? `${odStatu} Minimum pokrývá doplacení dluhů a chybějící příjem rodiny. Optimum vychází z trojnásobku ročního příjmu, který pro případ smrti uvádí Ministerstvo financí.`
           : "Podle vašich odpovědí na příjmu této osoby nikdo nezávisí, pojištění smrti proto nehodnotíme jako nutné.",
       );
     }
@@ -210,7 +245,8 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     // Pracovní neschopnost
     if (a.status === "zamestnanec" || a.status === "osvc") {
       const ma = soucet(osoba, (c) => c.typ === "pracovni_neschopnost" && c.jednotka === "denni");
-      const odStatuDen = a.status === "zamestnanec" ? (a.prijem * PARAMS.nemocenskaZamestnanecPodil) / 30 : a.nemocenske ? PARAMS.nemocenskaOsvcMinimumDen : 0;
+      const odStatuDen =
+        a.status === "zamestnanec" ? nemocenskeDen(hrubaMzda(a.prijem)) : a.nemocenske ? nemocenskeDen(PARAMS.nemocenskeOsvcMinimalniZaklad) : 0;
       const optimum = Math.max(0, Math.round((a.prijem / 30 - odStatuDen) / 50) * 50);
       const nutne = Math.max(0, (profile.vydaje - ostatniPrijem) / 30 - odStatuDen);
       const minimum = mesiceRezerv >= 12 ? 0 : Math.round(nutne / 50) * 50;
@@ -219,9 +255,13 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
         ma,
         minimum,
         optimum,
-        `Od státu by při nemoci přišlo odhadem ${kc(odStatuDen * 30)} měsíčně. Úspory pokryjí zhruba ${Math.floor(mesiceRezerv)} měsíců výdajů${
-          mesiceRezerv >= 12 ? ", proto toto pojištění není nezbytné" : ""
-        }.`,
+        `${
+          a.status === "osvc" && !a.nemocenske
+            ? "Bez dobrovolného nemocenského pojištění od státu při nemoci nepřijde nic."
+            : `Od státu by od 15. dne nemoci přišlo odhadem ${kc(odStatuDen * 30)} měsíčně${
+                a.status === "osvc" ? `, počítáme s nejnižším základem ${kc(PARAMS.nemocenskeOsvcMinimalniZaklad)}` : ""
+              }.`
+        } Úspory pokryjí zhruba ${Math.floor(mesiceRezerv)} měsíců výdajů${mesiceRezerv >= 12 ? ", proto toto pojištění není nezbytné" : ""}.`,
         "Kč/den",
       );
     }
@@ -285,9 +325,12 @@ export function evaluate(contract: Contract, profile: Profile, dnes: Date = new 
     uspory,
     varovani: [...new Set(varovani)],
     predpoklady: [
-      `Státní dávky jsou odhad podle parametrů pro rok ${PARAMS.rok}. Přesný podklad je informativní osobní list důchodového pojištění od ČSSZ.`,
+      `Státní dávky jsou odhad podle parametrů pro rok ${PARAMS.rok}. Hrubou mzdu dopočítáváme z čisté bez slev na děti a předpokládáme pojištění od ${PARAMS.zacatekPojisteni} let bez přerušení. Přesný podklad je informativní osobní list důchodového pojištění od ČSSZ.`,
+      `Počítáme s důchodovým věkem ${PARAMS.duchodovyVek} let. Lidem narozeným po roce 1965 ho zákon postupně zvyšuje, nejvýše na 67 let.`,
+      "Vdovský a vdovecký důchod náleží jen manželům a registrovaným partnerům. Po prvním roce ho stát vyplácí jen při péči o nezaopatřené dítě a v několika dalších případech. Sirotčí důchod počítáme pro jedno dítě.",
       `Dlouhodobý výpadek příjmu přepočítáváme na jednorázovou částku s reálným výnosem ${PARAMS.realnyVynos * 100} % ročně.`,
       "Při invaliditě II. a III. stupně nepočítáme s žádným vlastním výdělkem, při I. stupni s polovičním.",
+      "Minimum a optimum jsou naše orientační pravidla, žádný předpis je nestanoví. Jen optimum pro případ smrti vychází z částky, kterou uvádí Ministerstvo financí.",
       "Stav jednotlivých rizik vychází jen z výše a struktury krytí. Výluky z pojistných podmínek uvádíme zvlášť a do stavu se nepromítají.",
       "Připojištění invalidity, které kryje víc stupňů, započítáváme do všech z nich.",
     ],

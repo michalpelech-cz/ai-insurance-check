@@ -14,8 +14,9 @@ const TRIDA = { ok: "ok", hrana: "edge", nedostatecne: "bad", info: "" };
 /** Rozbalovací řádek s předpoklady výpočtu; výchozí stav je zavřený. */
 const jakJsmePocitali = (polozky: string[]) =>
   `<details class="method">
-    <summary>${ikona("chevron-down", 16, "closed")}${ikona("chevron-up", 16, "opened")}<b>Jak jsme počítali</b><span class="teaser">státní dávky, přepočet výpadku příjmu, invalidita, výluky</span></summary>
-    <ul>${polozky.map((p) => `<li>${t(p)}</li>`).join("")}</ul>
+    <summary>${ikona("chevron-down", 16, "closed")}${ikona("chevron-up", 16, "opened")}<b>Jak jsme počítali</b><span class="teaser">státní dávky, naše pravidla, přepočet výpadku příjmu, zdroje</span></summary>
+    <ul style="--radku: ${Math.ceil(polozky.length / 2)}">${polozky.map((p) => `<li>${t(p)}</li>`).join("")}</ul>
+    <p class="method-src">Odkud čísla bereme a která pravidla jsou naše: <a href="/zdroje.html" target="_blank" rel="noopener">Zdroje a metodika</a></p>
   </details>`;
 
 function nalezHtml(n: Finding): string {

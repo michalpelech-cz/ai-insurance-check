@@ -52,6 +52,9 @@ test("úvodní stránka nenačítá nic od třetích stran", async ({ page }) =>
   await expect(page.locator("#vybrat")).toBeVisible();
   await page.goto("/soukromi.html");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soukromí a podmínky");
+  await page.goto("/zdroje.html");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zdroje a metodika");
+  await expect(page.locator('main a[href^="https://www.cssz.gov.cz/"]').first()).toBeVisible();
   expect(cizi).toEqual([]);
 });
 

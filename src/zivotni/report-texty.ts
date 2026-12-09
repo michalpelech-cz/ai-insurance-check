@@ -20,4 +20,3 @@ export function popisNalezu(n: Finding) {
 export const UPOZORNENI_NADPIS = "Nejde o finanční poradenství ani doporučení";
 export const UPOZORNENI =
   "Hodnocení vychází jen z údajů ve smlouvě a z vašich odpovědí a nezná všechny podmínky pojištění. Ukazuje, kde krytí podle našich pravidel nestačí, ne co máte udělat. Než na smlouvě cokoli změníte, proberte to s finančním poradcem nebo pojišťovnou. Stávající smlouvu nerušte dřív, než máte sjednanou novou.";
-("Orientační hodnocení, ne finanční poradenství ani doporučení ke konkrétní smlouvě. Vychází jen z údajů ve smlouvě a z vašich odpovědí a nezná váš zdravotní stav, další smlouvy ani přesné znění pojistných podmínek. Uvedené ceny jsou odhad. Než smlouvu změníte nebo zrušíte, poraďte se s odborníkem a starou smlouvu nerušte, dokud není nová přijatá.");
