@@ -9,6 +9,9 @@
 - **Kategorie:** Životní pojištění
 - **Sekce:** Průvodce
 - **Doporučená URL:** /pruvodce/kontrola-zivotniho-pojisteni
+- **Štítek na kartě (HP):** Kontrola
+- **Nadpis karty (HP):** Jak zkontrolovat životní pojištění
+- **Popisek karty (HP):** Krok za krokem: 7 bodů pro rizika, pojistné částky, invaliditu a výluky.
 
 ## Osnova (H2/H3)
 

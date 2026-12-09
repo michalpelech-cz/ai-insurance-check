@@ -9,6 +9,9 @@
 - **Kategorie:** Životní pojištění
 - **Sekce:** Průvodce
 - **Doporučená URL:** /pruvodce/vypoved-zivotniho-pojisteni
+- **Štítek na kartě (HP):** Výpověď
+- **Nadpis karty (HP):** Výpověď životního pojištění: co zkontrolovat
+- **Popisek karty (HP):** Lhůty podle občanského zákoníku, odkupné a proč nerušit starou smlouvu, dokud vás nepřijmou do nové.
 
 ## Osnova (H2/H3)
 

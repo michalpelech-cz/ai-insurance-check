@@ -9,6 +9,9 @@
 - **Kategorie:** Životní pojištění
 - **Sekce:** Průvodce
 - **Doporučená URL:** /pruvodce/investicni-zivotni-pojisteni
+- **Štítek na kartě (HP):** Investiční
+- **Nadpis karty (HP):** Investiční životní pojištění: jak funguje
+- **Popisek karty (HP):** Jak se platba dělí na rizika, poplatky a investice, jak se ptát na odkupné a na co upozorňuje ČNB.
 
 ## Osnova (H2/H3)
 
