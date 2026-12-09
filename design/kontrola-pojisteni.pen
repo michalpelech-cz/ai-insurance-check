@@ -3784,7 +3784,8 @@
                           "content": "Co si ohlídat, než smlouvu ukončíte, aby vám nezůstala mezera v krytí.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 15
+                          "fontSize": 15,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -3841,7 +3842,8 @@
                           "content": "Jak spočítat potřebnou částku a kolik z výpadku příjmu doplatí stát.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 15
+                          "fontSize": 15,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -3898,7 +3900,8 @@
                           "content": "Kdy klesající částka sedí k hypotéce a kdy je lepší částka stálá.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 15
+                          "fontSize": 15,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -5529,7 +5532,8 @@
                           "content": "Označte ho myší (na mobilu podržte prst) a klikněte na „Skrýt označené“.",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "frame",
@@ -17212,7 +17216,8 @@
                   "content": "•  Popis pod nadpisem končí větou „Cokoli dalšího můžete myší označit a skrýt.“",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -17224,7 +17229,8 @@
                   "content": "•  Mezi horní lištou a textem světle modrý pruh (#EEF4FF, spodní linka #D5E2FB): ikona text-select, tučně „Chcete skrýt ještě něco dalšího?“, text „Označte ho myší (na mobilu podržte prst) a klikněte na „Skrýt označené“.“, vpravo odkaz „Rozumím“. Zobrazí se při prvním otevření kroku 2; zmizí po „Rozumím“ nebo po prvním skrytí (pak ho nahradí pruh „Skryto. O jaký údaj šlo?“). Stav pamatovat jen v paměti stránky, ne v localStorage.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -17249,7 +17255,8 @@
                   "content": "•  Výpis /pruvodce: H1, perex, filtr kategorií (štítky), hlavní článek s výňatkem a boxem „Z článku“, pak řádky článků (kategorie + datum + doba čtení | nadpis + perex | šipka). Po 2. řádku tmavý CTA pruh „Stačí vám vaše životní pojištění?“ → kontrola. Dole „Další články“. Viz frame „Průvodce – výpis“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -17261,7 +17268,8 @@
                   "content": "•  Detail /pruvodce/[slug]: drobečková navigace, H1, autor + datum + doba čtení. Text max. 700 px, perex, box „Ve zkratce“, H2 sekce, příkladová tabulka, mátové CTA uprostřed textu, FAQ k článku, disclaimer „obecná informace, ne poradenství“. Vpravo sidebar: obsah článku (aktivní sekce zvýrazněná) a sticky tmavá CTA karta. Pod článkem „Další články“, závěrečná výzva a patička. Viz frame „Průvodce – článek“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -17273,7 +17281,8 @@
                   "content": "•  SEO: statické HTML, JSON-LD Article (autor, datum, dateModified), BreadcrumbList a FAQPage; kanonická URL; meta description = perex; OG obrázek článku. V navigaci odkaz „Průvodce“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
-                  "fontSize": 14
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "text",
@@ -20942,7 +20951,8 @@
               "content": "Nahrajte smlouvu a za pár minut uvidíte,\nkde vaše krytí nestačí.",
               "lineHeight": 1.35,
               "fontFamily": "Geist",
-              "fontSize": 34
+              "fontSize": 34,
+              "fontWeight": "normal"
             },
             {
               "type": "frame",
@@ -21014,7 +21024,8 @@
                           "content": "do minima chybí 70 000 Kč",
                           "lineHeight": 1.25,
                           "fontFamily": "Geist",
-                          "fontSize": 26
+                          "fontSize": 26,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -21098,7 +21109,8 @@
                           "content": "nad minimem, pod optimem",
                           "lineHeight": 1.25,
                           "fontFamily": "Geist",
-                          "fontSize": 26
+                          "fontSize": 26,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -21182,7 +21194,8 @@
                           "content": "nad optimem",
                           "lineHeight": 1.25,
                           "fontFamily": "Geist",
-                          "fontSize": 26
+                          "fontSize": 26,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -21264,7 +21277,8 @@
                       "content": "Osobní údaje se odstraní\nve vašem prohlížeči",
                       "lineHeight": 1.3,
                       "fontFamily": "Geist",
-                      "fontSize": 28
+                      "fontSize": 28,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -21431,7 +21445,8 @@
                   "content": "Srozumitelně o tom, jak pojištění funguje, kolik krytí potřebujete a na co se ve smlouvě dívat.",
                   "lineHeight": 1.5,
                   "fontFamily": "Geist",
-                  "fontSize": 18
+                  "fontSize": 18,
+                  "fontWeight": "normal"
                 },
                 {
                   "type": "frame",
@@ -21693,7 +21708,8 @@
                               "content": "·  8 min čtení  ·  4. 12. 2026",
                               "lineHeight": 1.45,
                               "fontFamily": "Geist",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -21721,7 +21737,8 @@
                           "content": "Invalidita je nejčastější důvod, proč domácnost dlouhodobě přijde o příjem. Ukážeme, jak spočítat potřebnou částku, kolik doplatí stát a proč nestačí pojistit jen III. stupeň.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 17
+                          "fontSize": 17,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "frame",
@@ -21842,7 +21859,8 @@
                           "content": "2. 12. 2026  ·  5 min",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -21878,7 +21896,8 @@
                           "content": "Klesající částka sedí k hypotéce. U invalidity a nemocí obvykle chcete částku stálou.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 16
+                          "fontSize": 16,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -21936,7 +21955,8 @@
                           "content": "28. 11. 2026  ·  7 min",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -21972,7 +21992,8 @@
                           "content": "Banka hlídá splacení úvěru. Domácnost ale potřebuje víc než jen doplatit hypotéku.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 16
+                          "fontSize": 16,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -22046,7 +22067,8 @@
                               "content": "Nahrajte smlouvu a za pár minut uvidíte, kde krytí nestačí. Osobní údaje se odstraní ve vašem prohlížeči.",
                               "lineHeight": 1.45,
                               "fontFamily": "Geist",
-                              "fontSize": 15
+                              "fontSize": 15,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -22132,7 +22154,8 @@
                           "content": "25. 11. 2026  ·  6 min",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -22168,7 +22191,8 @@
                           "content": "Léčba a rekonvalescence trvají měsíce. Jak počítat částku, která domácnost podrží.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 16
+                          "fontSize": 16,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -22226,7 +22250,8 @@
                           "content": "20. 11. 2026  ·  4 min",
                           "lineHeight": 1.45,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -22262,7 +22287,8 @@
                           "content": "Karenční doba, tabulky plnění a proč se vyplatí znát podmínky dřív, než se něco stane.",
                           "lineHeight": 1.55,
                           "fontFamily": "Geist",
-                          "fontSize": 16
+                          "fontSize": 16,
+                          "fontWeight": "normal"
                         }
                       ]
                     },
@@ -22646,7 +22672,8 @@
                       "content": "Průvodce",
                       "lineHeight": 1.6,
                       "fontFamily": "Geist",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "icon",
@@ -22741,7 +22768,8 @@
                           "content": "4. 12. 2026  ·  8 min čtení",
                           "lineHeight": 1.3,
                           "fontFamily": "Geist",
-                          "fontSize": 13
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         }
                       ]
                     }
@@ -22790,7 +22818,8 @@
                       "content": "Invalidita je nejčastější důvod, proč domácnost dlouhodobě přijde o příjem. Přitom právě ji mají lidé ve smlouvě často pojištěnou nejslaběji.",
                       "lineHeight": 1.55,
                       "fontFamily": "Geist",
-                      "fontSize": 21
+                      "fontSize": 21,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "frame",
@@ -22854,7 +22883,8 @@
                               "content": "Stát při invaliditě vyplácí důchod, ten ale obvykle pokryje jen část příjmu.",
                               "lineHeight": 1.6,
                               "fontFamily": "Geist",
-                              "fontSize": 16
+                              "fontSize": 16,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -22893,7 +22923,8 @@
                               "content": "Pojistná částka by měla dorovnat rozdíl mezi výdaji domácnosti a dávkou od státu.",
                               "lineHeight": 1.6,
                               "fontFamily": "Geist",
-                              "fontSize": 16
+                              "fontSize": 16,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -22932,7 +22963,8 @@
                               "content": "Invalidita I. a II. stupně je častější než III. stupeň, proto ji má smysl mít ve smlouvě.",
                               "lineHeight": 1.6,
                               "fontFamily": "Geist",
-                              "fontSize": 16
+                              "fontSize": 16,
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -22969,7 +23001,8 @@
                       "content": "Invalidní důchod závisí na tom, kolik jste vydělávali a jak dlouho jste odváděli pojistné. U průměrného příjmu pokryje zhruba třetinu až polovinu toho, na co je domácnost zvyklá. Přesný odhad najdete v informativním osobním listu důchodového pojištění od ČSSZ.",
                       "lineHeight": 1.7,
                       "fontFamily": "Geist",
-                      "fontSize": 18
+                      "fontSize": 18,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "frame",
@@ -23002,7 +23035,8 @@
                       "content": "Základem je rozdíl mezi měsíčními výdaji domácnosti a dávkou od státu. Ten se násobí počtem let, po které by výpadek trval, typicky do důchodového věku. Od výsledku můžete odečíst úspory.",
                       "lineHeight": 1.7,
                       "fontFamily": "Geist",
-                      "fontSize": 18
+                      "fontSize": 18,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "frame",
@@ -23066,7 +23100,8 @@
                               "content": "Výdaje domácnosti",
                               "lineHeight": 1.4,
                               "fontFamily": "Geist",
-                              "fontSize": 15
+                              "fontSize": 15,
+                              "fontWeight": "normal"
                             },
                             {
                               "type": "text",
@@ -23104,7 +23139,8 @@
                               "content": "Invalidní důchod (odhad)",
                               "lineHeight": 1.4,
                               "fontFamily": "Geist",
-                              "fontSize": 15
+                              "fontSize": 15,
+                              "fontWeight": "normal"
                             },
                             {
                               "type": "text",
@@ -23254,7 +23290,8 @@
                               "content": "Nahrajte smlouvu a spočítáme to za vás. Anonymně, za pár minut.",
                               "lineHeight": 1.45,
                               "fontFamily": "Geist",
-                              "fontSize": 15
+                              "fontSize": 15,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -23317,7 +23354,8 @@
                       "content": "Mnoho starších smluv plní až při invaliditě III. stupně, tedy při poklesu pracovní schopnosti o 70 % a více. Nižší stupně jsou ale častější a i při nich příjem výrazně klesne.",
                       "lineHeight": 1.7,
                       "fontFamily": "Geist",
-                      "fontSize": 18
+                      "fontSize": 18,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "frame",
@@ -23410,7 +23448,8 @@
                               "content": "Invalidita vzniká z jakékoli příčiny: nemoci i úrazu. Většina invalidit je ve skutečnosti způsobena nemocí.",
                               "lineHeight": 1.6,
                               "fontFamily": "Geist",
-                              "fontSize": 16
+                              "fontSize": 16,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -23528,7 +23567,8 @@
                       "content": "Článek je obecná informace, ne finanční poradenství ani doporučení. Změny ve smlouvě proberte s finančním poradcem nebo pojišťovnou.",
                       "lineHeight": 1.5,
                       "fontFamily": "Geist",
-                      "fontSize": 13
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -23621,7 +23661,8 @@
                               "content": "Jak spočítat potřebnou částku",
                               "lineHeight": 1.4,
                               "fontFamily": "Geist",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -23651,7 +23692,8 @@
                               "content": "Proč nestačí pojistit jen III. stupeň",
                               "lineHeight": 1.4,
                               "fontFamily": "Geist",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -23681,7 +23723,8 @@
                               "content": "Časté otázky",
                               "lineHeight": 1.4,
                               "fontFamily": "Geist",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -23750,7 +23793,8 @@
                           "content": "Nahrajte smlouvu a za pár minut uvidíte, kde krytí nestačí.",
                           "lineHeight": 1.5,
                           "fontFamily": "Geist",
-                          "fontSize": 14
+                          "fontSize": 14,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "frame",
@@ -23802,7 +23846,8 @@
                               "content": "Osobní údaje se odstraní ve vašem prohlížeči",
                               "lineHeight": 1.4,
                               "fontFamily": "Geist",
-                              "fontSize": 12
+                              "fontSize": 12,
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -23890,7 +23935,8 @@
                       "content": "6 min",
                       "lineHeight": 1.3,
                       "fontFamily": "Geist",
-                      "fontSize": 13
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "icon",
@@ -23955,7 +24001,8 @@
                       "content": "5 min",
                       "lineHeight": 1.3,
                       "fontFamily": "Geist",
-                      "fontSize": 13
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "icon",
@@ -24020,7 +24067,8 @@
                       "content": "7 min",
                       "lineHeight": 1.3,
                       "fontFamily": "Geist",
-                      "fontSize": 13
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "icon",
@@ -24301,6 +24349,723 @@
                       "fontWeight": "normal"
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "iBmvW",
+          "x": 12912,
+          "y": -320,
+          "name": "OG článek – šablona",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "$brand",
+          "layout": "vertical",
+          "padding": [
+            56,
+            72
+          ],
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "Q0zeX",
+              "layoutPosition": "absolute",
+              "x": 780,
+              "y": -300,
+              "name": "Glow",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 1,
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#C8F06E1F",
+                    "position": 0
+                  },
+                  {
+                    "color": "#C8F06E00",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 720,
+              "height": 720
+            },
+            {
+              "type": "frame",
+              "id": "F9rmlY",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J1JXnE",
+                  "name": "Logo",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "p7bwAh",
+                      "name": "Mark",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#C8F06E2E",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "V2vzP",
+                          "name": "Light",
+                          "fill": "$lime",
+                          "width": 16,
+                          "height": 16,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#C8F06EB3",
+                            "blur": 10
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WEiSw",
+                      "name": "Wordmark",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kV5XZ",
+                          "name": "Fin",
+                          "fill": "$lime",
+                          "content": "fin",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Geist",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "a28kD",
+                          "name": "Rest",
+                          "fill": "#FFFFFF",
+                          "content": "kontrolka",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Geist",
+                          "fontSize": 28,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "i1cyF",
+                  "name": "Section Label",
+                  "fill": "$onBrand",
+                  "content": "Průvodce životním pojištěním",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "azjJ0",
+              "name": "Spacer",
+              "width": 1,
+              "height": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "vX2Vv",
+              "name": "Title Block",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "y9I5Vs",
+                  "name": "Tag",
+                  "fill": "$lime",
+                  "cornerRadius": 99,
+                  "padding": [
+                    8,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c5cJuj",
+                      "name": "Tag Label",
+                      "fill": "$brand",
+                      "content": "Výpověď",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Geist",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "F1O55E",
+                  "name": "Title",
+                  "fill": "#FFFFFF",
+                  "textGrowth": "fixed-width",
+                  "width": 1000,
+                  "content": "Výpověď životního pojištění: co zkontrolovat",
+                  "lineHeight": 1.08,
+                  "fontFamily": "Geist",
+                  "fontSize": 62,
+                  "fontWeight": "600",
+                  "letterSpacing": -2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r60n0",
+              "name": "Gap",
+              "width": 1,
+              "height": 36
+            },
+            {
+              "type": "frame",
+              "id": "J16id9",
+              "name": "Bottom Bar",
+              "width": "fill_container",
+              "stroke": "$brandLine",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JLEY2",
+                  "name": "Slogan",
+                  "fill": "$onBrand",
+                  "content": "Posviťte si na své finance",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20
+                },
+                {
+                  "type": "text",
+                  "id": "B2baqA",
+                  "name": "URL",
+                  "fill": "$lime",
+                  "content": "finkontrolka.cz",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jtP9x",
+          "x": 12912,
+          "y": 430,
+          "name": "OG článek – test 67 znaků",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "$brand",
+          "layout": "vertical",
+          "padding": [
+            56,
+            72
+          ],
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "tLGgC",
+              "layoutPosition": "absolute",
+              "x": 780,
+              "y": -300,
+              "name": "Glow",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 1,
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#C8F06E1F",
+                    "position": 0
+                  },
+                  {
+                    "color": "#C8F06E00",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 720,
+              "height": 720
+            },
+            {
+              "type": "frame",
+              "id": "Nvu75",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J8Wj6H",
+                  "name": "Logo",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "KV7CF",
+                      "name": "Mark",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#C8F06E2E",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "S376Hk",
+                          "name": "Light",
+                          "fill": "$lime",
+                          "width": 16,
+                          "height": 16,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#C8F06EB3",
+                            "blur": 10
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KqqnF",
+                      "name": "Wordmark",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ECeuc",
+                          "name": "Fin",
+                          "fill": "$lime",
+                          "content": "fin",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Geist",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "j6ccrF",
+                          "name": "Rest",
+                          "fill": "#FFFFFF",
+                          "content": "kontrolka",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Geist",
+                          "fontSize": 28,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "KlaI1",
+                  "name": "Section Label",
+                  "fill": "$onBrand",
+                  "content": "Průvodce životním pojištěním",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vda6Q",
+              "name": "Spacer",
+              "width": 1,
+              "height": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "UQyt8",
+              "name": "Title Block",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fyQcV",
+                  "name": "Tag",
+                  "fill": "$lime",
+                  "cornerRadius": 99,
+                  "padding": [
+                    8,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G5iBy",
+                      "name": "Tag Label",
+                      "fill": "$brand",
+                      "content": "Kontrola",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Geist",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "cBDF1",
+                  "name": "Title",
+                  "fill": "#FFFFFF",
+                  "textGrowth": "fixed-width",
+                  "width": 1000,
+                  "content": "Jak vysoká má být pojistná částka u invalidity a kolik doplatí stát",
+                  "lineHeight": 1.08,
+                  "fontFamily": "Geist",
+                  "fontSize": 62,
+                  "fontWeight": "600",
+                  "letterSpacing": -2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "L0dH7j",
+              "name": "Gap",
+              "width": 1,
+              "height": 36
+            },
+            {
+              "type": "frame",
+              "id": "iubZa",
+              "name": "Bottom Bar",
+              "width": "fill_container",
+              "stroke": "$brandLine",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "IdKP4",
+                  "name": "Slogan",
+                  "fill": "$onBrand",
+                  "content": "Posviťte si na své finance",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20
+                },
+                {
+                  "type": "text",
+                  "id": "uooV9",
+                  "name": "URL",
+                  "fill": "$lime",
+                  "content": "finkontrolka.cz",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "v8ZzlW",
+          "x": 12912,
+          "y": 1180,
+          "name": "OG článek – test 3 řádky",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "$brand",
+          "layout": "vertical",
+          "padding": [
+            56,
+            72
+          ],
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "m0fPHK",
+              "layoutPosition": "absolute",
+              "x": 780,
+              "y": -300,
+              "name": "Glow",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 1,
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#C8F06E1F",
+                    "position": 0
+                  },
+                  {
+                    "color": "#C8F06E00",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 720,
+              "height": 720
+            },
+            {
+              "type": "frame",
+              "id": "B6cILB",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CA4bG",
+                  "name": "Logo",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "kRFFv",
+                      "name": "Mark",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#C8F06E2E",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "U0LSG",
+                          "name": "Light",
+                          "fill": "$lime",
+                          "width": 16,
+                          "height": 16,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#C8F06EB3",
+                            "blur": 10
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Q1uxCW",
+                      "name": "Wordmark",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "vrtRT",
+                          "name": "Fin",
+                          "fill": "$lime",
+                          "content": "fin",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Geist",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "SAkY0",
+                          "name": "Rest",
+                          "fill": "#FFFFFF",
+                          "content": "kontrolka",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Geist",
+                          "fontSize": 28,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "C0b30",
+                  "name": "Section Label",
+                  "fill": "$onBrand",
+                  "content": "Průvodce životním pojištěním",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gDFcW",
+              "name": "Spacer",
+              "width": 1,
+              "height": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "fDLad",
+              "name": "Title Block",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Uzxxn",
+                  "name": "Tag",
+                  "fill": "$lime",
+                  "cornerRadius": 99,
+                  "padding": [
+                    8,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pmXAI",
+                      "name": "Tag Label",
+                      "fill": "$brand",
+                      "content": "Investiční",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Geist",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "mfGjR",
+                  "name": "Title",
+                  "fill": "#FFFFFF",
+                  "textGrowth": "fixed-width",
+                  "width": 1000,
+                  "content": "Investiční životní pojištění: kolik z pojistného jde na krytí rizik",
+                  "lineHeight": 1.08,
+                  "fontFamily": "Geist",
+                  "fontSize": 62,
+                  "fontWeight": "600",
+                  "letterSpacing": -2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "elMI2",
+              "name": "Gap",
+              "width": 1,
+              "height": 36
+            },
+            {
+              "type": "frame",
+              "id": "jIKPH",
+              "name": "Bottom Bar",
+              "width": "fill_container",
+              "stroke": "$brandLine",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KItBR",
+                  "name": "Slogan",
+                  "fill": "$onBrand",
+                  "content": "Posviťte si na své finance",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20
+                },
+                {
+                  "type": "text",
+                  "id": "Og0gR",
+                  "name": "URL",
+                  "fill": "$lime",
+                  "content": "finkontrolka.cz",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "600"
                 }
               ]
             }
