@@ -18,3 +18,17 @@ Pozn.: Články jsou finální verze z 9. 12. Upozornění na krátkou pojistnou
   - Kategorie **Životní pojištění** zatím jen jako štítek nebo v drobečkové navigaci (Průvodce › Životní pojištění). Samostatnou stránku kategorie ani kategorii v URL nedělat, dokud nebude zhruba 5 a víc článků nebo nepřibude druhý produkt.
   - Na homepage malý blok se třemi kartami článků pod nástrojem (za ukázkou výsledku, před FAQ nebo za ním), aby nástroj nesjel níž.
   - Jako text odkazu použít skutečný název článku, ne „Číst více“.
+
+### Blok článků na hlavní straně
+
+- **Nadpis bloku (h2):** „Průvodce životním pojištěním“.
+- **Odkaz pod kartami:** „Celý průvodce“ → `/pruvodce`.
+- **Umístění:** pod nástrojem a ukázkou výsledku, před FAQ nebo za ním. Nástroj nesmí kvůli bloku sjet níž.
+- **Obsah:** 3 karty se skutečnými články. Žádné zástupné karty na články, které ještě neexistují.
+- **Štítek na kartě:** hodnota z řádku `Štítek na kartě (HP)` v metadatech článku (Kontrola / Investiční / Výpověď). Je to jen text, ne odkaz, a nevede na žádné stránky štítků.
+- **Nadpis karty (h3):** hodnota z řádku `Nadpis karty (HP)`. Nadpis je zároveň odkaz na článek, případně je odkazem celá karta a textem odkazu je nadpis.
+- **Popisek karty:** hodnota z řádku `Popisek karty (HP)`, jedna věta do zhruba 110 znaků.
+- Na kartách neopakovat „Životní pojištění“ jako štítek, protože nadpis bloku ho už obsahuje.
+- Kategorie **Životní pojištění** zůstává v datech a v drobečkové navigaci (Průvodce › Životní pojištění › článek).
+- Až přibude další produkt, přejmenují se jen nadpisy (bloku, sekce). URL se nemění.
+- **Vnitřní odkazy v článcích:** odkazy mezi články zatím vedou na staré adresy (`/kontrola-zivotniho-pojisteni`, `/investicni-zivotni-pojisteni`, `/vypoved-zivotniho-pojisteni`). Při nasazení je potřeba přepnout na `/pruvodce/<slug>`.
