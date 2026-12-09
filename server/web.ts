@@ -55,6 +55,13 @@ export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
     res.writeHead(400, { "content-type": "text/plain; charset=utf-8" }).end("Neplatná adresa.");
     return;
   }
+  // Adresa s lomítkem na konci patří stránce bez něj; jedna stránka má mít jednu adresu.
+  const bezLomitka = rel.replace(/\/+$/, "");
+  if (rel.length > 1 && rel.endsWith("/") && /^\/[\w/-]+$/.test(bezLomitka) && (bezLomitka === "/kontrola" || existsSync(join(KOREN, `${bezLomitka}.html`)))) {
+    const dotaz = cesta.includes("?") ? cesta.slice(cesta.indexOf("?")) : "";
+    res.writeHead(301, { location: bezLomitka + dotaz, "cache-control": "no-cache" }).end();
+    return;
+  }
   // Kroky kontroly jsou jedna stránka; adresu /kontrola obslouží index.html.
   if (rel === "/" || rel === "/kontrola") rel = "/index.html";
   // Články a jejich výpis mají adresy bez přípony.

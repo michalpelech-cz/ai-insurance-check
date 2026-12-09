@@ -59,6 +59,9 @@ describe("články", () => {
       const data = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)![1]);
       const typy = data["@graph"].map((x: { "@type": string }) => x["@type"]);
       expect(typy).toEqual(["Article", "BreadcrumbList", "FAQPage"]);
+      // Drobečky ve schématu i na stránce: Průvodce › kategorie › článek.
+      expect(data["@graph"][1].itemListElement.map((x: { name: string }) => x.name)).toEqual(["Finkontrolka", "Průvodce", c.kategorie, c.h1]);
+      expect(/<nav class="art-crumbs".*?<\/nav>/s.exec(html)![0].replace(/<[^>]+>/g, "|")).toMatch(new RegExp(`Průvodce\\|+${c.kategorie}\\|+`));
       const faq = data["@graph"][2].mainEntity;
       expect(faq).toHaveLength(c.otazky.length);
       // Strukturovaná data odpovídají viditelným otázkám.

@@ -296,7 +296,7 @@ test("průvodce: z homepage na článek, výpis, detail a zpět ke kontrole", as
   await expect(page).toHaveURL(/\/pruvodce\/kontrola-zivotniho-pojisteni$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Jak zkontrolovat životní pojištění");
   await expect(page.locator(".art-key li")).toHaveCount(4);
-  await page.locator(".art-crumbs a").click();
+  await page.locator(".art-crumbs a").first().click();
   await expect(page).toHaveURL(/\/pruvodce$/);
   await page.locator(".art-row", { hasText: "Výpověď životního pojištění" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Výpověď životního pojištění");

@@ -191,6 +191,17 @@ describe("web", () => {
     expect((await fetch(`${adresa}/.well-known/security.txt`)).status).toBe(200);
   });
 
+  it("adresu s lomítkem na konci přesměruje trvale na verzi bez něj", async () => {
+    for (const cesta of ["/pruvodce", "/pruvodce/vypoved-zivotniho-pojisteni", "/kontrola"]) {
+      const r = await fetch(`${adresa}${cesta}/?a=1`, { redirect: "manual" });
+      expect(r.status, cesta).toBe(301);
+      expect(r.headers.get("location")).toBe(`${cesta}?a=1`);
+    }
+    // Neznámá adresa se nepřesměrovává nikam, ani mimo web.
+    expect((await fetch(`${adresa}/neexistuje/`, { redirect: "manual" })).status).toBe(404);
+    expect((await fetch(`${adresa}//example.com/`, { redirect: "manual" })).status).toBe(404);
+  });
+
   it("na neexistující adrese vrátí stránku 404 s odkazy, ne holý text", async () => {
     const r = await fetch(`${adresa}/tohle-tu-neni`);
     expect(r.status).toBe(404);

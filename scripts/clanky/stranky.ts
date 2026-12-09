@@ -184,6 +184,8 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
       drobecky([
         ["Finkontrolka", "/"],
         ["Průvodce", "/pruvodce"],
+        // Kategorie nemá vlastní stránku, vede na výpis.
+        [c.kategorie, "/pruvodce"],
         [c.h1, adresa],
       ]),
       ...(c.otazky.length
@@ -215,7 +217,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
     <main>
       <article>
         <header class="art-head wrap">
-          <nav class="art-crumbs" aria-label="Drobečková navigace"><a href="/pruvodce">Průvodce</a><i data-i="chevron-right" data-s="14"></i><span>${esc(c.kategorie)}</span></nav>
+          <nav class="art-crumbs" aria-label="Drobečková navigace"><a href="/pruvodce">Průvodce</a><i data-i="chevron-right" data-s="14"></i><a class="art-crumb-cat" href="/pruvodce">${esc(c.kategorie)}</a><i data-i="chevron-right" data-s="14"></i><span aria-current="page">${esc(c.h1)}</span></nav>
           <h1>${radek(c.h1)}</h1>
           <div class="art-meta">
             <span class="art-avatar" aria-hidden="true">${esc(AUTOR.inicialy)}</span>

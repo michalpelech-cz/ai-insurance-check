@@ -222,6 +222,7 @@
 }
 .art-crumbs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   font-size: 14px;
@@ -231,9 +232,12 @@
 .art-crumbs a:hover {
   color: var(--ink);
 }
-.art-crumbs span {
+.art-crumbs .art-crumb-cat {
   font-weight: 500;
   color: var(--accent);
+}
+.art-crumbs svg {
+  flex: none;
 }
 .art-head h1 {
   max-width: 900px;
