@@ -3661,6 +3661,253 @@
             },
             {
               "type": "frame",
+              "id": "uIBXZ",
+              "name": "Guide Articles",
+              "width": "fill_container",
+              "fill": "$surface",
+              "layout": "vertical",
+              "gap": 40,
+              "padding": [
+                112,
+                160
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Ep12k",
+                  "name": "Section Head",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nY0ta",
+                      "name": "Title",
+                      "fill": "$ink",
+                      "content": "Průvodce životním pojištěním",
+                      "lineHeight": 1.1,
+                      "fontFamily": "Geist",
+                      "fontSize": 40,
+                      "fontWeight": "600",
+                      "letterSpacing": -1.1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "L72E8",
+                      "name": "All Link",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "AjiY7",
+                          "name": "Link Label",
+                          "fill": "$accent",
+                          "content": "Celý průvodce",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "sUOTF",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$accent"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nsGxD",
+                  "name": "Article Columns",
+                  "width": "fill_container",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "FSo6m",
+                      "name": "Article",
+                      "width": "fill_container",
+                      "stroke": "$ink",
+                      "strokeWidth": {
+                        "top": 2
+                      },
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        24,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "TGns7",
+                          "name": "Category",
+                          "fill": "$accent",
+                          "content": "Výpověď",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "JiKkx",
+                          "name": "Article Link",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Výpověď životního pojištění: co zkontrolovat",
+                          "lineHeight": 1.25,
+                          "fontFamily": "Geist",
+                          "fontSize": 22,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.4
+                        },
+                        {
+                          "type": "text",
+                          "id": "cnsHA",
+                          "name": "Article Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Co si ohlídat, než smlouvu ukončíte, aby vám nezůstala mezera v krytí.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "Geist",
+                          "fontSize": 15
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "H7Wgm",
+                      "name": "Article",
+                      "width": "fill_container",
+                      "stroke": "$ink",
+                      "strokeWidth": {
+                        "top": 2
+                      },
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        24,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aeT9K",
+                          "name": "Category",
+                          "fill": "$accent",
+                          "content": "Invalidita",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "k0oIPX",
+                          "name": "Article Link",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Jak vysoká má být pojistná částka u invalidity",
+                          "lineHeight": 1.25,
+                          "fontFamily": "Geist",
+                          "fontSize": 22,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.4
+                        },
+                        {
+                          "type": "text",
+                          "id": "ovM4e",
+                          "name": "Article Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Jak spočítat potřebnou částku a kolik z výpadku příjmu doplatí stát.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "Geist",
+                          "fontSize": 15
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f0DjZi",
+                      "name": "Article",
+                      "width": "fill_container",
+                      "stroke": "$ink",
+                      "strokeWidth": {
+                        "top": 2
+                      },
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        24,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "q5XOGY",
+                          "name": "Category",
+                          "fill": "$accent",
+                          "content": "Základy",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Geist",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yAeFL",
+                          "name": "Article Link",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Klesající, nebo pevná pojistná částka? Kdy která dává smysl",
+                          "lineHeight": 1.25,
+                          "fontFamily": "Geist",
+                          "fontSize": 22,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.4
+                        },
+                        {
+                          "type": "text",
+                          "id": "F0xgnd",
+                          "name": "Article Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Kdy klesající částka sedí k hypotéce a kdy je lepší částka stálá.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "Geist",
+                          "fontSize": 15
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
               "id": "hBqlL",
               "name": "FAQ",
               "width": "fill_container",
@@ -16986,7 +17233,7 @@
                   "fill": "$accent",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "10. Články (výpis a detail)",
+                  "content": "10. Průvodce (výpis a detail)",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14,
@@ -16999,7 +17246,7 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  Výpis /clanky: H1, perex, filtr kategorií (štítky), hlavní článek s výňatkem a boxem „Z článku“, pak řádky článků (kategorie + datum + doba čtení | nadpis + perex | šipka). Po 2. řádku tmavý CTA pruh „Stačí vám vaše životní pojištění?“ → kontrola. Dole „Další články“. Viz frame „Články – výpis“.",
+                  "content": "•  Výpis /pruvodce: H1, perex, filtr kategorií (štítky), hlavní článek s výňatkem a boxem „Z článku“, pak řádky článků (kategorie + datum + doba čtení | nadpis + perex | šipka). Po 2. řádku tmavý CTA pruh „Stačí vám vaše životní pojištění?“ → kontrola. Dole „Další články“. Viz frame „Průvodce – výpis“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14
@@ -17011,7 +17258,7 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  Detail /clanky/[slug]: drobečková navigace, H1, autor + datum + doba čtení. Text max. 700 px, perex, box „Ve zkratce“, H2 sekce, příkladová tabulka, mátové CTA uprostřed textu, FAQ k článku, disclaimer „obecná informace, ne poradenství“. Vpravo sidebar: obsah článku (aktivní sekce zvýrazněná) a sticky tmavá CTA karta. Pod článkem „Další články“, závěrečná výzva a patička. Viz frame „Článek – detail“.",
+                  "content": "•  Detail /pruvodce/[slug]: drobečková navigace, H1, autor + datum + doba čtení. Text max. 700 px, perex, box „Ve zkratce“, H2 sekce, příkladová tabulka, mátové CTA uprostřed textu, FAQ k článku, disclaimer „obecná informace, ne poradenství“. Vpravo sidebar: obsah článku (aktivní sekce zvýrazněná) a sticky tmavá CTA karta. Pod článkem „Další články“, závěrečná výzva a patička. Viz frame „Průvodce – článek“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14
@@ -17023,10 +17270,23 @@
                   "fill": "#2F3834",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "•  SEO: statické HTML, JSON-LD Article (autor, datum, dateModified), BreadcrumbList a FAQPage; kanonická URL; meta description = perex; OG obrázek článku. V navigaci odkaz „Články“.",
+                  "content": "•  SEO: statické HTML, JSON-LD Article (autor, datum, dateModified), BreadcrumbList a FAQPage; kanonická URL; meta description = perex; OG obrázek článku. V navigaci odkaz „Průvodce“.",
                   "lineHeight": 1.55,
                   "fontFamily": "Geist",
                   "fontSize": 14
+                },
+                {
+                  "type": "text",
+                  "id": "Tn6SW",
+                  "name": "Item",
+                  "fill": "#2F3834",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "•  Homepage: nová sekce „Průvodce životním pojištěním“ mezi Slovníčkem a FAQ. Tři sloupce s horní linkou: kategorie, název článku (je to odkaz, text odkazu = skutečný název článku, ne „Číst více“) a jedna věta o obsahu. Vpravo u nadpisu odkaz „Celý průvodce“ na /pruvodce. Články vybírat ručně (nejdůležitější), ne automaticky nejnovější.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 }
               ]
             }
@@ -17651,7 +17911,7 @@
           "type": "frame",
           "id": "Skc6r",
           "x": 2640,
-          "y": 1114,
+          "y": 1236,
           "name": "Kontrola – Soustředěný režim (krok 2 · údaj skrytý)",
           "clip": true,
           "width": 1440,
@@ -19702,7 +19962,7 @@
           "type": "frame",
           "id": "OtWln",
           "x": 2640,
-          "y": 2337,
+          "y": 2484,
           "name": "Dialog – Nahlásit jiný problém",
           "width": 480,
           "fill": "$surface",
@@ -21027,8 +21287,8 @@
           "type": "frame",
           "id": "R4vLxW",
           "x": 1000,
-          "y": 6500,
-          "name": "Články – výpis",
+          "y": 7100,
+          "name": "Průvodce – výpis",
           "clip": true,
           "width": 1440,
           "fill": "$bg",
@@ -21154,7 +21414,7 @@
                   "id": "U5LCO2",
                   "name": "H1",
                   "fill": "$ink",
-                  "content": "Články o životním pojištění",
+                  "content": "Průvodce životním pojištěním",
                   "lineHeight": 1.05,
                   "fontFamily": "Geist",
                   "fontSize": 56,
@@ -22250,8 +22510,8 @@
           "type": "frame",
           "id": "sf0hj",
           "x": 2640,
-          "y": 6500,
-          "name": "Článek – detail",
+          "y": 7100,
+          "name": "Průvodce – článek",
           "clip": true,
           "width": 1440,
           "fill": "$surface",
@@ -22383,7 +22643,7 @@
                       "id": "A68yF",
                       "name": "Crumb",
                       "fill": "$muted",
-                      "content": "Články",
+                      "content": "Průvodce",
                       "lineHeight": 1.6,
                       "fontFamily": "Geist",
                       "fontSize": 14

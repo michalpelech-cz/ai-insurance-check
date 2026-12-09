@@ -34,15 +34,15 @@ AI. Funkci proto skoro nikdo nepoužije.
 
 ---
 
-# Články: výpis a detail (9. 12. 2026)
+# Průvodce: výpis a detail (9. 12. 2026)
 
-Návrh: frame `Články – výpis` a `Článek – detail` (pod homepage na plátně).
+Návrh: frame `Průvodce – výpis` a `Průvodce – článek` (pod homepage na plátně).
 Hlavička, patička a závěrečná výzva jsou stejné jako na homepage, v navigaci
-je odkaz „Články“.
+je odkaz „Průvodce“.
 
-## Výpis `/clanky`
+## Výpis `/pruvodce`
 
-- H1 „Články o životním pojištění“, perex (max. 640 px).
+- H1 „Průvodce životním pojištěním“, perex (max. 640 px).
 - Filtr kategorií jako štítky: Vše, Základy, Invalidita, Závažná onemocnění,
   Hypotéka, Rodina, Úrazy. Aktivní je tmavý.
 - Hlavní článek: kategorie, doba čtení, datum, velký nadpis, výňatek, odkaz
@@ -55,9 +55,9 @@ je odkaz „Články“.
   s tlačítkem „Zkontrolovat smlouvu“, které vede na kontrolu.
 - Dole tlačítko „Další články“ (stránkování).
 
-## Detail `/clanky/[slug]`
+## Detail `/pruvodce/[slug]`
 
-- Drobečková navigace (Články › kategorie), H1 (max. 900 px), autor
+- Drobečková navigace (Průvodce › kategorie), H1 (max. 900 px), autor
   s iniciálami, datum a doba čtení.
 - Dva sloupce:
   - text (cca 700 px),
@@ -88,3 +88,20 @@ je odkaz „Články“.
 - Články přidat do sitemap.xml.
 - Texty článků jsou obecné vysvětlení, ne doporučení. Platí pravidlo
   formulací bez pokynů.
+
+## Homepage: sekce „Průvodce životním pojištěním“
+
+- Umístění: mezi Slovníčkem a Častými otázkami.
+- Nadpis H2 „Průvodce životním pojištěním“, vpravo odkaz „Celý průvodce →“
+  na `/pruvodce`.
+- Tři sloupce s horní linkou (2 px, barva textu), bez karet a stínů:
+  - kategorie (14 px, zelená),
+  - **název článku jako odkaz** (22 px, 600). Text odkazu je skutečný název
+    článku, nikdy „Číst více“,
+  - jedna věta, co se čtenář dozví (15 px, šedá).
+- Celý sloupec je klikací, ale odkazem v HTML je jen název (`<a>` kolem
+  nadpisu, rozšíření klikací plochy přes CSS).
+- Články vybírat ručně (nejdůležitější), ne automaticky nejnovější.
+  V návrhu: „Výpověď životního pojištění: co zkontrolovat“, „Jak vysoká má
+  být pojistná částka u invalidity“, „Klesající, nebo pevná pojistná
+  částka? Kdy která dává smysl“.

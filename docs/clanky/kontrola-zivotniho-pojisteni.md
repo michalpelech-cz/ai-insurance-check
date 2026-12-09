@@ -6,6 +6,9 @@
 - **Title:** Jak zkontrolovat životní pojištění v 7 bodech | Finkontrolka (60 znaků)
 - **Meta description:** Jak zkontrolovat životní pojištění krok za krokem: 7 bodů pro rizika, pojistné částky, invaliditu a výluky. Orientační kontrola zdarma. (135 znaků)
 - **H1:** Jak zkontrolovat životní pojištění: stačí vám smlouva, kterou máte?
+- **Kategorie:** Životní pojištění
+- **Sekce:** Průvodce
+- **Doporučená URL:** /pruvodce/kontrola-zivotniho-pojisteni
 
 ## Osnova (H2/H3)
 
@@ -29,6 +32,10 @@
 # Jak zkontrolovat životní pojištění: stačí vám smlouva, kterou máte?
 
 Kontrola životního pojištění znamená porovnat, co a v jaké výši vaše smlouva kryje, s tím, kolik by domácnost potřebovala, kdybyste kvůli invaliditě, vážné nemoci nebo smrti přišli o příjem.
+
+## Ve zkratce
+
+Kontrola životního pojištění znamená porovnat, co a v jaké výši vaše smlouva kryje, s tím, kolik by domácnost potřebovala bez vašeho příjmu. Smlouvu projděte pokaždé, když se změní váš příjem, dluhy nebo rodina, a také když ji máte roky a nikdo ji s vámi neprocházel. Dívejte se hlavně na to, jestli kryje velká rizika (invaliditu, závažná onemocnění a smrt), jestli pojistné částky odpovídají příjmu a dluhům, jestli je invalidita krytá i od nižších stupňů a jestli znáte výluky a čekací doby. Univerzální „správná“ pojistná částka neexistuje, záleží na příjmu, výdajích a dluzích vaší domácnosti.
 
 > **Chcete to vědět u své smlouvy?** Nahrajte PDF a za pár minut uvidíte, která rizika máte krytá dobře a kde chybí peníze. Anonymně, zdarma a bez registrace. [Zkontrolovat smlouvu](https://finkontrolka.cz/#nahrat)
 
