@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /kontrola
+Disallow: /kontrola$
 
 Sitemap: https://finkontrolka.cz/sitemap.xml
