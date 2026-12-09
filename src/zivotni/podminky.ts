@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { ProductRecord } from "./produkty";
-import type { Contract } from "./schema";
+import { type Contract, ocisti } from "./schema";
 
 /** Druhy pojištění, ke kterým v podmínkách hledáme výluky a omezení. */
 export const TYPY_SEKCI = ["invalidita", "kombinovanePojisteni", "zavaznaOnemocneni", "pracovniNeschopnost", "trvaleNasledkyUrazu", "denniOdskodne"] as const;
@@ -108,3 +108,33 @@ export const vypadaJakoSmlouva = (text: string) => /(?<!\d)\d{6}\s?\/\s?\d{3,4}(
 
 /** Nejdelší text podmínek, který pošleme modelu (zhruba 150 stran). */
 export const MAX_ZNAKU_PODMINEK = 600_000;
+
+/** Přehled podmínek od modelu s omezenou délkou vět a počtem položek, bez odkazů. */
+export function ocistiPodminky(p: Podminky): Podminky {
+  const veta = (s: string | null) => (s === null ? null : ocisti(s, 320) || null);
+  const vety = (pole: string[], nejvys: number) =>
+    pole
+      .map((s) => ocisti(s, 320))
+      .filter(Boolean)
+      .slice(0, nejvys);
+  return {
+    ...p,
+    pojistovna: p.pojistovna === null ? null : ocisti(p.pojistovna, 80) || null,
+    produkt: p.produkt === null ? null : ocisti(p.produkt, 80) || null,
+    verze: p.verze
+      .map((v) => ocisti(v, 60))
+      .filter(Boolean)
+      .slice(0, 6),
+    obecne: vety(p.obecne, 10),
+    sekce: p.sekce.slice(0, TYPY_SEKCI.length).map((s) => ({
+      ...s,
+      pojistnaUdalost: veta(s.pojistnaUdalost),
+      cekaciDoba: veta(s.cekaciDoba),
+      vyplata: veta(s.vyplata),
+      progrese: veta(s.progrese),
+      maximalniDobaPlneni: veta(s.maximalniDobaPlneni),
+      osvcBezNemocenske: veta(s.osvcBezNemocenske),
+      omezeni: vety(s.omezeni, 15),
+    })),
+  };
+}

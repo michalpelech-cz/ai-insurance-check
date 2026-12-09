@@ -74,3 +74,52 @@ export function aktualniCastka(c: Coverage, pocatek: string | null, dnes: Date):
   if (!c.klesajici || !c.rocniPokles) return c.castka;
   return Math.max(0, Math.round(c.castka - c.rocniPokles * uplynuleRoky(pocatek, dnes)));
 }
+
+/** Text od modelu zbavený odkazů a řídicích znaků a zkrácený na danou délku. */
+export function ocisti(s: string, nejvys: number): string {
+  const cisty = s
+    .replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, " ")
+    .replace(/\b(?:https?:\/\/|www\.)\S+/gi, "[odkaz]")
+    .replace(/\s+/g, " ")
+    .trim();
+  return cisty.length > nejvys ? `${cisty.slice(0, nejvys - 1).trimEnd()}…` : cisty;
+}
+const ocistiNeboNull = (s: string | null, nejvys: number) => (s === null ? null : ocisti(s, nejvys) || null);
+
+/**
+ * Smlouva přečtená modelem s omezenou délkou textů a počtem položek. Kdyby se
+ * do smlouvy někdo pokusil propašovat vlastní text, do výsledku se ho vejde jen pár slov.
+ */
+export function ocistiSmlouvu(c: Contract): Contract {
+  return {
+    ...c,
+    pojistovna: ocistiNeboNull(c.pojistovna, 80),
+    produkt: ocistiNeboNull(c.produkt, 80),
+    osoby: c.osoby.slice(0, 12).map((o, i) => ({
+      ...o,
+      // Označení osoby je vždy „Pojištěný N“; cokoli jiného by mohlo být jméno nebo cizí text.
+      oznaceni: /^Pojištěn[ýá] \d{1,2}$/.test(o.oznaceni) ? o.oznaceni : `Pojištěný ${i + 1}`,
+      pojisteni: o.pojisteni.slice(0, 60).map((p) => ({
+        ...p,
+        kod: ocistiNeboNull(p.kod, 20),
+        nazev: ocisti(p.nazev, 120) || "Pojištění bez názvu",
+        doba: ocistiNeboNull(p.doba, 30),
+        invaliditaStupne: [...new Set(p.invaliditaStupne.filter((s) => s === 1 || s === 2 || s === 3))],
+      })),
+    })),
+  };
+}
+
+const NEJVYSSI_CASTKA: Record<Coverage["jednotka"], number> = { jednorazove: 50_000_000, denni: 20_000, mesicni: 500_000 };
+
+/** Názvy pojištění, u kterých částka nebo pojistné vybočuje z rozumných mezí a stojí za porovnání se smlouvou. */
+export function neobvykleCastky(c: Contract): string[] {
+  const spatne = (x: number | null, nejvys: number) => x !== null && (!Number.isFinite(x) || x < 0 || x > nejvys);
+  return [
+    ...new Set(
+      c.osoby.flatMap((o) =>
+        o.pojisteni.filter((p) => spatne(p.castka, NEJVYSSI_CASTKA[p.jednotka]) || spatne(p.pojistneMesicne, 100_000)).map((p) => p.nazev),
+      ),
+    ),
+  ];
+}

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { DEMO_CONTRACT } from "../src/zivotni/demo";
-import { OSOBNI, PORADCE, zkusebniFaktura, zkusebniSmlouva } from "./smlouva";
+import { OSOBNI, PORADCE, smlouvaSPokyny, zkusebniFaktura, zkusebniSmlouva } from "./smlouva";
 
 /** Zachytí vše, co stránka pošle na server, a odpoví místo něj. */
 async function nahradServer(page: Page, smlouva: object = DEMO_CONTRACT) {
@@ -75,6 +75,16 @@ test("fakturu místo smlouvy zastaví už při nahrání a nic neodešle k rozpo
   // Odhad se může splést, proto jde pokračovat i tak; text se i potom odešle až po kliknutí.
   await page.locator("#chyba-nahrani button").click();
   await expect(page.locator("#dokument .ln").first()).toBeVisible();
+  expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(0);
+});
+
+test("smlouvu s připsanými pokyny pro AI zastaví při nahrání a nejde ji odeslat", async ({ page }) => {
+  const odeslano = await nahradServer(page);
+  await page.goto("/");
+  await page.setInputFiles("#soubor", { name: "smlouva.pdf", mimeType: "application/pdf", buffer: await smlouvaSPokyny() });
+  await expect(page.locator("#chyba-nahrani")).toContainText("pokyny pro AI");
+  await expect(page.locator("#chyba-nahrani button")).toHaveCount(0);
+  await expect(page.locator("#landing")).toBeVisible();
   expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(0);
 });
 

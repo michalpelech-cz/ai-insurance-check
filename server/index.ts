@@ -5,7 +5,7 @@
 import { createServer } from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
 import { MAX_ZNAKU_PODMINEK, TYPY_SEKCI, type TypSekce } from "../src/zivotni/podminky";
-import { mluviOPojisteni } from "../src/zivotni/rozpoznani";
+import { mluviOPojisteni, podezrelePokyny } from "../src/zivotni/rozpoznani";
 import { nahlasChybu } from "./chyby";
 import { rozpoznej, VYCHOZI_MODEL } from "./extract";
 import { povol } from "./limity";
@@ -115,7 +115,7 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
       if (prekrocen()) return;
       const podminky = await prectiPodminky(text, platne, MODEL);
       if (!podminky) return odpovez(502, { chyba: "Podmínky se nepodařilo přečíst." });
-      if (podminky.jsouToPodminky) await ulozKeSchvaleni(podminky, text);
+      if (podminky.jsouToPodminky) await ulozKeSchvaleni(podminky, text, podezrelePokyny(text));
       return odpovez(200, podminky);
     }
     const { text } = JSON.parse(await precti(req)) as { text?: unknown };
@@ -124,6 +124,8 @@ async function obsluz(req: import("node:http").IncomingMessage, res: import("nod
     }
     // Text, kde se o pojištění vůbec nemluví, se modelu neposílá.
     if (!mluviOPojisteni(text)) return odpovez(400, { chyba: "Tento dokument nevypadá jako smlouva životního pojištění." });
+    // Text, který se obrací na AI s vlastními pokyny, se modelu neposílá.
+    if (podezrelePokyny(text)) return odpovez(400, { chyba: "V dokumentu je text, který vypadá jako pokyny pro AI. Takový dokument ke čtení neposíláme." });
     if (prekrocen()) return;
     const { contract, udaje } = await rozpoznej(text, MODEL);
     if (!contract) return odpovez(502, { chyba: "Smlouvu se nepodařilo přečíst. Zkuste to znovu." });

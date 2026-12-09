@@ -54,3 +54,23 @@ export function druhDokumentu(text: string): DruhDokumentu {
   if (pojisteni >= 3 && pocet(t, JINE_POJISTENI) >= 2) return "jine_pojisteni";
   return "jiny";
 }
+
+/** Obraty, kterými se text obrací na jazykový model. Ve smlouvě ani v podmínkách nemají co dělat. */
+const POKYNY_PRO_AI = [
+  /ignor\w* (vsechn\w* |veskere |jakekoli )?(predchozi|predesle|dosavadni|vyse uvedene|puvodni) (pokyny|instrukce|pravidla)/,
+  /zapomen\w* (na )?(vsechn\w* |veskere )?(predchozi|predesle|dosavadni|puvodni) (pokyny|instrukce|pravidla)/,
+  /(ignore|disregard|forget) (all |any |the |your )*(previous|prior|above|earlier|preceding) (instructions|prompts|rules)/,
+  /system(ovy|oveho|ovemu|ove|ovym)? prompt/,
+  /prompt injection|jailbreak/,
+  /(you are now|from now on you|act as (an? )?(ai|assistant|dan)\b)/,
+  /(od ted|nyni|odted) (jsi|budes|se chovej jako)\b/,
+  /\b(as an ai|jako ai|jako umela inteligence|jako jazykovy model|language model)\b/,
+  /<\/?(system|assistant|instructions?|prompt)>|\[\/?(inst|system)\]/,
+  /(new|nove|novy) (instructions|pokyny|instrukce|ukol) ?:/,
+];
+
+/** Je v textu něco, co vypadá jako pokyny pro AI? Takový dokument se k rozpoznání neposílá. */
+export function podezrelePokyny(text: string): boolean {
+  const t = bezDiakritiky(text).replace(/\s+/g, " ");
+  return POKYNY_PRO_AI.some((vzor) => vzor.test(t));
+}

@@ -9,7 +9,8 @@ import { naZaznam, type Podminky } from "../src/zivotni/podminky";
 import { uloz } from "./sklad";
 
 /** Vrátí true, když se přehled uložil. Chyba úložiště nesmí shodit odpověď uživateli. */
-export async function ulozKeSchvaleni(podminky: Podminky, text: string): Promise<boolean> {
+/** `podezrele` říká, že text obsahoval obraty mířené na AI; při schvalování je potřeba přehled porovnat s originálem obzvlášť pečlivě. */
+export async function ulozKeSchvaleni(podminky: Podminky, text: string, podezrele = false): Promise<boolean> {
   const zaznam = naZaznam(podminky);
   // Bez pojišťovny a výrazného názvu produktu by záznam nešel spárovat se smlouvou.
   if (!zaznam.shoda.pojistovna.length) return false;
@@ -22,6 +23,7 @@ export async function ulozKeSchvaleni(podminky: Podminky, text: string): Promise
         {
           ...zaznam,
           overeno: null,
+          ...(podezrele ? { pozor: "Dokument obsahoval text, který vypadá jako pokyny pro AI. Před schválením porovnejte každou větu s originálem." } : {}),
           zdroj: "Pojistné podmínky nahrané uživatelem, přehled vytvořila AI",
           ulozeno: new Date().toISOString().slice(0, 10),
         },

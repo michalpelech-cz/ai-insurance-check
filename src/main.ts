@@ -8,7 +8,7 @@ import { evaluate, type Profile, type Report } from "./zivotni/evaluate";
 import { krokDotaznik } from "./zivotni/krok-dotaznik";
 import { krokSmlouva, neniCoHodnotit } from "./zivotni/krok-smlouva";
 import { krokVysledek } from "./zivotni/krok-vysledek";
-import { type DruhDokumentu, druhDokumentu } from "./zivotni/rozpoznani";
+import { type DruhDokumentu, druhDokumentu, podezrelePokyny } from "./zivotni/rozpoznani";
 import { type Contract, ContractSchema } from "./zivotni/schema";
 import { zaznamStatistiky } from "./zivotni/statistika";
 
@@ -233,6 +233,12 @@ async function nactiSoubor(file: File) {
       chybaAnalyzy = null;
       jdi(2);
     };
+    // Text, který se obrací na AI s vlastními pokyny, se ke čtení neposílá vůbec.
+    if (podezrelePokyny(text)) {
+      zaznamenej("podezrely_text");
+      chyba.textContent = "V dokumentu je text, který vypadá jako pokyny pro AI, ne jako smlouva. Takový dokument ke čtení neposíláme.";
+      return;
+    }
     const druh = druhDokumentu(text);
     if (druh === "smlouva") return pokracuj();
     // Jiný dokument se k rozpoznání neposílá. Odhad se ale může splést, proto jde pokračovat i tak.

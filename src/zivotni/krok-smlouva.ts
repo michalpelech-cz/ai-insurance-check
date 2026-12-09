@@ -2,7 +2,7 @@ import { $, cislo, esc, ikona, kc, stahni, t, tisice } from "../jadro/dom";
 import { TYPY_UDAJU, type TypUdaje } from "../jadro/uniky";
 import { kdoJe } from "./kroky-spolecne";
 import { type Polozka, prehledOsoby, type Skupina, spolecnaDoba } from "./prehled";
-import { aktualniCastka, type Contract, type Coverage } from "./schema";
+import { aktualniCastka, type Contract, type Coverage, neobvykleCastky } from "./schema";
 
 // ---------- Krok 3: přehled plnění ----------
 
@@ -129,6 +129,7 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
   const vykresli = () => {
     const prazdna = neniCoHodnotit(c);
     const konec = skoncilo(c);
+    const neobvykle = neobvykleCastky(c);
     const maDite = c.osoby.some((o) => o.role === "dite");
     const meta = [c.pojistovna, c.produkt].filter(Boolean).join(" · ");
     kam.innerHTML = `
@@ -141,6 +142,13 @@ export function krokSmlouva(kam: HTMLElement, c: Contract, udaje: TypUdaje[], po
           ${
             meta || c.pojistneMesicne
               ? `<p class="contract-meta">${meta ? `<b>${t(meta)}</b>` : ""}${c.pojistneMesicne ? `Celkové pojistné ${kc(c.pojistneMesicne)} měsíčně` : ""}</p>`
+              : ""
+          }
+          ${
+            neobvykle.length
+              ? `<p class="leak-note" role="alert">${ikona("circle-alert", 18)}<span>${t(
+                  `Neobvyklá částka nebo pojistné: ${neobvykle.join(", ")}. Porovnejte se smlouvou a případně opravte.`,
+                )}</span></p>`
               : ""
           }
           ${prazdna ? `<p class="leak-note" role="alert">${ikona("circle-alert", 18)}<span>${t(prazdna)}</span></p>` : ""}
