@@ -12,8 +12,9 @@ export type Polozka = Clanek & Nastaveni;
 
 const LOGO = `<span class="logo-mark"><span class="logo-light"></span></span><span class="logo-word"><b>fin</b>kontrolka</span>`;
 
-function hlava(v: { title: string; popis: string; adresa: string; typ: "website" | "article"; data: object }): string {
+function hlava(v: { title: string; popis: string; adresa: string; typ: "website" | "article"; data: object; obrazek?: string }): string {
   const url = `${WEB}${v.adresa}`;
+  const obrazek = `${WEB}${v.obrazek ?? "/og-image.png?v=3"}`;
   return `<!doctype html>
 <html lang="cs">
   <head>
@@ -28,11 +29,11 @@ function hlava(v: { title: string; popis: string; adresa: string; typ: "website"
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(v.title)}" />
     <meta property="og:description" content="${esc(v.popis)}" />
-    <meta property="og:image" content="${WEB}/og-image.png?v=3" />
+    <meta property="og:image" content="${obrazek}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="${WEB}/og-image.png?v=3" />
+    <meta name="twitter:image" content="${obrazek}" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -99,6 +100,9 @@ const ORGANIZACE = {
 
 /** Články jsou pod rozcestníkem /pruvodce. */
 export const adresaClanku = (slug: string) => `/pruvodce/${slug}`;
+
+/** Sdílecí obrázek článku; vzniká příkazem npm run og. */
+export const obrazekClanku = (slug: string) => `/og/pruvodce/${slug}.png`;
 
 const drobecky = (polozky: [string, string][]) => ({
   "@type": "BreadcrumbList",
@@ -173,7 +177,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
         dateModified: c.datumIso,
         author: { "@type": "Person", name: AUTOR.jmeno },
         publisher: ORGANIZACE,
-        image: `${WEB}/og-image.png`,
+        image: `${WEB}${obrazekClanku(c.slug)}`,
         mainEntityOfPage: `${WEB}${adresa}`,
         articleSection: c.kategorie,
       },
@@ -207,7 +211,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
       .map((o, i) => `<a class="${trida}${i === 0 && trida === "art-toc-item" ? " active" : ""}" href="#${o.kotva}">${esc(holyText(o.text))}</a>`)
       .join("");
 
-  const stranka = `${hlava({ title: c.title, popis: c.popis, adresa, typ: "article", data })}
+  const stranka = `${hlava({ title: c.title, popis: c.popis, adresa, typ: "article", data, obrazek: obrazekClanku(c.slug) })}
     <main>
       <article>
         <header class="art-head wrap">

@@ -15,6 +15,7 @@
     "lint": "biome check",
     "format": "biome check --write",
     "start": "tsx server/index.ts",
+    "og": "tsx scripts/og.ts",
     "data": "tsx --env-file-if-exists=.env scripts/data.ts"
   },
   "dependencies": {

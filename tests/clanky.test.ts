@@ -1,7 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { nactiClanky } from "../scripts/clanky";
 import { bloky, kotva, radek } from "../scripts/clanky/markdown";
+import { otiskObrazku } from "../scripts/clanky/og";
+import og from "../scripts/clanky/og.json";
 import { sekceNaHomepage, strankaClanku, strankaVypisu } from "../scripts/clanky/stranky";
 
 const clanky = nactiClanky();
@@ -92,5 +94,16 @@ describe("články", () => {
     // Štítek neopakuje název kategorie, ten už je v nadpisu sekce.
     expect(html).not.toContain(">Životní pojištění<");
     expect(html).not.toMatch(/Číst více/);
+  });
+
+  it("každý článek má vlastní sdílecí obrázek, který odpovídá jeho nadpisu a štítku", () => {
+    for (const c of clanky) {
+      expect(existsSync(`public/og/pruvodce/${c.slug}.png`)).toBe(true);
+      // Když tohle selže, změnil se nadpis nebo štítek: spusťte npm run og.
+      expect((og as Record<string, string>)[c.slug]).toBe(otiskObrazku(c));
+      const html = strankaClanku(c, []);
+      expect(html).toContain(`<meta property="og:image" content="https://finkontrolka.cz/og/pruvodce/${c.slug}.png" />`);
+      expect(html).toContain(`<meta name="twitter:image" content="https://finkontrolka.cz/og/pruvodce/${c.slug}.png" />`);
+    }
   });
 });

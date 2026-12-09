@@ -45,6 +45,11 @@ v `scripts/clanky/nastaveni.ts` a adresu do `public/sitemap.xml`. Kategorie a sh
 že věta je v článku doslova a že sitemap článek zná. Datum v řádku „Aktualizováno“ se propíše do
 stránky i do strukturovaných dat.
 
+Obrázek pro sdílení (`og:image`) má každý článek vlastní: `npm run og` ho vykreslí podle šablony
+z návrhu (štítek karty a název článku) do `public/og/pruvodce/<název souboru>.png`. Obrázky jsou
+v repozitáři, protože se kreslí v prohlížeči (Playwright). Po změně názvu nebo štítku a u nového
+článku je potřeba příkaz spustit znovu; test na to upozorní.
+
 ## Spuštění
 
 ```bash
