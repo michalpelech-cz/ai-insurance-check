@@ -24,7 +24,7 @@ export function nactiClanky(koren = "."): Polozka[] {
 export function vygenerujClanky(koren = "."): string[] {
   const clanky = nactiClanky(koren);
   const stranky: [string, string][] = [
-    ["clanky.html", strankaVypisu(clanky)],
+    ["pruvodce.html", strankaVypisu(clanky)],
     ["404.html", stranka404()],
     ...clanky.map((c): [string, string] => [`${c.slug}.html`, strankaClanku(c, clanky.filter((x) => x.slug !== c.slug).slice(0, 3))]),
   ];

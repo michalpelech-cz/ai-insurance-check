@@ -42,7 +42,7 @@ describe("články", () => {
     }
   });
 
-  it("věta do rámečku „Z článku“ je v článku doslova", () => {
+  it("věta do rámečku „Z průvodce“ je v článku doslova", () => {
     for (const c of clanky) expect(bezMezer(readFileSync(`docs/clanky/${c.slug}.md`, "utf8"))).toContain(bezMezer(c.veta));
   });
 
@@ -66,14 +66,14 @@ describe("články", () => {
         expect(o.acceptedAnswer.text).not.toMatch(/\]\(|\*\*/);
       }
       // Odkazy na ostatní články vedou na existující stránky.
-      for (const [, cil] of html.matchAll(/href="\/([a-z0-9-]+)"/g)) expect(["clanky", ...clanky.map((x) => x.slug)]).toContain(cil);
+      for (const [, cil] of html.matchAll(/href="\/([a-z0-9-]+)"/g)) expect(["pruvodce", ...clanky.map((x) => x.slug)]).toContain(cil);
     }
   });
 
   it("výpis odkazuje na všechny články a sitemap je zná", () => {
     const html = strankaVypisu(clanky);
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
-    expect(sitemap).toContain("<loc>https://finkontrolka.cz/clanky</loc>");
+    expect(sitemap).toContain("<loc>https://finkontrolka.cz/pruvodce</loc>");
     for (const c of clanky) {
       expect(html).toContain(`href="/${c.slug}"`);
       expect(sitemap).toContain(`<loc>https://finkontrolka.cz/${c.slug}</loc>`);

@@ -55,8 +55,8 @@ test("úvodní stránka nenačítá nic od třetích stran", async ({ page }) =>
   await page.goto("/zdroje.html");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zdroje a metodika");
   await expect(page.locator('main a[href^="https://www.cssz.gov.cz/"]').first()).toBeVisible();
-  await page.goto("/clanky");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Články o životním pojištění");
+  await page.goto("/pruvodce");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Průvodce životním pojištěním");
   await page.goto("/investicni-zivotni-pojisteni");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Investiční životní pojištění");
   expect(cizi).toEqual([]);
@@ -293,7 +293,7 @@ test("články: z homepage na výpis, filtr kategorií, detail a zpět ke kontro
   await page.locator(".guide-link").click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Jak zkontrolovat životní pojištění");
   await page.locator(".art-crumbs a").click();
-  await expect(page).toHaveURL(/\/clanky$/);
+  await expect(page).toHaveURL(/\/pruvodce$/);
   // Filtr nechá jen články zvolené kategorie.
   await page.getByRole("button", { name: "Ukončení smlouvy" }).click();
   await expect(page.locator(".art-featured")).toBeHidden();

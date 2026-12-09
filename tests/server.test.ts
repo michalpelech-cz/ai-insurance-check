@@ -176,7 +176,7 @@ describe("web", () => {
   });
 
   it("články a jejich výpis vydá na adresách bez přípony", async () => {
-    for (const cesta of ["/clanky", "/kontrola-zivotniho-pojisteni", "/investicni-zivotni-pojisteni", "/vypoved-zivotniho-pojisteni"]) {
+    for (const cesta of ["/pruvodce", "/kontrola-zivotniho-pojisteni", "/investicni-zivotni-pojisteni", "/vypoved-zivotniho-pojisteni"]) {
       const r = await fetch(adresa + cesta);
       expect(r.status).toBe(200);
       expect(r.headers.get("content-type")).toBe("text/html; charset=utf-8");
@@ -192,7 +192,7 @@ describe("web", () => {
     expect(r.headers.get("content-type")).toBe("text/html; charset=utf-8");
     const html = await r.text();
     expect(html).toContain('content="noindex"');
-    expect(html).toContain('href="/clanky"');
+    expect(html).toContain('href="/pruvodce"');
   });
 
   it("neznámou, vadnou ani cizí cestu nevydá", async () => {

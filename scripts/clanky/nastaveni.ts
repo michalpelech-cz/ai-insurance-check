@@ -1,6 +1,6 @@
 /**
  * Co o článcích není v jejich textu: pořadí ve výpisu (první je hlavní článek), kategorie
- * a věta do rámečku „Z článku“. Věta musí být v článku doslova; hlídá to test.
+ * a věta do rámečku „Z průvodce“. Věta musí být v článku doslova; hlídá to test.
  */
 export interface Nastaveni {
   slug: string;

@@ -21,7 +21,7 @@ function pevneMezery(text: string): string {
 function statickaStranka(): Plugin {
   return {
     name: "staticka-stranka",
-    // Při vývoji: adresy bez přípony (/clanky, /nazev-clanku) vedou na vygenerované stránky, jako na ostrém serveru.
+    // Při vývoji: adresy bez přípony (/pruvodce, /nazev-clanku) vedou na vygenerované stránky, jako na ostrém serveru.
     configureServer(server) {
       server.middlewares.use((req, _res, dalsi) => {
         const cesta = (req.url ?? "").split("?")[0].slice(1);

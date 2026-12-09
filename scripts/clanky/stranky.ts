@@ -46,8 +46,7 @@ function hlava(v: { title: string; popis: string; adresa: string; typ: "website"
       <a class="logo" href="/" aria-label="Finkontrolka">${LOGO}</a>
       <nav class="nav-links" aria-label="Hlavní">
         <a href="/#jak-to-funguje">Jak to funguje</a>
-        <a href="/#pruvodce">Průvodce</a>
-        <a href="/clanky">Články</a>
+        <a href="/pruvodce">Průvodce</a>
         <a href="/#caste-otazky">Časté otázky</a>
         <span class="privacy-pill"><i data-i="lock-open" data-s="14"></i>Zdarma · bez registrace</span>
       </nav>
@@ -72,7 +71,7 @@ const PATA = `
       </div>
       <div class="footer-bottom">
         <span>Orientační hodnocení, nenahrazuje finanční poradenství.</span>
-        <span><a href="/clanky">Články</a> · <a href="/zdroje.html">Zdroje a metodika</a> · <a href="/soukromi.html">Soukromí a podmínky</a> · © 2026 SuperWP, s.r.o.</span>
+        <span><a href="/pruvodce">Průvodce</a> · <a href="/zdroje.html">Zdroje a metodika</a> · <a href="/soukromi.html">Soukromí a podmínky</a> · © 2026 SuperWP, s.r.o.</span>
       </div>
     </footer>
     <script type="module" src="/src/clanky.ts"></script>
@@ -177,7 +176,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
       },
       drobecky([
         ["Finkontrolka", "/"],
-        ["Články", "/clanky"],
+        ["Průvodce", "/pruvodce"],
         [c.h1, adresa],
       ]),
       ...(c.otazky.length
@@ -209,7 +208,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
     <main>
       <article>
         <header class="art-head wrap">
-          <nav class="art-crumbs" aria-label="Drobečková navigace"><a href="/clanky">Články</a><i data-i="chevron-right" data-s="14"></i><span>${esc(c.kategorie)}</span></nav>
+          <nav class="art-crumbs" aria-label="Drobečková navigace"><a href="/pruvodce">Průvodce</a><i data-i="chevron-right" data-s="14"></i><span>${esc(c.kategorie)}</span></nav>
           <h1>${radek(c.h1)}</h1>
           <div class="art-meta">
             <span class="art-avatar" aria-hidden="true">${esc(AUTOR.inicialy)}</span>
@@ -248,7 +247,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
       ${
         ostatni.length
           ? `<section class="art-related wrap" aria-labelledby="dalsi-clanky">
-        <h2 id="dalsi-clanky">Další články</h2>
+        <h2 id="dalsi-clanky">Další průvodce</h2>
         ${ostatni.map(dalsiRadek).join("\n        ")}
       </section>`
           : ""
@@ -257,8 +256,8 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
 }
 
 const VYPIS = {
-  title: "Články o životním pojištění | Finkontrolka",
-  h1: "Články o životním pojištění",
+  title: "Průvodce životním pojištěním | Finkontrolka",
+  h1: "Průvodce životním pojištěním",
   popis: "Srozumitelně o tom, jak životní pojištění funguje, na co se ve smlouvě dívat a co si ověřit, než ji změníte nebo ukončíte.",
 };
 
@@ -285,16 +284,16 @@ export function strankaVypisu(clanky: Polozka[]): string {
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `${WEB}/clanky#stranka`,
+        "@id": `${WEB}/pruvodce#stranka`,
         name: VYPIS.h1,
         description: VYPIS.popis,
         inLanguage: "cs",
-        url: `${WEB}/clanky`,
+        url: `${WEB}/pruvodce`,
         publisher: ORGANIZACE,
       },
       drobecky([
         ["Finkontrolka", "/"],
-        ["Články", "/clanky"],
+        ["Průvodce", "/pruvodce"],
       ]),
       { "@type": "ItemList", itemListElement: clanky.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.h1, url: `${WEB}/${c.slug}` })) },
     ],
@@ -303,7 +302,7 @@ export function strankaVypisu(clanky: Polozka[]): string {
   // Výzva ke kontrole patří za druhý řádek; když je řádků méně, je na konci.
   radky.splice(Math.min(2, radky.length), 0, PRUH);
 
-  return `${hlava({ title: VYPIS.title, popis: VYPIS.popis, adresa: "/clanky", typ: "website", data })}
+  return `${hlava({ title: VYPIS.title, popis: VYPIS.popis, adresa: "/pruvodce", typ: "website", data })}
     <main>
       <header class="art-list-head wrap">
         <h1>${VYPIS.h1}</h1>
@@ -319,9 +318,9 @@ export function strankaVypisu(clanky: Polozka[]): string {
             <span class="art-featured-meta"><span class="art-cat">${esc(hlavni.kategorie)}</span><span>· ${hlavni.minut} min čtení · <time datetime="${hlavni.datumIso}">${esc(hlavni.datum)}</time></span></span>
             <h2><a href="/${hlavni.slug}">${esc(hlavni.h1)}</a></h2>
             <p>${esc(hlavni.popis)}</p>
-            <a class="art-read" href="/${hlavni.slug}" aria-label="Číst článek: ${esc(hlavni.h1)}">Číst článek<i data-i="arrow-right" data-s="16"></i></a>
+            <a class="art-read" href="/${hlavni.slug}" aria-label="Číst průvodce: ${esc(hlavni.h1)}">Číst průvodce<i data-i="arrow-right" data-s="16"></i></a>
           </div>
-          <div class="art-fact"><span>Z článku</span><p>${esc(hlavni.veta)}</p></div>
+          <div class="art-fact"><span>Z průvodce</span><p>${esc(hlavni.veta)}</p></div>
         </article>
         ${radky.join("\n        ")}
       </div>${ZAVER}
@@ -342,7 +341,7 @@ export function stranka404(): string {
       <p class="lead">Adresa se možná změnila, nebo je v ní překlep.</p>
       <ul>
         <li><a href="/">Kontrola životního pojištění</a></li>
-        <li><a href="/clanky">Články o životním pojištění</a></li>
+        <li><a href="/pruvodce">Průvodce životním pojištěním</a></li>
         <li><a href="/zdroje.html">Zdroje a metodika</a></li>
       </ul>
     </main>${PATA}`;

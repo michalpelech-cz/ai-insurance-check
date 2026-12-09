@@ -24,7 +24,7 @@ test-results/
 playwright-report/
 
 # Stránky článků generované z docs/clanky (scripts/clanky)
-/clanky.html
+/pruvodce.html
 /404.html
 /kontrola-zivotniho-pojisteni.html
 /investicni-zivotni-pojisteni.html
