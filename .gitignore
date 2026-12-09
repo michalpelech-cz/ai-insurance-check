@@ -25,7 +25,5 @@ playwright-report/
 
 # Stránky článků generované z docs/clanky (scripts/clanky)
 /pruvodce.html
+/pruvodce/
 /404.html
-/kontrola-zivotniho-pojisteni.html
-/investicni-zivotni-pojisteni.html
-/vypoved-zivotniho-pojisteni.html

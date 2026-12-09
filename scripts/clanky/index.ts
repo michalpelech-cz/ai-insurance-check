@@ -2,7 +2,7 @@
  * Vygeneruje statické stránky článků z docs/clanky do kořene projektu, odkud je sestaví Vite
  * stejně jako ostatní stránky. Vygenerované soubory se do repozitáře neukládají.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { nactiClanek } from "./clanek";
 import { CLANKY } from "./nastaveni";
@@ -26,8 +26,9 @@ export function vygenerujClanky(koren = "."): string[] {
   const stranky: [string, string][] = [
     ["pruvodce.html", strankaVypisu(clanky)],
     ["404.html", stranka404()],
-    ...clanky.map((c): [string, string] => [`${c.slug}.html`, strankaClanku(c, clanky.filter((x) => x.slug !== c.slug).slice(0, 3))]),
+    ...clanky.map((c): [string, string] => [`pruvodce/${c.slug}.html`, strankaClanku(c, clanky.filter((x) => x.slug !== c.slug).slice(0, 3))]),
   ];
+  mkdirSync(join(koren, "pruvodce"), { recursive: true });
   for (const [soubor, obsah] of stranky) writeFileSync(join(koren, soubor), obsah);
   return stranky.map(([soubor]) => soubor);
 }

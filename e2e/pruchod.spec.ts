@@ -57,7 +57,7 @@ test("úvodní stránka nenačítá nic od třetích stran", async ({ page }) =>
   await expect(page.locator('main a[href^="https://www.cssz.gov.cz/"]').first()).toBeVisible();
   await page.goto("/pruvodce");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Průvodce životním pojištěním");
-  await page.goto("/investicni-zivotni-pojisteni");
+  await page.goto("/pruvodce/investicni-zivotni-pojisteni");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Investiční životní pojištění");
   expect(cizi).toEqual([]);
 });
@@ -288,17 +288,17 @@ test("ukázková smlouva projde všemi kroky a do AI ani do statistik nic nepoš
   expect(odeslano.filter((o) => ["/api/extract", "/api/statistika", "/api/limit"].includes(o.cesta))).toEqual([]);
 });
 
-test("články: z homepage na výpis, filtr kategorií, detail a zpět ke kontrole", async ({ page }) => {
+test("průvodce: z homepage na článek, výpis, detail a zpět ke kontrole", async ({ page }) => {
   await page.goto("/");
+  // Sekce na homepage odkazuje na články jejich názvem a na celý průvodce.
+  await expect(page.locator(".ga-item h3 a")).toHaveCount(3);
   await page.locator(".guide-link").click();
+  await expect(page).toHaveURL(/\/pruvodce\/kontrola-zivotniho-pojisteni$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Jak zkontrolovat životní pojištění");
+  await expect(page.locator(".art-key li")).toHaveCount(4);
   await page.locator(".art-crumbs a").click();
   await expect(page).toHaveURL(/\/pruvodce$/);
-  // Filtr nechá jen články zvolené kategorie.
-  await page.getByRole("button", { name: "Ukončení smlouvy" }).click();
-  await expect(page.locator(".art-featured")).toBeHidden();
-  await expect(page.locator(".art-row:visible")).toHaveCount(1);
-  await page.locator(".art-row:visible").click();
+  await page.locator(".art-row", { hasText: "Výpověď životního pojištění" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Výpověď životního pojištění");
   // Otázky jsou rozbalovací a tabulka lhůt se vykreslila.
   await expect(page.locator(".art-table tbody tr")).toHaveCount(6);
@@ -306,6 +306,8 @@ test("články: z homepage na výpis, filtr kategorií, detail a zpět ke kontro
   await expect(otazka.locator("p")).toBeHidden();
   await otazka.locator("summary").click();
   await expect(otazka.locator("p")).toBeVisible();
+  // Odkaz v textu vede na jiný článek průvodce.
+  await expect(page.locator('.art-body a[href="/pruvodce/investicni-zivotni-pojisteni"]').first()).toBeVisible();
   // Výzva v článku vede na nahrání smlouvy na homepage.
   await page.locator(".art-cta-btn").first().click();
   await expect(page).toHaveURL(/\/#nahrat$/);

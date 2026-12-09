@@ -97,6 +97,9 @@ const ORGANIZACE = {
   logo: { "@type": "ImageObject", url: `${WEB}/icon-512.png` },
 };
 
+/** Články jsou pod rozcestníkem /pruvodce. */
+export const adresaClanku = (slug: string) => `/pruvodce/${slug}`;
+
 const drobecky = (polozky: [string, string][]) => ({
   "@type": "BreadcrumbList",
   itemListElement: polozky.map(([name, adresa], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${WEB}${adresa}` })),
@@ -148,7 +151,7 @@ function otazky(c: Clanek): string {
 
 const cast = (c: Clanek) => (b: Cast) => (b.typ === "vyzva" ? vyzva(b.vyzva) : b.typ === "otazky" ? otazky(c) : blok(b));
 
-const dalsiRadek = (p: Polozka) => `<a class="art-rel-row" href="/${p.slug}">
+const dalsiRadek = (p: Polozka) => `<a class="art-rel-row" href="${adresaClanku(p.slug)}">
           <span class="art-cat">${esc(p.kategorie)}</span>
           <span class="art-rel-title">${esc(p.h1)}</span>
           <span class="art-rel-time">${p.minut} min</span>
@@ -156,7 +159,7 @@ const dalsiRadek = (p: Polozka) => `<a class="art-rel-row" href="/${p.slug}">
         </a>`;
 
 export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
-  const adresa = `/${c.slug}`;
+  const adresa = adresaClanku(c.slug);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -204,7 +207,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
       .map((o, i) => `<a class="${trida}${i === 0 && trida === "art-toc-item" ? " active" : ""}" href="#${o.kotva}">${esc(holyText(o.text))}</a>`)
       .join("");
 
-  return `${hlava({ title: c.title, popis: c.popis, adresa, typ: "article", data })}
+  const stranka = `${hlava({ title: c.title, popis: c.popis, adresa, typ: "article", data })}
     <main>
       <article>
         <header class="art-head wrap">
@@ -222,6 +225,11 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
               <nav aria-label="Obsah článku">${obsah("art-toc-m-item")}</nav>
             </details>
             <p class="art-lead">${radek(c.perex)}</p>
+            ${
+              c.zkratka.length
+                ? `<section class="art-key" aria-labelledby="ve-zkratce"><h2 id="ve-zkratce">Ve zkratce</h2><ul>${c.zkratka.map((v) => `<li>${radek(v)}</li>`).join("")}</ul></section>`
+                : ""
+            }
             ${c.telo.map(cast(c)).join("\n            ")}
             ${
               c.zdroje.length
@@ -253,6 +261,8 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
           : ""
       }${ZAVER}
     </main>${PATA}`;
+  // Texty článků na sebe odkazují krátkou adresou; na webu jsou články pod /pruvodce.
+  return [c, ...ostatni].reduce((html, p) => html.replaceAll(`href="/${p.slug}"`, `href="${adresaClanku(p.slug)}"`), stranka);
 }
 
 const VYPIS = {
@@ -263,7 +273,7 @@ const VYPIS = {
 
 const meta = (p: Polozka) => `<time datetime="${p.datumIso}">${esc(p.datum)}</time> · ${p.minut} min`;
 
-const radekVypisu = (p: Polozka) => `<a class="art-row" href="/${p.slug}" data-kategorie="${esc(p.kategorie)}">
+const radekVypisu = (p: Polozka) => `<a class="art-row" href="${adresaClanku(p.slug)}" data-kategorie="${esc(p.kategorie)}">
           <span class="art-row-meta"><span class="art-cat">${esc(p.kategorie)}</span><span class="art-row-date">${meta(p)}</span></span>
           <span class="art-row-copy"><span class="art-row-title">${esc(p.h1)}</span><span class="art-row-text">${esc(p.popis)}</span></span>
           <i data-i="arrow-up-right" data-s="22"></i>
@@ -295,9 +305,20 @@ export function strankaVypisu(clanky: Polozka[]): string {
         ["Finkontrolka", "/"],
         ["Průvodce", "/pruvodce"],
       ]),
-      { "@type": "ItemList", itemListElement: clanky.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.h1, url: `${WEB}/${c.slug}` })) },
+      {
+        "@type": "ItemList",
+        itemListElement: clanky.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.h1, url: `${WEB}${adresaClanku(c.slug)}` })),
+      },
     ],
   };
+  // Filtr má smysl až s více kategoriemi.
+  const stitky =
+    kategorie.length > 1
+      ? `<div class="art-chips" role="group" aria-label="Kategorie">
+          <button type="button" class="art-chip active" data-filtr="" aria-pressed="true">Vše</button>
+          ${kategorie.map((k) => `<button type="button" class="art-chip" data-filtr="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("\n          ")}
+        </div>`
+      : "";
   const radky = dalsi.map(radekVypisu);
   // Výzva ke kontrole patří za druhý řádek; když je řádků méně, je na konci.
   radky.splice(Math.min(2, radky.length), 0, PRUH);
@@ -307,18 +328,15 @@ export function strankaVypisu(clanky: Polozka[]): string {
       <header class="art-list-head wrap">
         <h1>${VYPIS.h1}</h1>
         <p>${VYPIS.popis}</p>
-        <div class="art-chips" role="group" aria-label="Kategorie">
-          <button type="button" class="art-chip active" data-filtr="" aria-pressed="true">Vše</button>
-          ${kategorie.map((k) => `<button type="button" class="art-chip" data-filtr="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("\n          ")}
-        </div>
+        ${stitky}
       </header>
       <div class="art-list wrap">
         <article class="art-featured" data-kategorie="${esc(hlavni.kategorie)}">
           <div class="art-featured-copy">
             <span class="art-featured-meta"><span class="art-cat">${esc(hlavni.kategorie)}</span><span>· ${hlavni.minut} min čtení · <time datetime="${hlavni.datumIso}">${esc(hlavni.datum)}</time></span></span>
-            <h2><a href="/${hlavni.slug}">${esc(hlavni.h1)}</a></h2>
+            <h2><a href="${adresaClanku(hlavni.slug)}">${esc(hlavni.h1)}</a></h2>
             <p>${esc(hlavni.popis)}</p>
-            <a class="art-read" href="/${hlavni.slug}" aria-label="Číst průvodce: ${esc(hlavni.h1)}">Číst průvodce<i data-i="arrow-right" data-s="16"></i></a>
+            <a class="art-read" href="${adresaClanku(hlavni.slug)}" aria-label="Číst průvodce: ${esc(hlavni.h1)}">Číst průvodce<i data-i="arrow-right" data-s="16"></i></a>
           </div>
           <div class="art-fact"><span>Z průvodce</span><p>${esc(hlavni.veta)}</p></div>
         </article>
@@ -345,4 +363,26 @@ export function stranka404(): string {
         <li><a href="/zdroje.html">Zdroje a metodika</a></li>
       </ul>
     </main>${PATA}`;
+}
+
+/** Sekce na homepage: tři ručně vybrané články. Odkazem je jen název, klikací je celý sloupec. */
+export function sekceNaHomepage(clanky: Polozka[]): string {
+  return `<section class="section surface wrap guide-articles" id="clanky" aria-labelledby="clanky-nadpis">
+          <div class="ga-head">
+            <h2 id="clanky-nadpis">Průvodce životním pojištěním</h2>
+            <a class="ga-all" href="/pruvodce">Celý průvodce<i data-i="arrow-right" data-s="18"></i></a>
+          </div>
+          <div class="ga-cols">
+            ${clanky
+              .slice(0, 3)
+              .map(
+                (c) => `<article class="ga-item">
+              <span class="art-cat">${esc(c.kategorie)}</span>
+              <h3><a href="${adresaClanku(c.slug)}">${esc(c.h1)}</a></h3>
+              <p>${esc(c.popis)}</p>
+            </article>`,
+              )
+              .join("\n            ")}
+          </div>
+        </section>`;
 }

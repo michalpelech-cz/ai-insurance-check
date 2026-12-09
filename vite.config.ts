@@ -1,7 +1,8 @@
 /// <reference types="vitest/config" />
 import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
-import { vygenerujClanky } from "./scripts/clanky";
+import { nactiClanky, vygenerujClanky } from "./scripts/clanky";
+import { sekceNaHomepage } from "./scripts/clanky/stranky";
 
 /** Stránky článků vznikají z docs/clanky při každém spuštění Vite, pro vývoj i pro sestavení. */
 const STRANKY_CLANKU = vygenerujClanky();
@@ -21,7 +22,7 @@ function pevneMezery(text: string): string {
 function statickaStranka(): Plugin {
   return {
     name: "staticka-stranka",
-    // Při vývoji: adresy bez přípony (/pruvodce, /nazev-clanku) vedou na vygenerované stránky, jako na ostrém serveru.
+    // Při vývoji: adresy bez přípony (/pruvodce, /pruvodce/nazev-clanku) vedou na vygenerované stránky, jako na ostrém serveru.
     configureServer(server) {
       server.middlewares.use((req, _res, dalsi) => {
         const cesta = (req.url ?? "").split("?")[0].slice(1);
@@ -29,7 +30,9 @@ function statickaStranka(): Plugin {
         dalsi();
       });
     },
-    transformIndexHtml(html) {
+    transformIndexHtml(puvodni) {
+      // Na homepage patří sekce se třemi články; značka v index.html říká kam.
+      const html = puvodni.replace("<!-- clanky-na-homepage -->", () => sekceNaHomepage(nactiClanky()));
       const sIkonami = html.replace(
         /<i data-i="([a-z0-9-]+)"(?: data-s="(\d+)")?(?: class="([^"]*)")?><\/i>/g,
         (_, nazev: string, velikost = "16", trida = "") =>

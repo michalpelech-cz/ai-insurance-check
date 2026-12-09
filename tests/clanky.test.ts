@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { nactiClanky } from "../scripts/clanky";
 import { bloky, kotva, radek } from "../scripts/clanky/markdown";
-import { strankaClanku, strankaVypisu } from "../scripts/clanky/stranky";
+import { sekceNaHomepage, strankaClanku, strankaVypisu } from "../scripts/clanky/stranky";
 
 const clanky = nactiClanky();
 const bezMezer = (s: string) => s.replace(/\s+/g, " ");
@@ -53,7 +53,7 @@ describe("články", () => {
         clanky.filter((x) => x !== c),
       );
       expect(html).not.toMatch(/Poznámky pro SEO|Osnova \(H2|Zástupné texty|znaků\)/);
-      expect(html).toContain(`<link rel="canonical" href="https://finkontrolka.cz/${c.slug}" />`);
+      expect(html).toContain(`<link rel="canonical" href="https://finkontrolka.cz/pruvodce/${c.slug}" />`);
       const data = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)![1]);
       const typy = data["@graph"].map((x: { "@type": string }) => x["@type"]);
       expect(typy).toEqual(["Article", "BreadcrumbList", "FAQPage"]);
@@ -66,7 +66,12 @@ describe("články", () => {
         expect(o.acceptedAnswer.text).not.toMatch(/\]\(|\*\*/);
       }
       // Odkazy na ostatní články vedou na existující stránky.
-      for (const [, cil] of html.matchAll(/href="\/([a-z0-9-]+)"/g)) expect(["pruvodce", ...clanky.map((x) => x.slug)]).toContain(cil);
+      for (const [, cil] of html.matchAll(/href="\/([a-z0-9/-]+)"/g)) expect(["pruvodce", ...clanky.map((x) => `pruvodce/${x.slug}`)]).toContain(cil);
+      // Shrnutí „Ve zkratce“ je v rámečku po větách a v textu se neopakuje jako nadpis.
+      expect(c.zkratka.length).toBeGreaterThanOrEqual(3);
+      expect(html).toContain('<h2 id="ve-zkratce">Ve zkratce</h2>');
+      expect(html.match(/Ve zkratce/g)).toHaveLength(1);
+      expect(c.kategorie).toBe("Životní pojištění");
     }
   });
 
@@ -75,8 +80,14 @@ describe("články", () => {
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
     expect(sitemap).toContain("<loc>https://finkontrolka.cz/pruvodce</loc>");
     for (const c of clanky) {
-      expect(html).toContain(`href="/${c.slug}"`);
-      expect(sitemap).toContain(`<loc>https://finkontrolka.cz/${c.slug}</loc>`);
+      expect(html).toContain(`href="/pruvodce/${c.slug}"`);
+      expect(sitemap).toContain(`<loc>https://finkontrolka.cz/pruvodce/${c.slug}</loc>`);
     }
+  });
+
+  it("sekce na homepage odkazuje na články jejich názvem", () => {
+    const html = sekceNaHomepage(clanky);
+    for (const c of clanky) expect(html).toContain(`<a href="/pruvodce/${c.slug}">${c.h1}</a>`);
+    expect(html).not.toMatch(/Číst více/);
   });
 });

@@ -36,11 +36,12 @@ Panel „Pomohla vám kontrola?“ posílá na `/api/ohlas` (`server/ohlasy.ts`)
 
 Texty článků jsou v `docs/clanky/*.md` (metadata, text, zdroje; poznámky pro SEO se na web nedostanou).
 Při každém spuštění Vite z nich `scripts/clanky` vygeneruje statické stránky: výpis `/pruvodce`,
-detail každého článku na adrese z jeho metadat a stránku 404. Vygenerované soubory `.html`
+detail každého článku na `/pruvodce/<název souboru>` a stránku 404. Sekci se třemi články
+na homepage vkládá Vite na místo značky `<!-- clanky-na-homepage -->` v `index.html`. Vygenerované soubory `.html`
 v kořeni nejsou v repozitáři.
 
-Nový článek: přidat soubor do `docs/clanky`, doplnit kategorii a větu do rámečku „Z průvodce“
-v `scripts/clanky/nastaveni.ts`, adresu do `public/sitemap.xml` a do `.gitignore`. Testy hlídají,
+Nový článek: přidat soubor do `docs/clanky`, doplnit větu do rámečku „Z průvodce“
+v `scripts/clanky/nastaveni.ts` a adresu do `public/sitemap.xml`. Kategorie a shrnutí „Ve zkratce“ se berou z článku. Testy hlídají,
 že věta je v článku doslova a že sitemap článek zná. Datum v řádku „Aktualizováno“ se propíše do
 stránky i do strukturovaných dat.
 

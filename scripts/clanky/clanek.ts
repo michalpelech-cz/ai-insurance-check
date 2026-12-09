@@ -15,6 +15,9 @@ export type Cast = Blok | { typ: "vyzva"; vyzva: Vyzva } | { typ: "otazky" };
 
 export interface Clanek {
   slug: string;
+  kategorie: string;
+  /** Shrnutí „Ve zkratce“ po větách. */
+  zkratka: string[];
   title: string;
   popis: string;
   h1: string;
@@ -61,12 +64,19 @@ export function nactiClanek(slug: string, zdroj: string): Clanek {
   const casti = zdroj.split(/^---\s*$/m);
   if (casti.length < 3) throw new Error(`Článek ${slug} nemá očekávané tři části oddělené čarou.`);
   const [hlava, text, pata] = casti;
-  if (pole(hlava, "URL") !== `/${slug}`) throw new Error(`Adresa v článku ${slug} neodpovídá názvu souboru.`);
+  if (pole(hlava, "Doporučená URL") !== `/pruvodce/${slug}`) throw new Error(`Adresa v článku ${slug} neodpovídá názvu souboru.`);
 
   const vse = bloky(text);
   const [prvni, druhy, ...zbytek] = vse;
   if (prvni?.typ !== "nadpis" || prvni.uroven !== 1 || druhy?.typ !== "odstavec") throw new Error(`Článek ${slug} musí začínat nadpisem a jednou větou.`);
   if (prvni.text !== pole(hlava, "H1")) throw new Error(`Nadpis článku ${slug} se liší od údaje H1 v metadatech.`);
+
+  // Shrnutí „Ve zkratce“ stojí hned za úvodní větou; na stránce má vlastní rámeček.
+  const zkratka: string[] = [];
+  if (zbytek[0]?.typ === "nadpis" && zbytek[0].text === "Ve zkratce" && zbytek[1]?.typ === "odstavec") {
+    zkratka.push(...zbytek[1].text.split(/(?<=[.?!])\s+(?=\p{Lu})/u));
+    zbytek.splice(0, 2);
+  }
 
   let datum = "";
   const telo: Cast[] = [];
@@ -104,7 +114,9 @@ export function nactiClanek(slug: string, zdroj: string): Clanek {
     .filter((b): b is Extract<Blok, { typ: "seznam" }> => b.typ === "seznam")
     .flatMap((b) => b.polozky);
 
-  const pocetSlov = [druhy, ...telo].reduce((s, b) => s + slova(b), 0) + otazky.reduce((s, o) => s + o.odpoved.reduce((x, b) => x + slova(b), 0), 0);
+  const pocetSlov =
+    [druhy, { typ: "odstavec" as const, text: zkratka.join(" ") }, ...telo].reduce((s, b) => s + slova(b), 0) +
+    otazky.reduce((s, o) => s + o.odpoved.reduce((x, b) => x + slova(b), 0), 0);
   const obsah = telo
     .filter((b): b is Extract<Blok, { typ: "nadpis" }> => b.typ === "nadpis" && b.uroven === 2)
     .map((b) => ({ text: b.text, kotva: kotva(b.text) }));
@@ -112,6 +124,8 @@ export function nactiClanek(slug: string, zdroj: string): Clanek {
 
   return {
     slug,
+    kategorie: pole(hlava, "Kategorie"),
+    zkratka,
     title: pole(hlava, "Title"),
     popis: pole(hlava, "Meta description"),
     h1: prvni.text,
