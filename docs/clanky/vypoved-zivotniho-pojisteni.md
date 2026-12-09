@@ -6,6 +6,9 @@
 - **Title:** Výpověď životního pojištění: lhůty a odkupné | Finkontrolka (59 znaků)
 - **Meta description:** Výpověď životního pojištění: lhůty podle občanského zákoníku, odkupné a proč nerušit starou smlouvu, dokud vás nepřijmou do nové. (129 znaků)
 - **H1:** Výpověď životního pojištění: co zkontrolovat, než smlouvu ukončíte
+- **Kategorie:** Životní pojištění
+- **Sekce:** Průvodce
+- **Doporučená URL:** /pruvodce/vypoved-zivotniho-pojisteni
 
 ## Osnova (H2/H3)
 
@@ -24,6 +27,10 @@
 # Výpověď životního pojištění: co zkontrolovat, než smlouvu ukončíte
 
 Výpověď životního pojištění s běžným pojistným ukončí pojištění ke konci pojistného období, a pokud pojišťovna výpověď dostane později než šest týdnů před jeho koncem, pojištění skončí až na konci následujícího období ([§ 2807 občanského zákoníku](https://www.zakonyprolidi.cz/cs/2012-89#p2807)).
+
+## Ve zkratce
+
+Výpověď životního pojištění s běžným pojistným ukončí pojištění ke konci pojistného období; pokud ji pojišťovna dostane později než šest týdnů před jeho koncem, pojištění skončí až na konci následujícího období. S výpovědí přicházíte o krytí, proto starou smlouvu nerušte, dokud vás pojišťovna nepřijme do nové a pojištění nezačne platit. Před výpovědí ve smlouvě zkontrolujte pojistné období, typ pojištění, odkupné a poplatky, případné daňové dopady a to, kdo je pojistník. Jde o obecný přehled podle občanského zákoníku, ne o právní radu; rozhoduje vaše konkrétní smlouva a pojistné podmínky.
 
 > **Než smlouvu vypovíte, podívejte se, co vám kryje.** Kontrola ukáže, která rizika máte krytá dobře a kde chybí peníze. Anonymně a zdarma. [Zkontrolovat smlouvu](https://finkontrolka.cz/#nahrat)
 

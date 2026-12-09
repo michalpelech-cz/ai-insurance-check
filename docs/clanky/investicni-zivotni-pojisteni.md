@@ -6,6 +6,9 @@
 - **Title:** Investiční životní pojištění: poplatky | Finkontrolka (53 znaků)
 - **Meta description:** Jak funguje investiční životní pojištění, jak se platba dělí na rizika, poplatky a investice, jak se ptát na odkupné a na co upozorňuje ČNB. (140 znaků)
 - **H1:** Investiční životní pojištění: jak funguje a na co se ptát
+- **Kategorie:** Životní pojištění
+- **Sekce:** Průvodce
+- **Doporučená URL:** /pruvodce/investicni-zivotni-pojisteni
 
 ## Osnova (H2/H3)
 
@@ -24,6 +27,10 @@
 # Investiční životní pojištění: jak funguje a na co se ptát
 
 Investiční životní pojištění je smlouva, která v jednom produktu spojuje pojištění a investování: z pojistného se platí krytí rizik a poplatky a zbytek se investuje do fondů, přičemž riziko ztráty z investice nese pojistník, ne pojišťovna.
+
+## Ve zkratce
+
+Investiční životní pojištění v jednom produktu spojuje pojištění a investování: z pojistného se platí krytí rizik a poplatky a zbytek se investuje do fondů. Riziko ztráty z investice nese pojistník, ne pojišťovna, a podle ČNB nejde o spořicí produkt. Kolik z platby jde na krytí rizik, kolik na poplatky a kolik do investic, se liší smlouvu od smlouvy; zjistíte to ze smlouvy, sazebníku poplatků a výpisu, případně se zeptejte pojišťovny písemně. Při předčasném ukončení může být odkupné nižší než hodnota vašeho účtu, proto starou smlouvu nerušte, dokud vás pojišťovna nepřijme do nové.
 
 > **Máte investiční životní pojištění?** Zkontrolujte, jestli jeho pojistná část kryje velká rizika v potřebné výši. Anonymně a zdarma. [Zkontrolovat smlouvu](https://finkontrolka.cz/#nahrat)
 
