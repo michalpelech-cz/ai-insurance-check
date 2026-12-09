@@ -6,7 +6,7 @@
     <title>Kontrola životního pojištění online, anonymně | Finkontrolka</title>
     <meta
       name="description"
-      content="Nahrajte smlouvu životního pojištění a zjistěte, která rizika máte krytá dobře a kde chybí peníze. Osobní údaje se odstraní ve vašem prohlížeči. Zdarma, bez registrace."
+      content="Nahrajte smlouvu životního pojištění a zjistěte, kde krytí nestačí. Osobní údaje se odstraní ve vašem prohlížeči. Zdarma, bez registrace."
     />
     <link rel="canonical" href="https://finkontrolka.cz/" />
     <meta property="og:type" content="website" />
@@ -32,8 +32,32 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
+            "@type": "WebSite",
+            "@id": "https://finkontrolka.cz/#web",
+            "url": "https://finkontrolka.cz/",
             "name": "Finkontrolka",
+            "inLanguage": "cs",
+            "publisher": { "@id": "https://finkontrolka.cz/#organizace" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://finkontrolka.cz/#aplikace",
+            "name": "Finkontrolka",
+            "url": "https://finkontrolka.cz/",
+            "description": "Anonymní kontrola smlouvy životního pojištění. Osobní údaje se odstraní v prohlížeči a aplikace ukáže, kde krytí nestačí.",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "cs",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CZK" },
+            "provider": { "@id": "https://finkontrolka.cz/#organizace" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://finkontrolka.cz/#organizace",
+            "name": "Finkontrolka",
+            "url": "https://finkontrolka.cz/",
+            "logo": { "@type": "ImageObject", "url": "https://finkontrolka.cz/icon-512.png" },
             "slogan": "Posviťte si na své finance",
             "legalName": "SuperWP, s.r.o.",
             "taxID": "19382987",
@@ -149,6 +173,7 @@
         <nav class="nav-links" aria-label="Hlavní">
           <a href="#jak-to-funguje">Jak to funguje</a>
           <a href="#pruvodce">Průvodce</a>
+          <a href="/clanky">Články</a>
           <a href="#caste-otazky">Časté otázky</a>
           <span class="privacy-pill"><i data-i="lock-open" data-s="14"></i>Zdarma · bez registrace</span>
         </nav>
@@ -279,6 +304,7 @@
           <div class="guide-intro">
             <h2>Na co se u životního pojištění dívat</h2>
             <p class="head-side">Dobrá smlouva neznamená co nejvíc připojištění. Znamená, že vás podrží při událostech, které by domácnost finančně nezvládla.</p>
+            <a class="guide-link" href="/kontrola-zivotniho-pojisteni">Jak zkontrolovat životní pojištění krok za krokem<i data-i="arrow-right" data-s="16"></i></a>
           </div>
           <ol class="guide-points">
             <li><span class="point-no">01</span><div><h3>Kryje velká rizika, ne drobnosti</h3><p>Základ tvoří invalidita, závažná onemocnění a smrt, pokud na vašem příjmu někdo závisí. Denní odškodné nebo pobyt v nemocnici jsou doplněk, ne jádro.</p></div></li>
@@ -404,8 +430,8 @@
           </address>
         </div>
         <div class="footer-bottom">
-          <span>Orientační hodnocení, nenahrazuje finanční poradenství.</span>
-          <span><a href="/zdroje.html">Zdroje a metodika</a> · <a href="/soukromi.html">Soukromí a podmínky</a> · © 2026 SuperWP, s.r.o.</span>
+          <span>Orientační hodnocení, nenahrazuje finanční poradenství. Obsah připravuje Finkontrolka, aktualizováno <time datetime="2026-12-09">9. 12. 2026</time>.</span>
+          <span><a href="/clanky">Články</a> · <a href="/zdroje.html">Zdroje a metodika</a> · <a href="/soukromi.html">Soukromí a podmínky</a> · © 2026 SuperWP, s.r.o.</span>
         </div>
       </footer>
     </div>

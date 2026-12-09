@@ -1,0 +1,33 @@
+/**
+ * Vygeneruje statické stránky článků z docs/clanky do kořene projektu, odkud je sestaví Vite
+ * stejně jako ostatní stránky. Vygenerované soubory se do repozitáře neukládají.
+ */
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { nactiClanek } from "./clanek";
+import { CLANKY } from "./nastaveni";
+import { type Polozka, stranka404, strankaClanku, strankaVypisu } from "./stranky";
+
+const SLOZKA = "docs/clanky";
+
+/** Články v pořadí pro výpis. Každý soubor musí mít nastavení a naopak. */
+export function nactiClanky(koren = "."): Polozka[] {
+  const soubory = readdirSync(join(koren, SLOZKA))
+    .filter((s) => s.endsWith(".md"))
+    .map((s) => s.slice(0, -3));
+  const chybi = soubory.filter((s) => !CLANKY.some((c) => c.slug === s));
+  if (chybi.length) throw new Error(`Článek bez nastavení v scripts/clanky/nastaveni.ts: ${chybi.join(", ")}`);
+  return CLANKY.map((n) => ({ ...nactiClanek(n.slug, readFileSync(join(koren, SLOZKA, `${n.slug}.md`), "utf8")), ...n }));
+}
+
+/** Zapíše stránky a vrátí jejich soubory (vstupy pro Vite). */
+export function vygenerujClanky(koren = "."): string[] {
+  const clanky = nactiClanky(koren);
+  const stranky: [string, string][] = [
+    ["clanky.html", strankaVypisu(clanky)],
+    ["404.html", stranka404()],
+    ...clanky.map((c): [string, string] => [`${c.slug}.html`, strankaClanku(c, clanky.filter((x) => x.slug !== c.slug).slice(0, 3))]),
+  ];
+  for (const [soubor, obsah] of stranky) writeFileSync(join(koren, soubor), obsah);
+  return stranky.map(([soubor]) => soubor);
+}

@@ -22,3 +22,10 @@ data/mereni/
 # Výstupy testů v prohlížeči
 test-results/
 playwright-report/
+
+# Stránky článků generované z docs/clanky (scripts/clanky)
+/clanky.html
+/404.html
+/kontrola-zivotniho-pojisteni.html
+/investicni-zivotni-pojisteni.html
+/vypoved-zivotniho-pojisteni.html

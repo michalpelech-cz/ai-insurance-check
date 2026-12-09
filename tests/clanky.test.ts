@@ -1,0 +1,82 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { nactiClanky } from "../scripts/clanky";
+import { bloky, kotva, radek } from "../scripts/clanky/markdown";
+import { strankaClanku, strankaVypisu } from "../scripts/clanky/stranky";
+
+const clanky = nactiClanky();
+const bezMezer = (s: string) => s.replace(/\s+/g, " ");
+
+describe("převod Markdownu", () => {
+  it("rozezná nadpisy, seznamy, citace a tabulky", () => {
+    const b = bloky("# Nadpis\n\nPrvní\nřádek.\n\n- a\n- b\n\n1. x\n2. y\n\n> citace\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n");
+    expect(b.map((x) => x.typ)).toEqual(["nadpis", "odstavec", "seznam", "seznam", "citace", "tabulka"]);
+    expect(b[1]).toMatchObject({ text: "První řádek." });
+    expect(b[3]).toMatchObject({ cislovany: true, polozky: ["x", "y"] });
+    expect(b[5]).toMatchObject({ hlavicka: ["A", "B"], radky: [["1", "2"]] });
+  });
+
+  it("značky HTML nepřebírá a odkazy rozlišuje na vlastní a cizí", () => {
+    expect(radek('<script>alert(1)</script> "x"')).toBe("&lt;script&gt;alert(1)&lt;/script&gt; &quot;x&quot;");
+    expect(radek("[Kontrola](https://finkontrolka.cz/#nahrat) a [článek](/vypoved-zivotniho-pojisteni)")).toBe(
+      '<a href="/#nahrat">Kontrola</a> a <a href="/vypoved-zivotniho-pojisteni">článek</a>',
+    );
+    expect(radek("[§ 2805 písm. a)](https://www.zakonyprolidi.cz/cs/2012-89#p2805)")).toBe(
+      '<a href="https://www.zakonyprolidi.cz/cs/2012-89#p2805" target="_blank" rel="noopener noreferrer">§ 2805 písm. a)</a>',
+    );
+    expect(radek("[klik](javascript:alert(1))")).not.toContain("href");
+    expect(kotva("Výpověď, nebo odstoupení?")).toBe("vypoved-nebo-odstoupeni");
+  });
+});
+
+describe("články", () => {
+  it("načte všechny tři s titulkem, popisem, otázkami a zdroji", () => {
+    expect(clanky.map((c) => c.slug)).toEqual(["kontrola-zivotniho-pojisteni", "investicni-zivotni-pojisteni", "vypoved-zivotniho-pojisteni"]);
+    for (const c of clanky) {
+      expect(c.title.length).toBeLessThanOrEqual(60);
+      expect(c.popis.length).toBeLessThanOrEqual(155);
+      expect(c.title).not.toMatch(/znaků/);
+      expect(c.otazky.length).toBeGreaterThanOrEqual(4);
+      expect(c.zdroje.length).toBeGreaterThan(0);
+      expect(c.datumIso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it("věta do rámečku „Z článku“ je v článku doslova", () => {
+    for (const c of clanky) expect(bezMezer(readFileSync(`docs/clanky/${c.slug}.md`, "utf8"))).toContain(bezMezer(c.veta));
+  });
+
+  it("stránka článku má strukturovaná data a nic z poznámek pro SEO", () => {
+    for (const c of clanky) {
+      const html = strankaClanku(
+        c,
+        clanky.filter((x) => x !== c),
+      );
+      expect(html).not.toMatch(/Poznámky pro SEO|Osnova \(H2|Zástupné texty|znaků\)/);
+      expect(html).toContain(`<link rel="canonical" href="https://finkontrolka.cz/${c.slug}" />`);
+      const data = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)![1]);
+      const typy = data["@graph"].map((x: { "@type": string }) => x["@type"]);
+      expect(typy).toEqual(["Article", "BreadcrumbList", "FAQPage"]);
+      const faq = data["@graph"][2].mainEntity;
+      expect(faq).toHaveLength(c.otazky.length);
+      // Strukturovaná data odpovídají viditelným otázkám.
+      for (const o of faq) {
+        expect(html).toContain(`<h3>${radek(o.name)}</h3>`);
+        expect(o.acceptedAnswer.text.length).toBeGreaterThan(20);
+        expect(o.acceptedAnswer.text).not.toMatch(/\]\(|\*\*/);
+      }
+      // Odkazy na ostatní články vedou na existující stránky.
+      for (const [, cil] of html.matchAll(/href="\/([a-z0-9-]+)"/g)) expect(["clanky", ...clanky.map((x) => x.slug)]).toContain(cil);
+    }
+  });
+
+  it("výpis odkazuje na všechny články a sitemap je zná", () => {
+    const html = strankaVypisu(clanky);
+    const sitemap = readFileSync("public/sitemap.xml", "utf8");
+    expect(sitemap).toContain("<loc>https://finkontrolka.cz/clanky</loc>");
+    for (const c of clanky) {
+      expect(html).toContain(`href="/${c.slug}"`);
+      expect(sitemap).toContain(`<loc>https://finkontrolka.cz/${c.slug}</loc>`);
+    }
+  });
+});

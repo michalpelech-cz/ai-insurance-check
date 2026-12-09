@@ -32,6 +32,18 @@ Panel „Pomohla vám kontrola?“ posílá na `/api/ohlas` (`server/ohlasy.ts`)
 - `index.html` je statická homepage (obsah pro vyhledávače) a kostra kroků; `src/main.ts` přepíná kroky přes History API a drží stav jen v paměti stránky.
 - Vzhled vychází z `design/kontrola-pojisteni.pen`.
 
+## Články
+
+Texty článků jsou v `docs/clanky/*.md` (metadata, text, zdroje; poznámky pro SEO se na web nedostanou).
+Při každém spuštění Vite z nich `scripts/clanky` vygeneruje statické stránky: výpis `/clanky`,
+detail každého článku na adrese z jeho metadat a stránku 404. Vygenerované soubory `.html`
+v kořeni nejsou v repozitáři.
+
+Nový článek: přidat soubor do `docs/clanky`, doplnit kategorii a větu do rámečku „Z článku“
+v `scripts/clanky/nastaveni.ts`, adresu do `public/sitemap.xml` a do `.gitignore`. Testy hlídají,
+že věta je v článku doslova a že sitemap článek zná. Datum v řádku „Aktualizováno“ se propíše do
+stránky i do strukturovaných dat.
+
 ## Spuštění
 
 ```bash

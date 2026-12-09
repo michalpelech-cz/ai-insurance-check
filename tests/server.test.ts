@@ -175,13 +175,35 @@ describe("web", () => {
     expect(r.headers.get("cache-control")).toContain("immutable");
   });
 
+  it("články a jejich výpis vydá na adresách bez přípony", async () => {
+    for (const cesta of ["/clanky", "/kontrola-zivotniho-pojisteni", "/investicni-zivotni-pojisteni", "/vypoved-zivotniho-pojisteni"]) {
+      const r = await fetch(adresa + cesta);
+      expect(r.status).toBe(200);
+      expect(r.headers.get("content-type")).toBe("text/html; charset=utf-8");
+      expect(r.headers.get("content-security-policy")).toContain("script-src 'self'");
+      expect(await r.text()).toContain(`<link rel="canonical" href="https://finkontrolka.cz${cesta}"`);
+    }
+    expect((await fetch(`${adresa}/.well-known/security.txt`)).status).toBe(200);
+  });
+
+  it("na neexistující adrese vrátí stránku 404 s odkazy, ne holý text", async () => {
+    const r = await fetch(`${adresa}/tohle-tu-neni`);
+    expect(r.status).toBe(404);
+    expect(r.headers.get("content-type")).toBe("text/html; charset=utf-8");
+    const html = await r.text();
+    expect(html).toContain('content="noindex"');
+    expect(html).toContain('href="/clanky"');
+  });
+
   it("neznámou, vadnou ani cizí cestu nevydá", async () => {
     expect((await fetch(`${adresa}/neexistuje`)).status).toBe(404);
     expect((await fetch(`${adresa}/%`)).status).toBe(400);
     for (const cesta of ["/..%2fpackage.json", "/..%2f..%2fetc%2fpasswd", "/%2e%2e/server/index.ts"]) {
       const r = await fetch(adresa + cesta);
       expect([403, 404]).toContain(r.status);
-      expect(await r.text()).not.toContain("finkontrolka");
+      // Odpovědí smí být jen stránka 404, nikdy obsah souboru mimo web.
+      const telo = await r.text();
+      for (const cizi of ['"dependencies"', "root:", "createServer"]) expect(telo).not.toContain(cizi);
     }
   });
 });

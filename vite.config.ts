@@ -1,6 +1,10 @@
 /// <reference types="vitest/config" />
 import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
+import { vygenerujClanky } from "./scripts/clanky";
+
+/** Stránky článků vznikají z docs/clanky při každém spuštění Vite, pro vývoj i pro sestavení. */
+const STRANKY_CLANKU = vygenerujClanky();
 
 /** Jednopísmenné předložky a částky nesmí zůstat na konci řádku. */
 function pevneMezery(text: string): string {
@@ -17,6 +21,14 @@ function pevneMezery(text: string): string {
 function statickaStranka(): Plugin {
   return {
     name: "staticka-stranka",
+    // Při vývoji: adresy bez přípony (/clanky, /nazev-clanku) vedou na vygenerované stránky, jako na ostrém serveru.
+    configureServer(server) {
+      server.middlewares.use((req, _res, dalsi) => {
+        const cesta = (req.url ?? "").split("?")[0].slice(1);
+        if (STRANKY_CLANKU.includes(`${cesta}.html`)) req.url = `/${cesta}.html`;
+        dalsi();
+      });
+    },
     transformIndexHtml(html) {
       const sIkonami = html.replace(
         /<i data-i="([a-z0-9-]+)"(?: data-s="(\d+)")?(?: class="([^"]*)")?><\/i>/g,
@@ -39,7 +51,7 @@ function statickaStranka(): Plugin {
 
 export default defineConfig({
   plugins: [statickaStranka()],
-  build: { rollupOptions: { input: ["index.html", "soukromi.html", "zdroje.html"] } },
+  build: { rollupOptions: { input: ["index.html", "soukromi.html", "zdroje.html", ...STRANKY_CLANKU] } },
   server: {
     proxy: { "/api": "http://localhost:8787" },
   },

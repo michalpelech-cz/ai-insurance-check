@@ -55,6 +55,10 @@ test("úvodní stránka nenačítá nic od třetích stran", async ({ page }) =>
   await page.goto("/zdroje.html");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zdroje a metodika");
   await expect(page.locator('main a[href^="https://www.cssz.gov.cz/"]').first()).toBeVisible();
+  await page.goto("/clanky");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Články o životním pojištění");
+  await page.goto("/investicni-zivotni-pojisteni");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Investiční životní pojištění");
   expect(cizi).toEqual([]);
 });
 
@@ -282,4 +286,28 @@ test("ukázková smlouva projde všemi kroky a do AI ani do statistik nic nepoš
   await page.locator("#vyhodnotit").click();
   await expect(page.locator("#pdf")).toBeVisible();
   expect(odeslano.filter((o) => ["/api/extract", "/api/statistika", "/api/limit"].includes(o.cesta))).toEqual([]);
+});
+
+test("články: z homepage na výpis, filtr kategorií, detail a zpět ke kontrole", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".guide-link").click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Jak zkontrolovat životní pojištění");
+  await page.locator(".art-crumbs a").click();
+  await expect(page).toHaveURL(/\/clanky$/);
+  // Filtr nechá jen články zvolené kategorie.
+  await page.getByRole("button", { name: "Ukončení smlouvy" }).click();
+  await expect(page.locator(".art-featured")).toBeHidden();
+  await expect(page.locator(".art-row:visible")).toHaveCount(1);
+  await page.locator(".art-row:visible").click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Výpověď životního pojištění");
+  // Otázky jsou rozbalovací a tabulka lhůt se vykreslila.
+  await expect(page.locator(".art-table tbody tr")).toHaveCount(6);
+  const otazka = page.locator(".art-faq details").nth(1);
+  await expect(otazka.locator("p")).toBeHidden();
+  await otazka.locator("summary").click();
+  await expect(otazka.locator("p")).toBeVisible();
+  // Výzva v článku vede na nahrání smlouvy na homepage.
+  await page.locator(".art-cta-btn").first().click();
+  await expect(page).toHaveURL(/\/#nahrat$/);
+  await expect(page.locator("#vybrat")).toBeVisible();
 });

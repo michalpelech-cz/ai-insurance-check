@@ -132,7 +132,7 @@ Nepotřebujete účet a telefonní číslo nezadáváte. Finkontrolka neprodáv
 
 Průvodce výše si můžete projít sami se smlouvou v ruce. Pokud nechcete částky porovnávat ručně, nahrajte PDF do Finkontrolky. Osobní údaje se odstraní ve vašem prohlížeči a aplikace porovná každé riziko s minimem a optimem pro vaši domácnost. Výsledek si můžete stáhnout v PDF. Jednotlivé kroky popisuje [úvodní stránka](https://finkontrolka.cz/#jak-to-funguje).
 
-Služba je ve zkušebním provozu. Zatím čte PDF, ne fotky ani skeny.
+Zatím čte PDF, ne fotky ani skeny.
 
 Než uvažujete o ukončení smlouvy, projděte si [Výpověď životního pojištění](/vypoved-zivotniho-pojisteni).
 

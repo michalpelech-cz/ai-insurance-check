@@ -57,6 +57,8 @@ export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
   }
   // Kroky kontroly jsou jedna stránka; adresu /kontrola obslouží index.html.
   if (rel === "/" || rel === "/kontrola") rel = "/index.html";
+  // Články a jejich výpis mají adresy bez přípony.
+  else if (!extname(rel) && rel.length > 1 && existsSync(join(KOREN, `${rel}.html`))) rel = `${rel}.html`;
   const soubor = normalize(join(KOREN, rel));
   if (!soubor.startsWith(KOREN + sep) || rel.includes("\0")) {
     res.writeHead(403).end();
@@ -79,6 +81,12 @@ export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
     });
     res.end(obsah);
   } catch {
-    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("Stránka nenalezena.");
+    const nenalezeno = await readFile(join(KOREN, "404.html")).catch(() => null);
+    if (!nenalezeno) {
+      res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("Stránka nenalezena.");
+      return;
+    }
+    res.writeHead(404, { "content-type": TYPY[".html"], "cache-control": "no-cache", "x-content-type-options": "nosniff", "content-security-policy": CSP });
+    res.end(nenalezeno);
   }
 }

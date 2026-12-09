@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://finkontrolka.cz/</loc></url>
-  <url><loc>https://finkontrolka.cz/soukromi.html</loc></url>
-  <url><loc>https://finkontrolka.cz/zdroje.html</loc></url>
+  <url><loc>https://finkontrolka.cz/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://finkontrolka.cz/clanky</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://finkontrolka.cz/kontrola-zivotniho-pojisteni</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://finkontrolka.cz/investicni-zivotni-pojisteni</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://finkontrolka.cz/vypoved-zivotniho-pojisteni</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://finkontrolka.cz/zdroje.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://finkontrolka.cz/soukromi.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
