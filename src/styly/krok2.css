@@ -223,6 +223,44 @@
 .bubble[hidden] {
   display: none;
 }
+.hide-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #eef4ff;
+  border-bottom: 1px solid #d5e2fb;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3a4440;
+}
+.hide-tip[hidden] {
+  display: none;
+}
+.hide-tip .ik {
+  flex: none;
+  color: #2f5bd3;
+}
+.hide-tip p {
+  flex: 1;
+  margin: 0;
+}
+.hide-tip b {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.ht-dismiss {
+  flex: none;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2f5bd3;
+}
 .hidden-strip {
   display: flex;
   flex-wrap: wrap;

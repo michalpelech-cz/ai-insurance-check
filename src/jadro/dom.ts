@@ -17,6 +17,7 @@ import rotateCcw from "lucide-static/icons/rotate-ccw.svg?raw";
 import search from "lucide-static/icons/search.svg?raw";
 import share2 from "lucide-static/icons/share-2.svg?raw";
 import shield from "lucide-static/icons/shield.svg?raw";
+import textSelect from "lucide-static/icons/text-select.svg?raw";
 import thumbsDown from "lucide-static/icons/thumbs-down.svg?raw";
 import thumbsUp from "lucide-static/icons/thumbs-up.svg?raw";
 import triangleAlert from "lucide-static/icons/triangle-alert.svg?raw";
@@ -42,6 +43,7 @@ const IKONY = {
   shield,
   calendar,
   "eye-off": eyeOff,
+  "text-select": textSelect,
   flag,
   "file-plus": filePlus,
   "triangle-alert": triangleAlert,

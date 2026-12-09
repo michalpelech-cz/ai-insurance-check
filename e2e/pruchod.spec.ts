@@ -81,9 +81,13 @@ test("fakturu místo smlouvy zastaví už při nahrání a nic neodešle k rozpo
 test("stejný text se k rozpoznání podruhé neposílá", async ({ page }) => {
   const odeslano = await nahradServer(page);
   await nahrajSmlouvu(page);
+  // Zavřená nápověda ke skrývání se po návratu do kroku znovu neukáže.
+  await page.locator("#napoveda-rozumim").click();
+  await expect(page.locator("#napoveda-skryti")).toBeHidden();
   await page.locator("#odeslat").click();
   await expect(page.locator("#pokracovat")).toBeVisible();
   await page.goBack();
+  await expect(page.locator("#napoveda-skryti")).toBeHidden();
   await page.locator("#odeslat").click();
   await expect(page.locator("#pokracovat")).toBeVisible();
   expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(1);
@@ -118,12 +122,16 @@ test("celá kontrola: osobní údaje neopustí prohlížeč", async ({ page }) =
   await expect(dokument).toContainText("1 500 000 Kč");
   expect(odeslano.filter((o) => o.cesta === "/api/extract")).toHaveLength(0);
 
+  // Nápověda ke skrývání je vidět, dokud ji člověk nezavře nebo něco neskryje.
+  await expect(page.locator("#napoveda-skryti")).toContainText("Chcete skrýt ještě něco dalšího?");
+
   // Jméno bez popisku zůstalo; uživatel ho skryje ručně a nahlásí jen typ údaje.
   await expect(dokument).toContainText(PORADCE);
   await oznac(page, PORADCE);
   await page.locator("#skryt-vyber").click();
   await expect(dokument).not.toContainText(PORADCE);
   await expect(dokument).toContainText("SKRYTO");
+  await expect(page.locator("#napoveda-skryti")).toBeHidden();
   await page.locator('.hs-chips [data-typ="jmeno"]').click();
   await expect(page.locator("#co-skryto")).toBeHidden();
 

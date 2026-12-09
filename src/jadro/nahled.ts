@@ -43,6 +43,9 @@ function radekHtml(radek: string, vzor: RegExp | null): string {
   return out + zvyrazni(radek.slice(od));
 }
 
+/** Nápověda ke skrývání už byla zavřena nebo využita. Jen v paměti stránky, nic se neukládá. */
+let napovedaZavrena = false;
+
 /** Posluchače navěšené mimo krok (výběr textu); při dalším vykreslení se zruší. */
 let uklid: AbortController | null = null;
 
@@ -63,7 +66,7 @@ export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: st
     <section class="step">
       <div class="header-copy">
         <h1>Tohle je vše, co uvidí AI.</h1>
-        <p class="lead">Jména, adresy, kontakty, čísla účtů i číslo smlouvy jsme odstranili nebo nahradili zástupnými značkami. Z rodného čísla zůstal jen věk a pohlaví. Prohledejte text a ověřte, že v něm nic osobního nezůstalo.</p>
+        <p class="lead">Jména, adresy, kontakty, čísla účtů i číslo smlouvy jsme odstranili nebo nahradili zástupnými značkami. Z rodného čísla zůstal jen věk a pohlaví. Prohledejte text a ověřte, že v něm nic osobního nezůstalo. Cokoli dalšího můžete myší označit a skrýt.</p>
       </div>
       ${volby.chyba ? `<p class="alert" role="alert">${ikona("circle-alert", 18)}${esc(volby.chyba)}</p>` : ""}
       <div class="text-viewer">
@@ -90,6 +93,11 @@ export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: st
             <span class="bubble" id="bublina" role="status" hidden></span>
             <button type="button" class="icon-btn" id="stahnout-text" title="Stáhnout text" aria-label="Stáhnout text">${ikona("download", 15)}</button>
           </div>
+        </div>
+        <div class="hide-tip" id="napoveda-skryti"${napovedaZavrena ? " hidden" : ""}>
+          ${ikona("text-select", 16)}
+          <p><b>Chcete skrýt ještě něco dalšího?</b> Označte ho myší (na mobilu podržte prst) a klikněte na „Skrýt označené“.</p>
+          <button type="button" class="ht-dismiss" id="napoveda-rozumim">Rozumím</button>
         </div>
         <div class="hidden-strip" id="co-skryto" hidden>
           <span class="hs-done">${ikona("circle-check")}Skryto.</span>
@@ -186,8 +194,19 @@ export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: st
   };
   const lzeSkryt = (oznaceno: string) => !oznaceno.includes("\n") && !/[[\]]/.test(oznaceno) && text.includes(oznaceno);
 
+  const zavriNapovedu = () => {
+    napovedaZavrena = true;
+    $("napoveda-skryti").hidden = true;
+  };
+  $("napoveda-rozumim").addEventListener("click", zavriNapovedu);
+
+  /** Text označený ve chvíli, kdy prst nebo myš stiskly plovoucí tlačítko; dotyk výběr často zruší dřív, než přijde kliknutí. */
+  let drzeny: string | null = null;
+  const dotykem = window.matchMedia("(pointer: coarse)").matches;
+
   /** Tlačítko v liště a plovoucí bublina se řídí tím, jestli je něco označeno. */
   function vyberZmenen() {
+    if (drzeny) return;
     const v = vyber();
     tlacitko.classList.toggle("idle", !v);
     if (!v || !lzeSkryt(v.text)) {
@@ -199,24 +218,26 @@ export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: st
     popover.hidden = false;
     const sirka = popover.offsetWidth;
     const vlevo = Math.min(Math.max(8, r.left - obal.left + r.width / 2 - sirka / 2), obal.width - sirka - 8);
-    // Nad výběrem; když by bublina vyjela z rámečku, dá se pod něj.
+    // Nad výběrem; když by bublina vyjela z rámečku, dá se pod něj. Při výběru prstem je nad výběrem nabídka systému, proto vždy pod něj.
     const nahore = r.top - obal.top - popover.offsetHeight - 8;
     popover.style.left = `${vlevo}px`;
-    popover.style.top = `${nahore < 4 ? r.bottom - obal.top + 8 : nahore}px`;
+    popover.style.top = `${nahore < 4 || dotykem ? r.bottom - obal.top + (dotykem ? 28 : 8) : nahore}px`;
   }
   document.addEventListener("selectionchange", vyberZmenen, { signal: uklid.signal });
   dokument.addEventListener("scroll", () => (popover.hidden = true));
 
   const skryj = () => {
-    const v = vyber();
-    if (!v) return bublina("Nejdřív označte text");
-    if (!lzeSkryt(v.text)) return bublina("Označte jen souvislý kus textu na jednom řádku");
+    const oznaceno = vyber()?.text ?? drzeny;
+    drzeny = null;
+    if (!oznaceno) return bublina("Nejdřív označte text");
+    if (!lzeSkryt(oznaceno)) return bublina("Označte jen souvislý kus textu na jednom řádku");
     // Hlášení se připraví z textu před skrytím, odejde až po výběru typu údaje.
-    const pripravene = hlaseniOSkryti(text, v.text, "jine");
-    text = text.split(v.text).join("[SKRYTO]");
+    const pripravene = hlaseniOSkryti(text, oznaceno, "jine");
+    text = text.split(oznaceno).join("[SKRYTO]");
     volby.zmena(text);
     window.getSelection()?.removeAllRanges();
     $("bublina").hidden = true;
+    zavriNapovedu();
     prekresli();
     const pruh = $("co-skryto");
     pruh.hidden = false;
@@ -231,6 +252,16 @@ export function krokNahled(kam: HTMLElement, vychozi: string, volby: { chyba: st
   tlacitko.addEventListener("click", skryj);
   // Kliknutí na bublinu nesmí zrušit výběr dřív, než se zpracuje.
   popover.addEventListener("mousedown", (e) => e.preventDefault());
+  popover.addEventListener("pointerdown", () => {
+    const v = vyber();
+    drzeny = v && lzeSkryt(v.text) ? v.text : null;
+    // Když kliknutí nepřijde (prst sjel jinam), výběr se přestane držet.
+    window.setTimeout(() => {
+      if (!drzeny) return;
+      drzeny = null;
+      vyberZmenen();
+    }, 1500);
+  });
   popover.addEventListener("click", skryj);
   tlacitko.addEventListener("mousedown", (e) => e.preventDefault());
 
