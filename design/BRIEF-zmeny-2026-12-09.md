@@ -105,3 +105,45 @@ je odkaz „Průvodce“.
   V návrhu: „Výpověď životního pojištění: co zkontrolovat“, „Jak vysoká má
   být pojistná částka u invalidity“, „Klesající, nebo pevná pojistná
   částka? Kdy která dává smysl“.
+
+---
+
+# OG obrázek pro články (šablona)
+
+Návrh: frame `OG článek – šablona` (a dva testy s dlouhým nadpisem). Ukázky:
+`design/exports/og-clanek/`. Generovat např. přes Satori / `@vercel/og`
+nebo Playwright screenshot HTML šablony. Velikost 1200 × 630 px.
+
+## Rozložení (svislý flex, padding 56 × 72 px)
+
+1. **Horní lišta** (`space-between`):
+   - vlevo logo: kroužek 36 px (`#C8F06E` 18 % průhlednost) s tečkou
+     16 px `#C8F06E` a září (`0 0 10px #C8F06EB3`), wordmark Geist 28 px,
+     „fin“ 700 `#C8F06E`, „kontrolka“ 600 bíle, letter-spacing −0,8 px,
+   - vpravo „Průvodce životním pojištěním“, Geist 20 px, 500, `#BFD8CB`.
+2. **Pružná mezera.** Blok s nadpisem se drží u spodní části, takže se při
+   2 i 3 řádcích roste nahoru.
+3. **Blok nadpisu** (mezera 22 px):
+   - **štítek** = proměnná `{kategorie}` (Kontrola / Investiční / Výpověď…):
+     limetkový podklad `#C8F06E`, radius 999, padding 8 × 16, text Geist
+     20 px 600 `#0D3B2C`,
+   - **nadpis** = proměnná `{nazev}`: Geist 62 px, 600, letter-spacing
+     −2 px, line-height 1,08, bílá, max. šířka 1000 px, max. 3 řádky.
+4. Mezera 36 px.
+5. **Spodní lišta** (horní linka 1 px `#2A5A48`, padding nahoře 20 px):
+   vlevo „Posviťte si na své finance“ 20 px `#BFD8CB`, vpravo
+   „finkontrolka.cz“ 20 px 600 `#C8F06E`.
+
+Podklad `#0D3B2C`. Vpravo nahoře jemná radiální záře: kruh 720 px na
+pozici (780, −300), `#C8F06E` 12 % → 0 %.
+
+## Délka nadpisu
+
+- 44 znaků (nadpis karty) = 2 řádky, 67 znaků (plné H1) = 2 řádky.
+  Rezerva je zhruba na 100 znaků ve 3 řádcích.
+- Pokud by nadpis přesto přesáhl 3 řádky, zmenšit písmo na 54 px. Nikdy
+  ho neořezávat.
+- Mezi jednopísmenné předložky a následující slovo vkládat nezlomitelnou
+  mezeru (`z&nbsp;pojistného`, `u&nbsp;invalidity`).
+- Soubor ukládat jako `/og/pruvodce/{slug}.png` a odkazovat v `og:image`
+  i `twitter:image` daného článku.
