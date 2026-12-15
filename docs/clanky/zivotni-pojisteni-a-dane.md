@@ -31,7 +31,6 @@
 - Časté otázky
 
 ---
-
 # Životní pojištění a daně: odpočet pojistného a dodanění při zrušení
 
 Pojistné na životní pojištění si můžete odečíst od základu daně jen tehdy, když smlouva splňuje podmínky soukromého životního pojištění podle zákona o daních z příjmů; za rok 2026 lze odečíst nejvýše 48 000 Kč, a to dohromady s penzijním spořením a dalšími produkty spoření na stáří ([§ 15 odst. 6 zákona o daních z příjmů](https://www.zakonyprolidi.cz/cs/1992-586#p15)).
@@ -101,6 +100,8 @@ Příjmem se pak stane součet pojistného, které jste si odečetli za bezprost
 
 U smluv uzavřených před rokem 2024 je princip stejný: když si necháte odkupné vyplatit na účet, příjmem jsou částky, o které jste si snížili základ daně v uplynulých 10 letech ([FS 2025](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025)). Příklad Finanční správy: smlouva z roku 2012, mimořádný výběr v roce 2025; klient v přiznání za rok 2025 dodaní, oč si snižoval základ daně od roku 2015 (tamtéž).
 
+Kdy na odkupné vzniká nárok a kdy ho pojišťovna vyplatí, popisuje průvodce [Odkupné ze životního pojištění](/pruvodce/odkupne-zivotni-pojisteni).
+
 ### Kdy se nedodaňuje
 
 - **Splnili jste podmínky.** Smlouva z roku 2012 sjednaná do 70 let, klient ji v 62 letech vypoví a nechá si vyplatit odkupné: podle Finanční správy nemá žádné daňové povinnosti (tamtéž).
@@ -163,7 +164,6 @@ Smlouvou a potvrzením pojišťovny o pojistném zaplaceném za uplynulý rok,
 Aktualizováno: 15. 12. 2026
 
 ---
-
 ## Zdroje
 
 - Zákon č. 586/1992 Sb., o daních z příjmů, § 8 odst. 1 písm. f) a odst. 6, § 15 odst. 6 a 7, § 15a odst. 1 a 3, § 15b odst. 1, 3, 4, 5 a 6, § 35ba, § 36 odst. 2 písm. k), § 38l odst. 1 písm. j) – [konsolidované znění na zakonyprolidi.cz](https://www.zakonyprolidi.cz/cs/1992-586), znění účinné 1. 8.–31. 12. 2026 (verze 157); [oficiální znění v e-Sbírce](https://www.e-sbirka.cz/sb/1992/586) (ověřeno 15. 12. 2026). Znění účinné od 1. 1. 2027 (verze 158) tato ustanovení nemění (porovnáno 15. 12. 2026).

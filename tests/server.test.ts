@@ -181,6 +181,8 @@ describe("web", () => {
       "/pruvodce/kontrola-zivotniho-pojisteni",
       "/pruvodce/investicni-zivotni-pojisteni",
       "/pruvodce/vypoved-zivotniho-pojisteni",
+      "/pruvodce/odkupne-zivotni-pojisteni",
+      "/pruvodce/zivotni-pojisteni-a-dane",
     ]) {
       const r = await fetch(adresa + cesta);
       expect(r.status).toBe(200);

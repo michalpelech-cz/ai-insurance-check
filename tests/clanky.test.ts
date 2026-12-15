@@ -32,8 +32,14 @@ describe("převod Markdownu", () => {
 });
 
 describe("články", () => {
-  it("načte všechny tři s titulkem, popisem, otázkami a zdroji", () => {
-    expect(clanky.map((c) => c.slug)).toEqual(["kontrola-zivotniho-pojisteni", "investicni-zivotni-pojisteni", "vypoved-zivotniho-pojisteni"]);
+  it("načte všechny s titulkem, popisem, otázkami a zdroji", () => {
+    expect(clanky.map((c) => c.slug)).toEqual([
+      "kontrola-zivotniho-pojisteni",
+      "investicni-zivotni-pojisteni",
+      "vypoved-zivotniho-pojisteni",
+      "odkupne-zivotni-pojisteni",
+      "zivotni-pojisteni-a-dane",
+    ]);
     for (const c of clanky) {
       expect(c.title.length).toBeLessThanOrEqual(60);
       expect(c.popis.length).toBeLessThanOrEqual(155);
@@ -95,8 +101,10 @@ describe("články", () => {
 
   it("sekce na homepage odkazuje na články jejich názvem", () => {
     const html = sekceNaHomepage(clanky);
-    for (const c of clanky) expect(html).toContain(`<a href="/pruvodce/${c.slug}">${c.karta.nadpis}</a>`);
-    expect(clanky.map((c) => c.karta.stitek)).toEqual(["Kontrola", "Investiční", "Výpověď"]);
+    // Na homepage jsou první tři, ostatní najde čtenář ve výpisu.
+    for (const c of clanky.slice(0, 3)) expect(html).toContain(`<a href="/pruvodce/${c.slug}">${c.karta.nadpis}</a>`);
+    expect(html.match(/class="ga-item"/g)).toHaveLength(3);
+    expect(clanky.map((c) => c.karta.stitek)).toEqual(["Kontrola", "Investiční", "Výpověď", "Odkupné", "Daně"]);
     // Štítek neopakuje název kategorie, ten už je v nadpisu sekce.
     expect(html).not.toContain(">Životní pojištění<");
     expect(html).not.toMatch(/Číst více/);

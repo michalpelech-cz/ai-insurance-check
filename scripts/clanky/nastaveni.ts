@@ -20,4 +20,12 @@ export const CLANKY: Nastaveni[] = [
     slug: "vypoved-zivotniho-pojisteni",
     veta: "Neplacení není výpověď.",
   },
+  {
+    slug: "odkupne-zivotni-pojisteni",
+    veta: "Odkupné není totéž co vrácení pojistného při odstoupení od smlouvy.",
+  },
+  {
+    slug: "zivotni-pojisteni-a-dane",
+    veta: "Pojistné na soukromé životní pojištění je odpočet od základu daně, ne sleva na dani.",
+  },
 ];

@@ -27,7 +27,6 @@
 - Časté otázky
 
 ---
-
 # Odkupné ze životního pojištění: kolik dostanete při zrušení a kdy
 
 Odkupné ze životního pojištění je částka, kterou vám pojišťovna na žádost vyplatí, když pojištění končí před koncem pojistné doby a máte na odkupné nárok; výplatou odkupného pojištění zaniká ([§ 2842 občanského zákoníku](https://www.zakonyprolidi.cz/cs/2012-89#p2842)).
@@ -96,7 +95,7 @@ Jde o obecný přehled podle občanského zákoníku, ne o právní, daňovou 
 
 Ukončení pojistné smlouvy může mít daňové dopady, například povinnost dodatečného zdanění či uplatnění srážkové daně ([ČNB: Deset věcí, na které si dát pozor](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/)). Týká se to hlavně smluv, u kterých jste si pojistné odečítali od základu daně.
 
-Jak se vás to týká, si ověřte před podáním žádosti u pojišťovny, finančního úřadu nebo daňového poradce.
+Kdy se dodaňuje, kdy se z odkupného sráží daň a co platí pro smlouvy uzavřené před rokem 2024, vysvětluje průvodce [Životní pojištění a daně](/pruvodce/zivotni-pojisteni-a-dane). Jak se to týká vás, si ověřte u pojišťovny, finančního úřadu nebo daňového poradce.
 
 ## Než o odkupné požádáte
 
@@ -142,7 +141,6 @@ Zpravidla ne. Rizikové pojištění nemá spořicí složku a při ukončení 
 Aktualizováno: 15. 12. 2026
 
 ---
-
 ## Zdroje
 
 - Zákon č. 89/2012 Sb., občanský zákoník, § 2808 odst. 3 a 5, § 2838, § 2842 odst. 1 a 2, § 2843 – [konsolidované znění na zakonyprolidi.cz](https://www.zakonyprolidi.cz/cs/2012-89), znění účinné 1. 1.–31. 12. 2026; [oficiální znění v e-Sbírce](https://www.e-sbirka.cz/sb/2012/89) (ověřeno 15. 12. 2026)
