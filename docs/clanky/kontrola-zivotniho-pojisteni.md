@@ -181,7 +181,7 @@ Aktualizováno: 9. 12. 2026
 ## Zdroje
 
 - [Ministerstvo financí: Tipy a návody – pojištění](https://financnigramotnost.gov.cz/cs/tipy-navody/tipy-a-navody-financni-vzdelavani/pojisteni) – optimální částka pro případ smrti 3násobek ročního příjmu; počáteční náklady IŽP; nevýhody IŽP; rizikové pojištění bez spořicí složky (stránka aktualizována 12. 2. 2018; ověřeno 9. 12. 2026)
-- [Finkontrolka: Zdroje a metodika](https://finkontrolka.cz/zdroje.html) a [homepage](https://finkontrolka.cz/) – pravidla minima a optima, ukázka výsledku, popis anonymizace (ověřeno 9. 12. 2026)
+- [Finkontrolka: Zdroje a metodika](https://finkontrolka.cz/zdroje.html) a [úvodní stránka](https://finkontrolka.cz/) – pravidla minima a optima, ukázka výsledku, popis anonymizace (ověřeno 9. 12. 2026)
 - [ČSSZ: Invalidní důchody podrobně](https://www.cssz.gov.cz/invalidni-duchody-podrobne) – stupně invalidity 35–49 %, 50–69 %, 70 % a více; procentní výměra II. st. = 1/2, I. st. = 1/3 výměry III. st. (ověřeno 9. 12. 2026)
 - [ČSSZ: Důchodová reforma](https://www.cssz.gov.cz/duchodova-reforma) – důchodový věk 67 let pro narozené po roce 1988 (ověřeno 9. 12. 2026)
 - [ČNB: Upozornění pro veřejnost – neposkytnutí pojistného plnění z důvodu výluk týkajících se zdravotního stavu pojištěného](https://www.cnb.cz/cs/dohled-financni-trh/vykon-dohledu/upozorneni-pro-verejnost/upozorneni-pro-verejnost-neposkytnuti-pojistneho-plneni-z-duvodu-vyluk-tykajicich-se-zdravotniho-stavu-pojisteneho/) (publikováno 9. 12. 2014; ověřeno 9. 12. 2026)

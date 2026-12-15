@@ -57,7 +57,9 @@ export async function vydej(cesta: string, res: ServerResponse): Promise<void> {
   }
   // Adresa s lomítkem na konci patří stránce bez něj; jedna stránka má mít jednu adresu.
   const bezLomitka = rel.replace(/\/+$/, "");
-  if (rel.length > 1 && rel.endsWith("/") && /^\/[\w/-]+$/.test(bezLomitka) && (bezLomitka === "/kontrola" || existsSync(join(KOREN, `${bezLomitka}.html`)))) {
+  const existuje =
+    bezLomitka === "/kontrola" || existsSync(join(KOREN, `${bezLomitka}.html`)) || (bezLomitka.endsWith(".html") && existsSync(join(KOREN, bezLomitka)));
+  if (rel.length > 1 && rel.endsWith("/") && /^\/[\w./-]+$/.test(bezLomitka) && !bezLomitka.includes("..") && existuje) {
     const dotaz = cesta.includes("?") ? cesta.slice(cesta.indexOf("?")) : "";
     res.writeHead(301, { location: bezLomitka + dotaz, "cache-control": "no-cache" }).end();
     return;

@@ -12,7 +12,7 @@ export type Polozka = Clanek & Nastaveni;
 
 const LOGO = `<span class="logo-mark"><span class="logo-light"></span></span><span class="logo-word"><b>fin</b>kontrolka</span>`;
 
-function hlava(v: { title: string; popis: string; adresa: string; typ: "website" | "article"; data: object; obrazek?: string }): string {
+function hlava(v: { title: string; popis: string; adresa: string; typ: "website" | "article"; data: object; obrazek?: string; obrazekAlt?: string }): string {
   const url = `${WEB}${v.adresa}`;
   const obrazek = `${WEB}${v.obrazek ?? "/og-image.png?v=3"}`;
   return `<!doctype html>
@@ -32,6 +32,7 @@ function hlava(v: { title: string; popis: string; adresa: string; typ: "website"
     <meta property="og:image" content="${obrazek}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(v.obrazekAlt ?? v.title)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="${obrazek}" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -173,7 +174,7 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
         headline: c.h1,
         description: c.popis,
         inLanguage: "cs",
-        datePublished: c.datumIso,
+        datePublished: c.vydano ?? c.datumIso,
         dateModified: c.datumIso,
         author: { "@type": "Organization", name: "Finkontrolka.cz", url: `${WEB}/` },
         publisher: ORGANIZACE,
@@ -184,8 +185,6 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
       drobecky([
         ["Finkontrolka", "/"],
         ["Průvodce", "/pruvodce"],
-        // Kategorie nemá vlastní stránku, vede na výpis.
-        [c.kategorie, "/pruvodce"],
         [c.h1, adresa],
       ]),
       ...(c.otazky.length
@@ -213,11 +212,11 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
       .map((o, i) => `<a class="${trida}${i === 0 && trida === "art-toc-item" ? " active" : ""}" href="#${o.kotva}">${esc(holyText(o.text))}</a>`)
       .join("");
 
-  const stranka = `${hlava({ title: c.title, popis: c.popis, adresa, typ: "article", data, obrazek: obrazekClanku(c.slug) })}
+  const stranka = `${hlava({ title: c.title, popis: c.popis, adresa, typ: "article", data, obrazek: obrazekClanku(c.slug), obrazekAlt: c.h1 })}
     <main>
       <article>
         <header class="art-head wrap">
-          <nav class="art-crumbs" aria-label="Drobečková navigace"><a class="art-crumb-back" href="/pruvodce"><i data-i="chevron-left" data-s="14"></i>Průvodce</a><i data-i="chevron-right" data-s="14"></i><a class="art-crumb-cat" href="/pruvodce">${esc(c.kategorie)}</a><i data-i="chevron-right" data-s="14"></i><span aria-current="page">${esc(c.h1)}</span></nav>
+          <nav class="art-crumbs" aria-label="Drobečková navigace"><a class="art-crumb-back" href="/pruvodce"><i data-i="chevron-left" data-s="14"></i>Průvodce</a><i data-i="chevron-right" data-s="14"></i><span class="art-crumb-cat">${esc(c.kategorie)}</span><i data-i="chevron-right" data-s="14"></i><span aria-current="page">${esc(c.h1)}</span></nav>
           <h1>${radek(c.h1)}</h1>
           <p class="art-meta">Aktualizováno <time datetime="${c.datumIso}">${esc(c.datum)}</time> · ${c.minut} min čtení</p>
         </header>
@@ -326,7 +325,7 @@ export function strankaVypisu(clanky: Polozka[]): string {
   // Výzva ke kontrole patří za druhý řádek; když je řádků méně, je na konci.
   radky.splice(Math.min(2, radky.length), 0, PRUH);
 
-  return `${hlava({ title: VYPIS.title, popis: VYPIS.popis, adresa: "/pruvodce", typ: "website", data })}
+  return `${hlava({ title: VYPIS.title, popis: VYPIS.popis, adresa: "/pruvodce", typ: "website", data, obrazekAlt: VYPIS.h1 })}
     <main>
       <header class="art-list-head wrap">
         <h1>${VYPIS.h1}</h1>

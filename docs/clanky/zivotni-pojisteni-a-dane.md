@@ -110,7 +110,7 @@ Kdy na odkupné vzniká nárok a kdy ho pojišťovna vyplatí, popisuje průvodc
 
 ### Daň z vyplacené částky
 
-Kromě dodanění odpočtů se může danit i samotná výplata. Plnění z pojištění pro případ dožití či dřívější smrti a plnění z pojištění osob, které není pojistným plněním, jsou příjmem z kapitálového majetku ([§ 8 odst. 1 písm. f)](https://www.zakonyprolidi.cz/cs/1992-586#p8)). Základem je výplata snížená o zaplacené pojistné (§ 8 odst. 6) a daň se sráží zvláštní sazbou 15 % ([§ 36 odst. 2 písm. k)](https://www.zakonyprolidi.cz/cs/1992-586#p36)). Srážkovou daň mezi dopady předčasného ukončení uvádí i [ČNB](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/). Jestli se z vaší výplaty něco srazí, vám řekne pojišťovna.
+Kromě dodanění odpočtů se může danit i samotná výplata. Jestli se z vaší výplaty něco srazí, vám řekne pojišťovna. Pokud si nejste jistí, zeptejte se finančního úřadu nebo daňového poradce.
 
 Jde o obecný přehled, ne o právní, daňovou ani finanční radu. Rozhoduje vaše konkrétní smlouva, pojistné podmínky a aktuální znění zákona o daních z příjmů.
 
@@ -202,7 +202,8 @@ Aktualizováno: 15. 12. 2026
 - **Číslo odstavce limitu.** Aktuální konsolidované znění (zakonyprolidi.cz, verze 157) má limit 48 000 Kč v § 15 odst. 6. Finanční správa ve stránkách za rok 2024 a 2025 cituje § 15 odst. 5 (mezitím přibyl nový odstavec o úrocích bytového družstva). V textu je odst. 6 podle aktuálního znění. Kterým předpisem k přečíslování došlo, jsem nedohledal.
 - **Stránka Finanční správy za rok 2026** zatím neexistuje (poslední je za rok 2025, zveřejněná 19. 1. 2026). Pro rok 2026 vycházím ze znění zákona.
 - **Sazby daně (15 % / 23 %) a výpočet úspory** jsem neuváděl. Dopad odpočtu na daň závisí na základu daně konkrétního člověka a modelová částka by působila jako slib. Jediné procento v textu je zvláštní sazba 15 % u srážkové daně podle § 36 odst. 2 písm. k).
-- **Výklad u odkupného.** Že se § 8 odst. 1 písm. f) a srážková daň týkají i odkupného, je můj výklad textu zákona, podpořený zmínkou ČNB o srážkové dani. Proto text říká „Jestli a kolik se z vaší výplaty srazí, vám řekne pojišťovna.“ Před vydáním by to měl potvrdit daňový poradce.
+- **Pasáž „Daň z vyplacené částky“ je od 15. 12. 2026 dočasně změkčená** (bez paragrafů a sazby), dokud výklad nepotvrdí daňový poradce. Původní znění je v historii gitu.
+- **Výklad u odkupného.** Že se § 8 odst. 1 písm. f) a srážková daň týkají i odkupného, je můj výklad textu zákona, podpořený zmínkou ČNB o srážkové dani. Proto text říká „Jestli a kolik se z vaší výplaty srazí, vám řekne pojišťovna.“ Před vydáním by to měl potvrdit daňový poradce.
 - **Mimořádný výběr** u nových smluv jsem popsal jen jako jednu z výplat podle § 15b odst. 4 písm. a). Samostatné daňové pravidlo pro mimořádný výběr zákon nemá.
 - **Daňové přiznání:** že dodaněné částky patří do přiznání za rok, kdy k události došlo, stojí na příkladech Finanční správy. Kdy přesně vzniká povinnost podat přiznání (limity ostatních příjmů), jsem neověřoval a v textu to není.
 - Stránku MF „Tipy a návody – pojištění“ z roku 2018 jsem pro daně nepoužil.

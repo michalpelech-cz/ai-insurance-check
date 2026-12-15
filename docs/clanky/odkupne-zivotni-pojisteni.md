@@ -95,7 +95,7 @@ Jde o obecný přehled podle občanského zákoníku, ne o právní, daňovou 
 
 Ukončení pojistné smlouvy může mít daňové dopady, například povinnost dodatečného zdanění či uplatnění srážkové daně ([ČNB: Deset věcí, na které si dát pozor](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/)). Týká se to hlavně smluv, u kterých jste si pojistné odečítali od základu daně.
 
-Kdy se dodaňuje, kdy se z odkupného sráží daň a co platí pro smlouvy uzavřené před rokem 2024, vysvětluje průvodce [Životní pojištění a daně](/pruvodce/zivotni-pojisteni-a-dane). Jak se to týká vás, si ověřte u pojišťovny, finančního úřadu nebo daňového poradce.
+Kdy se dodaňuje a co platí pro smlouvy uzavřené před rokem 2024, vysvětluje průvodce [Životní pojištění a daně](/pruvodce/zivotni-pojisteni-a-dane). Jak se to týká vás, si ověřte u pojišťovny, finančního úřadu nebo daňového poradce.
 
 ## Než o odkupné požádáte
 

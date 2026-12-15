@@ -194,13 +194,14 @@ describe("web", () => {
   });
 
   it("adresu s lomítkem na konci přesměruje trvale na verzi bez něj", async () => {
-    for (const cesta of ["/pruvodce", "/pruvodce/vypoved-zivotniho-pojisteni", "/kontrola"]) {
+    for (const cesta of ["/pruvodce", "/pruvodce/vypoved-zivotniho-pojisteni", "/kontrola", "/zdroje.html", "/soukromi.html"]) {
       const r = await fetch(`${adresa}${cesta}/?a=1`, { redirect: "manual" });
       expect(r.status, cesta).toBe(301);
       expect(r.headers.get("location")).toBe(`${cesta}?a=1`);
     }
     // Neznámá adresa se nepřesměrovává nikam, ani mimo web.
     expect((await fetch(`${adresa}/neexistuje/`, { redirect: "manual" })).status).toBe(404);
+    expect((await fetch(`${adresa}/neexistuje.html/`, { redirect: "manual" })).status).toBe(404);
     expect((await fetch(`${adresa}//example.com/`, { redirect: "manual" })).status).toBe(404);
   });
 

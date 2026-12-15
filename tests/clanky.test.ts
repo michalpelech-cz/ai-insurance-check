@@ -65,9 +65,12 @@ describe("články", () => {
       const data = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)![1]);
       const typy = data["@graph"].map((x: { "@type": string }) => x["@type"]);
       expect(typy).toEqual(["Article", "BreadcrumbList", "FAQPage"]);
-      // Drobečky ve schématu i na stránce: Průvodce › kategorie › článek.
-      expect(data["@graph"][1].itemListElement.map((x: { name: string }) => x.name)).toEqual(["Finkontrolka", "Průvodce", c.kategorie, c.h1]);
-      expect(/<nav class="art-crumbs".*?<\/nav>/s.exec(html)![0].replace(/<[^>]+>/g, "|")).toMatch(new RegExp(`Průvodce\\|+${c.kategorie}\\|+`));
+      // Drobečky ve schématu: Průvodce › článek.
+      expect(data["@graph"][1].itemListElement.map((x: { name: string }) => x.name)).toEqual(["Finkontrolka", "Průvodce", c.h1]);
+      // Kategorie nemá vlastní stránku, proto není položkou schématu ani odkazem.
+      expect(/<nav class="art-crumbs".*?<\/nav>/s.exec(html)![0].match(/href="/g)).toHaveLength(1);
+      expect(data["@graph"][0].datePublished <= data["@graph"][0].dateModified).toBe(true);
+      expect(html).toContain('<meta property="og:image:alt"');
       // Autorem je web, jméno člověka se na stránce ani v datech neuvádí.
       expect(data["@graph"][0].author).toMatchObject({ "@type": "Organization", name: "Finkontrolka.cz" });
       expect(html).not.toContain("art-avatar");

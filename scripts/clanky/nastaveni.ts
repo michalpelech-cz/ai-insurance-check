@@ -5,27 +5,34 @@
 export interface Nastaveni {
   slug: string;
   veta: string;
+  /** Datum prvního vydání (ISO). Když chybí, použije se datum z řádku „Aktualizováno:“. */
+  vydano?: string;
 }
 
 export const CLANKY: Nastaveni[] = [
   {
     slug: "kontrola-zivotniho-pojisteni",
+    vydano: "2026-12-09",
     veta: "Jádro životního pojištění tvoří tři rizika: invalidita, závažná onemocnění a smrt, pokud na vašem příjmu někdo závisí.",
   },
   {
     slug: "investicni-zivotni-pojisteni",
+    vydano: "2026-12-09",
     veta: "Odkupné může být nižší než hodnota vašeho účtu.",
   },
   {
     slug: "vypoved-zivotniho-pojisteni",
+    vydano: "2026-12-09",
     veta: "Neplacení není výpověď.",
   },
   {
     slug: "odkupne-zivotni-pojisteni",
+    vydano: "2026-12-15",
     veta: "Odkupné není totéž co vrácení pojistného při odstoupení od smlouvy.",
   },
   {
     slug: "zivotni-pojisteni-a-dane",
+    vydano: "2026-12-15",
     veta: "Pojistné na soukromé životní pojištění je odpočet od základu daně, ne sleva na dani.",
   },
 ];
