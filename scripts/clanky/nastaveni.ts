@@ -35,4 +35,14 @@ export const CLANKY: Nastaveni[] = [
     vydano: "2026-12-15",
     veta: "Pojistné na soukromé životní pojištění je odpočet od základu daně, ne sleva na dani.",
   },
+  {
+    slug: "zruseni-zivotniho-pojisteni-a-dodaneni",
+    vydano: "2026-12-22",
+    veta: "Navrací se totiž jen skutečně využitá daňová podpora",
+  },
+  {
+    slug: "rizikove-vs-investicni-zivotni-pojisteni",
+    vydano: "2026-12-22",
+    veta: "Obchodní název produktu často neřekne všechno.",
+  },
 ];

@@ -53,6 +53,8 @@ Rizikové životní pojištění nemá spořicí složku. Pojistné se celé spo
 
 U investičního pojištění jde část pojistného do investic. Tato část se tedy nepoužije na krytí rizik.
 
+Podrobné srovnání obou typů smluv, tabulku rozdílů i návod, jak typ pojištění poznat ve vlastní smlouvě, najdete v průvodci [Rizikové vs. investiční životní pojištění](/pruvodce/rizikove-vs-investicni-zivotni-pojisteni).
+
 ## Jak se platba dělí: rizika, poplatky a investice
 
 Z platby u investičního životního pojištění odcházejí peníze na tři místa:
@@ -103,6 +105,16 @@ Na poplatky se ptejte konkrétně a chtějte odpověď písemně, třeba e-mail
 5. Jaké by bylo odkupné, kdyby smlouva skončila po 5, 10 nebo 15 letech, a co ho snižuje?
 
 U pojistných produktů s investiční složkou máte dostat také sdělení klíčových informací. Je to stručný dokument o nejvýše třech stranách, který mimo jiné shrnuje rizikový a výnosový profil produktu a jeho náklady ([ČNB: Sdělení klíčových informací (PRIIPs)](https://www.cnb.cz/cs/dohled-financni-trh/legislativni-zakladna/sdeleni-klicovych-informaci-priips/)).
+
+### Jak poznat nereálné sliby o výnosech
+
+U investičního životního pojištění není výnos podílových fondů zaručený – hodnota investice kolísá a investiční riziko nese klient ([ČNB: Deset věcí, na které si dát pozor](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/)). Pokud vám někdo v prezentaci ukazuje jedno pevné procento zhodnocení bez zmínky o riziku a poplatcích, ověřte si nabídku v dokumentu **KID (Sdělení klíčových informací)**, který musí prodejce podle nařízení EU č. 1286/2014 (PRIIPs) poskytnout ([ČNB: PRIIPs](https://www.cnb.cz/cs/dohled-financni-trh/legislativni-zakladna/sdeleni-klicovych-informaci-priips/)).
+
+V dokumentu KID sledujte především:
+
+- **scénáře výkonnosti** – kromě příznivého scénáře ukazují také umírněný, nepříznivý a stresový scénář, tedy i situaci, kdy dostanete zpět méně, než jste vložili,
+- **ukazatele nákladovosti (dopad nákladů na výnos)** – ukazují, o kolik procentních bodů ročně poplatky snižují potenciální výnos při různých dobách držení,
+- **souhrnný ukazatel rizika** – napoví, jak výrazně může hodnota zvolených fondů kolísat.
 
 ## Odkupné: kolik dostanete při předčasném ukončení
 
@@ -178,7 +190,7 @@ Ne. Finkontrolka hodnotí krytí rizik, ne poplatky ani výnosy fondů.
 
 > **Zkontrolujte pojistnou část své smlouvy.** Nahrajte PDF a uvidíte, kde krytí stačí a kde chybí peníze. [Spustit kontrolu](https://finkontrolka.cz/#nahrat)
 
-Aktualizováno: 15. 12. 2026
+Aktualizováno: 22. 12. 2026
 
 ---
 ## Zdroje

@@ -86,8 +86,6 @@ Jestli vám stávající smlouva stačí, zjistíte podle průvodce [Jak zkontro
 
 Jde o obecný přehled podle občanského zákoníku, ne o právní radu. Rozhoduje vaše konkrétní smlouva a pojistné podmínky.
 
-Pojišťovna naopak životní pojištění ke konci pojistného období ani po pojistné události vypovědět nemůže. K takové výpovědi se podle zákona nepřihlíží ([§ 2805](https://www.zakonyprolidi.cz/cs/2012-89#p2805) a [§ 2807](https://www.zakonyprolidi.cz/cs/2012-89#p2807)).
-
 ### Výpověď, nebo odstoupení?
 
 Výpovědí pojištění skončí do budoucna. U pojištění s běžným pojistným zaniká ke konci pojistného období, případně ke konci následujícího období, pokud výpověď dorazí později než šest týdnů před jeho koncem ([§ 2807](https://www.zakonyprolidi.cz/cs/2012-89#p2807)). Do dvou měsíců od uzavření smlouvy lze vypovědět s osmidenní výpovědní dobou ([§ 2805 písm. a)](https://www.zakonyprolidi.cz/cs/2012-89#p2805)).
@@ -102,15 +100,32 @@ Neplacení není výpověď. Pojištění zanikne až tehdy, když vás pojišť
 
 U některých životních pojištění se při neplacení pojištění neukončí, ale změní na pojištění se sníženou pojistnou částkou ([§ 2838](https://www.zakonyprolidi.cz/cs/2012-89#p2838)).
 
+### Kdy může životní pojištění vypovědět pojišťovna (omezení pojistitele)
+
+Občanský zákoník chrání pojistníka tím, že pojišťovně výslovně zakazuje běžnou výpověď životního pojištění. Pojišťovna tedy **nemůže** životní pojištění vypovědět:
+
+- **ke konci pojistného období** – pokud takovou výpověď podá, ze zákona se k ní nepřihlíží ([§ 2807](https://www.zakonyprolidi.cz/cs/2012-89#p2807)),
+- **po oznámení pojistné události** – i k této výpovědi ze strany pojistitele se u životního pojištění nepřihlíží ([§ 2805 písm. b)](https://www.zakonyprolidi.cz/cs/2012-89#p2805)).
+
+Pojišťovna může životní pojištění jednostranně vypovědět pouze **do dvou měsíců ode dne uzavření smlouvy** s osmidenní výpovědní dobou ([§ 2805 písm. a)](https://www.zakonyprolidi.cz/cs/2012-89#p2805)). Mimo výpověď má pojišťovna právo od smlouvy **odstoupit** do dvou měsíců od zjištění, pokud pojistník nebo pojištěný úmyslně nebo z nedbalosti nepravdivě či neúplně odpověděl na písemné dotazy při sjednávání a pojišťovna prokáže, že by jinak smlouvu neuzavřela ([§ 2808 odst. 1](https://www.zakonyprolidi.cz/cs/2012-89#p2808)).
+
+### Jaké jsou všechny důvody zániku životního pojištění
+
+Občanský zákoník upravuje několik způsobů, jak může životní pojištění zaniknout:
+
+- **Uplynutí pojistné doby** ([§ 2803](https://www.zakonyprolidi.cz/cs/2012-89#p2803)).
+- **Dohoda obou stran** o zániku pojištění, která musí obsahovat způsob vyrovnání ([§ 2802](https://www.zakonyprolidi.cz/cs/2012-89#p2802)).
+- **Výpověď** – pojistníkem ke konci pojistného období ([§ 2807](https://www.zakonyprolidi.cz/cs/2012-89#p2807)), do 2 měsíců od uzavření nebo do 3 měsíců od pojistné události ([§ 2805](https://www.zakonyprolidi.cz/cs/2012-89#p2805)), případně ze zvláštních důvodů na straně pojistitele ([§ 2806](https://www.zakonyprolidi.cz/cs/2012-89#p2806)); pojišťovnou jen do 2 měsíců od uzavření smlouvy.
+- **Odstoupení od smlouvy** – pojistníkem bez udání důvodu do 30 dnů u životního pojištění, nebo kteroukoliv stranou při porušení informační povinnosti ([§ 2808](https://www.zakonyprolidi.cz/cs/2012-89#p2808)).
+- **Neplacení pojistného** – po marném uplynutí dodatečné lhůty (nejméně 1 měsíc) v upomínce pojišťovny ([§ 2804](https://www.zakonyprolidi.cz/cs/2012-89#p2804), u pojištění pro případ smrti na přesně určenou dobu též [§ 2841](https://www.zakonyprolidi.cz/cs/2012-89#p2841)).
+- **Výplata odkupného** na žádost pojistníka ([§ 2842 odst. 1](https://www.zakonyprolidi.cz/cs/2012-89#p2842)).
+- **Smrt pojištěné osoby, zánik pojistného zájmu nebo pojistného nebezpečí, případně odmítnutí pojistného plnění** ([§ 2809](https://www.zakonyprolidi.cz/cs/2012-89#p2809) a [§ 2810](https://www.zakonyprolidi.cz/cs/2012-89#p2810)).
+
 ## Odkupné při výpovědi
 
-Na odkupné máte nárok, pokud jste u pojištění s běžným pojistným zaplatili pojistné nejméně za dva roky a smlouva odkupné nevylučuje ([§ 2842](https://www.zakonyprolidi.cz/cs/2012-89#p2842)).
+Pokud má vaše smlouva spořicí nebo investiční složku a splňujete zákonné podmínky (u běžného pojistného zpravidla po dvou letech placení), můžete pojišťovnu požádat o výplatu odkupného ([§ 2842](https://www.zakonyprolidi.cz/cs/2012-89#p2842)). Kdy přesně nárok vzniká, jak si předem vyžádat výpočet a proč může být částka nižší než zaplacené pojistné, rozebírá samostatný průvodce [Odkupné ze životního pojištění](/pruvodce/odkupne-zivotni-pojisteni).
 
-U pojištění pro případ smrti na přesně určenou dobu vzniká právo na odkupné, jen pokud je výslovně ujednané ([§ 2843](https://www.zakonyprolidi.cz/cs/2012-89#p2843)).
-
-Výši odkupného vám pojišťovna na žádost sdělí do jednoho měsíce, a to včetně výpočtu ([§ 2842 odst. 2](https://www.zakonyprolidi.cz/cs/2012-89#p2842)). Více o odkupném u investičních smluv najdete v článku [Investiční životní pojištění](/pruvodce/investicni-zivotni-pojisteni).
-
-Kolik se při zrušení vrací a kdy, popisuje průvodce [Odkupné ze životního pojištění](/pruvodce/odkupne-zivotni-pojisteni).
+Pokud jste si u smlouvy uplatňovali daňové odpočty nebo vám na ni přispíval zaměstnavatel, ověřte si před podáním výpovědi také daňové dopady v průvodci [Zrušení životního pojištění a dodanění](/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni).
 
 ## Co ve výpovědi uvést
 
@@ -153,13 +168,21 @@ Přicházíte o krytí: co se stane po zániku pojištění, už pojišťovna n
 
 Nerušte ji, dokud vás pojišťovna do nové smlouvy nepřijme a pojištění nezačne platit. Porovnejte obě smlouvy včetně výluk a čekacích dob.
 
+### Je pojišťovna nějak omezena při výpovědi životního pojištění?
+
+Ano. Občanský zákoník pojišťovně zakazuje vypovědět životní pojištění ke konci pojistného období ([§ 2807](https://www.zakonyprolidi.cz/cs/2012-89#p2807)) i po oznámení pojistné události ([§ 2805 písm. b)](https://www.zakonyprolidi.cz/cs/2012-89#p2805)) – k takové výpovědi se nepřihlíží. Jednostranně může pojišťovna životní pojištění vypovědět jen do dvou měsíců od uzavření smlouvy s osmidenní výpovědní dobou ([§ 2805 písm. a)](https://www.zakonyprolidi.cz/cs/2012-89#p2805)).
+
+### Co může být důvodem zániku životního pojištění?
+
+Kromě výpovědi ze strany pojistníka může životní pojištění zaniknout uplynutím pojistné doby ([§ 2803](https://www.zakonyprolidi.cz/cs/2012-89#p2803)), písemnou dohodou s pojišťovnou ([§ 2802](https://www.zakonyprolidi.cz/cs/2012-89#p2802)), odstoupením od smlouvy ([§ 2808](https://www.zakonyprolidi.cz/cs/2012-89#p2808)), neplacením pojistného po marné upomínce ([§ 2804](https://www.zakonyprolidi.cz/cs/2012-89#p2804)), výplatou odkupného ([§ 2842](https://www.zakonyprolidi.cz/cs/2012-89#p2842)), odmítnutím pojistného plnění ([§ 2809](https://www.zakonyprolidi.cz/cs/2012-89#p2809)) nebo smrtí pojištěné osoby či zánikem pojistného zájmu ([§ 2810](https://www.zakonyprolidi.cz/cs/2012-89#p2810)).
+
 ### Pomůže mi Finkontrolka s rozhodnutím?
 
 Ukáže, která rizika máte ve stávající smlouvě krytá dobře a kde chybí peníze. Je to orientační hodnocení, ne poradenství. Finkontrolka neprodává pojištění a nebere provize.
 
 > **Zjistěte, co vaše smlouva kryje, než ji vypovíte.** Stačí PDF a pár minut. [Spustit kontrolu](https://finkontrolka.cz/#nahrat)
 
-Aktualizováno: 15. 12. 2026
+Aktualizováno: 22. 12. 2026
 
 ---
 ## Zdroje
@@ -168,6 +191,7 @@ Aktualizováno: 15. 12. 2026
 - [ČNB: Deset věcí, na které si dát pozor při sjednávání pojištění](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/) – flotilové pojištění, záznam z jednání, rizika předčasného ukončení, daňové dopady, ČNB nikoho nepověřuje (ověřeno 15. 12. 2026)
 - [ČNB: Upozornění pro veřejnost – neposkytnutí pojistného plnění z důvodu výluk týkajících se zdravotního stavu pojištěného](https://www.cnb.cz/cs/dohled-financni-trh/vykon-dohledu/upozorneni-pro-verejnost/upozorneni-pro-verejnost-neposkytnuti-pojistneho-plneni-z-duvodu-vyluk-tykajicich-se-zdravotniho-stavu-pojisteneho/) (publikováno 9. 12. 2014; ověřeno 15. 12. 2026)
 - [Ministerstvo financí: Tipy a návody – pojištění](https://financnigramotnost.gov.cz/cs/tipy-navody/tipy-a-navody-financni-vzdelavani/pojisteni) – optimální částka pro případ smrti 3násobek ročního příjmu; počáteční náklady IŽP; nevýhody IŽP; rizikové pojištění bez spořicí složky (stránka aktualizována 12. 2. 2018; ověřeno 15. 12. 2026)
+- [Zákon č. 89/2012 Sb., občanský zákoník – § 2802 až § 2810](https://www.zakonyprolidi.cz/cs/2012-89#p2802) a [§ 2841](https://www.zakonyprolidi.cz/cs/2012-89#p2841) (důvody zániku pojištění, omezení pojistitele při výpovědi v § 2805 a § 2807, odstoupení v § 2808; ověřeno 22. 12. 2026)
 
 ## Poznámky pro SEO / Michala
 

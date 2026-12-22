@@ -183,6 +183,8 @@ describe("web", () => {
       "/pruvodce/vypoved-zivotniho-pojisteni",
       "/pruvodce/odkupne-zivotni-pojisteni",
       "/pruvodce/zivotni-pojisteni-a-dane",
+      "/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni",
+      "/pruvodce/rizikove-vs-investicni-zivotni-pojisteni",
     ]) {
       const r = await fetch(adresa + cesta);
       expect(r.status).toBe(200);

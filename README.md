@@ -50,6 +50,10 @@ z návrhu (štítek karty a název článku) do `public/og/pruvodce/<název soub
 v repozitáři, protože se kreslí v prohlížeči (Playwright). Po změně názvu nebo štítku a u nového
 článku je potřeba příkaz spustit znovu; test na to upozorní.
 
+Kalkulačka dodanění: značku `[KALKULACKA_DODANENI]` v textu článku nahradí generátor formulářem
+(`scripts/clanky/kalkulacka.ts`). Výpočet je v `src/kalkulacka/dodaneni.ts` podle
+`docs/specifikace-kalkulacka-dodaneni-2026-12-22.md` a běží jen v prohlížeči; zadané hodnoty se neposílají ani neměří.
+
 ## Spuštění
 
 ```bash

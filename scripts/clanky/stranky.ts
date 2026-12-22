@@ -4,6 +4,7 @@
  * Ikony <i data-i> a pevné mezery doplní při sestavení Vite stejně jako na homepage.
  */
 import type { Cast, Clanek, Vyzva } from "./clanek";
+import { KALKULACKA_DODANENI, ZNACKA_KALKULACKY } from "./kalkulacka";
 import { type Blok, esc, holyText, kotva, radek } from "./markdown";
 import type { Nastaveni } from "./nastaveni";
 
@@ -118,7 +119,7 @@ function blok(b: Blok): string {
     case "nadpis":
       return b.uroven === 2 ? `<h2 id="${kotva(b.text)}">${radek(b.text)}</h2>` : `<h3>${radek(b.text)}</h3>`;
     case "odstavec":
-      return `<p>${radek(b.text)}</p>`;
+      return b.text.trim() === ZNACKA_KALKULACKY ? KALKULACKA_DODANENI : `<p>${radek(b.text)}</p>`;
     case "seznam": {
       const znacka = b.cislovany ? "ol" : "ul";
       return `<${znacka}>${b.polozky.map((p) => `<li>${radek(p)}</li>`).join("")}</${znacka}>`;

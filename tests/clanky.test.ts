@@ -39,6 +39,8 @@ describe("články", () => {
       "vypoved-zivotniho-pojisteni",
       "odkupne-zivotni-pojisteni",
       "zivotni-pojisteni-a-dane",
+      "zruseni-zivotniho-pojisteni-a-dodaneni",
+      "rizikove-vs-investicni-zivotni-pojisteni",
     ]);
     for (const c of clanky) {
       expect(c.title.length).toBeLessThanOrEqual(60);
@@ -92,6 +94,14 @@ describe("články", () => {
     }
   });
 
+  it("kalkulačka dodanění je v článku místo značky a nikde jinde", () => {
+    for (const c of clanky) {
+      const html = strankaClanku(c, []);
+      expect(html).not.toContain("KALKULACKA_DODANENI");
+      expect(html.includes('id="kalkulacka-dodaneni"')).toBe(c.slug === "zruseni-zivotniho-pojisteni-a-dodaneni");
+    }
+  });
+
   it("výpis odkazuje na všechny články a sitemap je zná", () => {
     const html = strankaVypisu(clanky);
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
@@ -107,7 +117,7 @@ describe("články", () => {
     // Na homepage jsou první tři, ostatní najde čtenář ve výpisu.
     for (const c of clanky.slice(0, 3)) expect(html).toContain(`<a href="/pruvodce/${c.slug}">${c.karta.nadpis}</a>`);
     expect(html.match(/class="ga-item"/g)).toHaveLength(3);
-    expect(clanky.map((c) => c.karta.stitek)).toEqual(["Kontrola", "Investiční", "Výpověď", "Odkupné", "Daně"]);
+    expect(clanky.map((c) => c.karta.stitek)).toEqual(["Kontrola", "Investiční", "Výpověď", "Odkupné", "Daně", "Dodanění", "Srovnání typů"]);
     // Štítek neopakuje název kategorie, ten už je v nadpisu sekce.
     expect(html).not.toContain(">Životní pojištění<");
     expect(html).not.toMatch(/Číst více/);

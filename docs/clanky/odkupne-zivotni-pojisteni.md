@@ -54,11 +54,11 @@ Kolik to bude, se liší smlouvu od smlouvy. Obecné číslo ani „typická“ 
 
 ## Kdy máte na odkupné nárok
 
-Podle [§ 2842 odst. 1](https://www.zakonyprolidi.cz/cs/2012-89#p2842) máte nárok na odkupné, pokud smlouva odkupné nevylučuje a zároveň platí jedno z tohoto:
+Odkupné ze životního pojištění může být vyplaceno jedině tehdy, když smlouva výplatu odkupného nevylučuje, pojistník o výplatu požádá (pojištění tím zaniká) a zároveň je splněna jedna ze zákonných podmínek podle [§ 2842 odst. 1 občanského zákoníku](https://www.zakonyprolidi.cz/cs/2012-89#p2842):
 
-- jde o pojištění s běžným pojistným a pojistné bylo zaplaceno nejméně za dva roky,
-- jde o pojištění za jednorázové pojistné sjednané na dobu delší než jeden rok,
-- jde o pojištění se sníženou pojistnou částkou (do něj se některá životní pojištění mění, když přestanete platit; [§ 2838](https://www.zakonyprolidi.cz/cs/2012-89#p2838)).
+- u pojištění s běžným pojistným bylo zaplaceno pojistné **nejméně za dva roky**,
+- jde o pojištění za **jednorázové pojistné** sjednané na dobu delší než jeden rok,
+- jde o pojištění se **sníženou pojistnou částkou** (redukované pojištění podle [§ 2838](https://www.zakonyprolidi.cz/cs/2012-89#p2838)).
 
 Výjimky: u pojištění pro případ smrti sjednaného na přesně určenou dobu vzniká právo na odkupné, jen když je výslovně ujednané. Totéž platí u pojištění, ze kterého se už vyplácí důchod ([§ 2843](https://www.zakonyprolidi.cz/cs/2012-89#p2843)).
 
@@ -96,6 +96,8 @@ Jde o obecný přehled podle občanského zákoníku, ne o právní, daňovou 
 Ukončení pojistné smlouvy může mít daňové dopady, například povinnost dodatečného zdanění či uplatnění srážkové daně ([ČNB: Deset věcí, na které si dát pozor](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/)). Týká se to hlavně smluv, u kterých jste si pojistné odečítali od základu daně.
 
 Kdy se dodaňuje a co platí pro smlouvy uzavřené před rokem 2024, vysvětluje průvodce [Životní pojištění a daně](/pruvodce/zivotni-pojisteni-a-dane). Jak se to týká vás, si ověřte u pojišťovny, finančního úřadu nebo daňového poradce.
+
+Podrobný postup, kdy musíte uplatněné odpočty a příspěvky zaměstnavatele vrátit, i orientační kalkulačku najdete v průvodci [Zrušení životního pojištění a dodanění](/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni).
 
 ## Než o odkupné požádáte
 
@@ -136,9 +138,17 @@ Nejdéle tři měsíce ode dne, kdy pojišťovna dostane vaši žádost o výpl
 
 Zpravidla ne. Rizikové pojištění nemá spořicí složku a při ukončení se z něj nic nevyplácí (MF). U pojištění pro případ smrti na přesně určenou dobu vzniká právo na odkupné, jen pokud je ve smlouvě výslovně ujednané (§ 2843).
 
+### Kdy může být ze životního pojištění vyplaceno odkupné?
+
+Jedině tehdy, když smlouva odkupné nevylučuje, pojistník o jeho výplatu požádá a splní zákonnou podmínku: u běžného pojistného musí být pojistné zaplaceno nejméně za dva roky, u jednorázového pojistného musí být smlouva sjednána na dobu delší než jeden rok, nebo jde o pojištění se sníženou pojistnou částkou ([§ 2842 odst. 1 OZ](https://www.zakonyprolidi.cz/cs/2012-89#p2842)). U pojištění pro případ smrti na přesně určenou dobu a u pojištění s již vypláceným důchodem vzniká právo jen tehdy, bylo-li výslovně ujednáno ([§ 2843 OZ](https://www.zakonyprolidi.cz/cs/2012-89#p2843)).
+
+### Jakým způsobem a komu je odkupné vypláceno?
+
+Podle [§ 2842 odst. 1 občanského zákoníku](https://www.zakonyprolidi.cz/cs/2012-89#p2842) má právo na výplatu odkupného **pojistník** (tedy osoba, která smlouvu uzavřela) na základě své žádosti. Pojišťovna odkupné vyplatí nejpozději do tří měsíců od doručení žádosti, zpravidla bezhotovostně na bankovní účet uvedený v žádosti – případně jej na pokyn pojistníka může převést přímo na jinou daňově podporovanou pojistnou smlouvu stejného druhu, pokud se pojistník chce vyhnout dodanění.
+
 > **Zjistěte, co vaše smlouva kryje, než ji ukončíte.** Nahrajte PDF, osobní údaje se odstraní ve vašem prohlížeči a výsledek si stáhnete jako PDF report. [Spustit kontrolu](https://finkontrolka.cz/#nahrat)
 
-Aktualizováno: 15. 12. 2026
+Aktualizováno: 22. 12. 2026
 
 ---
 ## Zdroje

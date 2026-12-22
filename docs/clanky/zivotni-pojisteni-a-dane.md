@@ -92,13 +92,41 @@ Rizikové pojištění, které kryje jen smrt, invaliditu nebo nemoc a při do�
 
 Investiční životní pojištění podmínky splnit může, pokud je sjednané jako pojištění pro případ dožití nebo dožití či dřívější smrti a splňuje podmínky výše. Starší smlouva s možností mimořádných výběrů je podle Finanční správy nesplňuje.
 
+## Jak doložit potvrzení o zaplaceném pojistném do daňového přiznání
+
+Pro uplatnění odpočtu potřebujete podle [§ 38l odst. 1 písm. j) zákona o daních z příjmů](https://www.zakonyprolidi.cz/cs/1992-586#p38l) dva doklady:
+
+- **smlouvu o soukromém životním pojištění** (nebo pojistku) – dokládá se při prvním uplatnění odpočtu nebo při změně smlouvy,
+- **každoroční potvrzení pojišťovny** o pojistném zaplaceném poplatníkem v uplynulém zdaňovacím období (u jednorázového pojistného o zaplacené poměrné části připadající na daný rok).
+
+Pojišťovny potvrzení obvykle rozesílají nebo zpřístupňují v klientském portálu v lednu za předchozí kalendářní rok. Pokud vám do konce ledna nedorazí, vyžádejte si ho přímo u pojišťovny.
+
+**Co na potvrzení zkontrolovat před odevzdáním:**
+
+- správné osobní údaje pojistníka a číslo smlouvy,
+- zda jde o potvrzení pro daňové účely (tedy jen částku zaplacenou na daňově uznatelné krytí, nikoli celé pojistné včetně připojištění úrazu či nemocí),
+- že částka zahrnuje pouze vaše vlastní platby, nikoli příspěvky zaměstnavatele,
+- správné zdaňovací období.
+
+**Jak potvrzení uplatnit:**
+
+- **Roční zúčtování u zaměstnavatele:** pokud nemáte povinnost podat vlastní daňové přiznání, požádejte posledního zaměstnavatele o roční zúčtování a potvrzení mu odevzdejte nejpozději **do 15. února** následujícího roku ([§ 38ch odst. 1](https://www.zakonyprolidi.cz/cs/1992-586#p38ch) a [§ 38k odst. 5](https://www.zakonyprolidi.cz/cs/1992-586#p38k)).
+- **Vlastní daňové přiznání:** pokud přiznání podáváte sami (jako OSVČ nebo zaměstnanec s povinností podat DP), uvedete částku z potvrzení do příslušného řádku nezdanitelných částí základu daně a potvrzení přiložíte jako přílohu přiznání.
+
 ## Dodanění při zrušení životního pojištění
 
 U smluv od roku 2024 se dodaňuje, když před uplynutím 120 měsíců od vzniku smlouvy nebo před rokem, kdy dosáhnete 60 let, dostanete z pojištění peníze (například odkupné), smlouva zanikne bez výplaty nebo peníze dostane jiná osoba, než zákon dovoluje ([§ 15b odst. 4](https://www.zakonyprolidi.cz/cs/1992-586#p15b)).
 
-Příjmem se pak stane součet pojistného, které jste si odečetli za bezprostředně předcházejících 10 zdaňovacích období, a zdaní se jako ostatní příjem podle § 10. Přispíval-li zaměstnavatel, zdaní se i jeho příspěvky osvobozené od daně ([§ 15b odst. 5](https://www.zakonyprolidi.cz/cs/1992-586#p15b)). Od toho roku si už pojistné na smlouvu neodečtete (§ 15b odst. 6).
+Zákon při dodanění rozlišuje dvě složky daňové podpory ([§ 15b odst. 5](https://www.zakonyprolidi.cz/cs/1992-586#p15b)):
+
+- **Vlastní odpočty (§ 10):** do ostatních příjmů podle § 10 zahrnete součet vlastních odpočtů uplatněných za **bezprostředně předcházejících 10 zdaňovacích období**. Pokud jste zaměstnanec s příjmy ze závislé činnosti pouze od jednoho (nebo postupně více) plátců a nemáte jiné zdanitelné příjmy podle § 7 až § 10 v součtu vyšší než **20 000 Kč**, daňové přiznání podávat nemusíte ([§ 38g odst. 2](https://www.zakonyprolidi.cz/cs/1992-586#p38g)). Při překročení 20 000 Kč přiznání podat musíte.
+- **Příspěvky zaměstnavatele (§ 6):** pokud vám zaměstnavatel přispíval v osvobozeném režimu (limit 50 000 Kč ročně za všechny produkty spoření na stáří a pojištění dlouhodobé péče dohromady podle [§ 6 odst. 9 písm. m)](https://www.zakonyprolidi.cz/cs/1992-586#p6)), stávají se příjmem podle § 6 jeho příspěvky za **běžný rok a bezprostředně předcházejících 10 zdaňovacích období**. Tento příjem si daníte sami a daňové přiznání musíte podat **vždy**, bez ohledu na výši částky ([§ 38g odst. 5](https://www.zakonyprolidi.cz/cs/1992-586#p38g)).
+
+Od zdaňovacího období, ve kterém k porušení podmínek došlo, si už vlastní pojistné na tuto smlouvu neodečtete ([§ 15b odst. 6](https://www.zakonyprolidi.cz/cs/1992-586#p15b)).
 
 U smluv uzavřených před rokem 2024 je princip stejný: když si necháte odkupné vyplatit na účet, příjmem jsou částky, o které jste si snížili základ daně v uplynulých 10 letech ([FS 2025](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025)). Příklad Finanční správy: smlouva z roku 2012, mimořádný výběr v roce 2025; klient v přiznání za rok 2025 dodaní, oč si snižoval základ daně od roku 2015 (tamtéž).
+
+> **Chcete si spočítat, kolik by vás dodanění přibližně stálo?** Podrobný postup krok za krokem, rozlišení smluv před a od roku 2024 i orientační kalkulačku najdete v průvodci [Zrušení životního pojištění a dodanění](/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni).
 
 Kdy na odkupné vzniká nárok a kdy ho pojišťovna vyplatí, popisuje průvodce [Odkupné ze životního pojištění](/pruvodce/odkupne-zivotni-pojisteni).
 
@@ -110,9 +138,9 @@ Kdy na odkupné vzniká nárok a kdy ho pojišťovna vyplatí, popisuje průvodc
 
 ### Daň z vyplacené částky
 
-Kromě dodanění odpočtů se může danit i samotná výplata. Jestli se z vaší výplaty něco srazí, vám řekne pojišťovna. Pokud si nejste jistí, zeptejte se finančního úřadu nebo daňového poradce.
+Kromě případného dodanění uplatněných odpočtů může podléhat zdanění i samotná výplata z pojistné smlouvy, pokud z ní vznikne kladný výnos nad zaplacené pojistné. Mezi možné dopady předčasného ukončení zmiňuje srážkovou daň i [Česká národní banka](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/). Zda a v jaké výši se daň týká právě vaší výplaty, vám potvrdí pojišťovna nebo daňový poradce.
 
-Jde o obecný přehled, ne o právní, daňovou ani finanční radu. Rozhoduje vaše konkrétní smlouva, pojistné podmínky a aktuální znění zákona o daních z příjmů.
+Jde o obecný přehled, ne o právní, daňovou ani finanční radu. Rozhoduje vaše konkrétní smlouva, pojistné podmínky a aktuální znění zákona.
 
 ## Co si ověřit před zrušením nebo změnou smlouvy
 
@@ -159,9 +187,21 @@ Nevracíte daň, dodaníte částky, o které jste si snižovali základ daně.
 
 Smlouvou a potvrzením pojišťovny o pojistném zaplaceném za uplynulý rok, které si vyžádáte každý rok (§ 38l odst. 1 písm. j)). U jednorázového pojistného potvrzení uvádí poměrnou část na daný rok.
 
+### Musím při dodanění životního pojištění podat daňové přiznání?
+
+Záleží na tom, co dodaňujete. Pokud dodaňujete osvobozené příspěvky zaměstnavatele (příjem podle § 6), musíte podat daňové přiznání **vždy** ([§ 38g odst. 5](https://www.zakonyprolidi.cz/cs/1992-586#p38g)). Pokud jste zaměstnanec a dodaňujete jen vlastní odpočty (příjem podle § 10), musíte přiznání podat tehdy, když součet vašich zdanitelných příjmů podle § 7 až § 10 za daný rok překročí **20 000 Kč** ([§ 38g odst. 2](https://www.zakonyprolidi.cz/cs/1992-586#p38g)).
+
+### Jak se při zrušení smlouvy daní příspěvky zaměstnavatele?
+
+Osvobozené příspěvky zaměstnavatele za běžný rok a bezprostředně předcházejících 10 zdaňovacích období se stávají vaším příjmem podle **§ 6** ([§ 15b odst. 5 písm. b)](https://www.zakonyprolidi.cz/cs/1992-586#p15b)). Zaměstnavateli musíte porušení podmínek oznámit do konce kalendářního měsíce, ve kterém nastalo ([§ 15b odst. 3](https://www.zakonyprolidi.cz/cs/1992-586#p15b)), ale samotnou daň za tyto příspěvky neodvádí zaměstnavatel – musíte je zdanit sami v daňovém přiznání.
+
+### Kde najdu potvrzení o zaplaceném pojistném pro daně?
+
+Pojišťovna ho obvykle posílá poštou nebo e-mailem, případně ho vystavuje ke stažení ve svém klientském portálu začátkem roku (zpravidla v lednu) za uplynulý kalendářní rok. Pokud ho nemůžete najít, obraťte se na zákaznickou linku nebo klientský portál pojišťovny a požádejte o vystavení daňového potvrzení podle § 38l.
+
 > **Zjistěte, co vaše smlouva kryje, než ji změníte.** Nahrajte PDF, osobní údaje se odstraní ve vašem prohlížeči a výsledek si stáhnete jako PDF report. [Spustit kontrolu](https://finkontrolka.cz/#nahrat)
 
-Aktualizováno: 15. 12. 2026
+Aktualizováno: 22. 12. 2026
 
 ---
 ## Zdroje
@@ -172,6 +212,9 @@ Aktualizováno: 15. 12. 2026
 - [Finanční správa: Aktuálně k dani z příjmů fyzických osob za zdaňovací období 2024](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2024) – společný limit 48 000 Kč od roku 2024, převod odkupného na jinou smlouvu bez dodanění (ověřeno 15. 12. 2026)
 - [Finanční správa: Aktuálně k dani z příjmů fyzických osob za zdaňovací období 2023](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2023) – podmínky pro smlouvy uzavřené před rokem 2024, limit 24 000 Kč do roku 2023 (ověřeno 15. 12. 2026)
 - [ČNB: Deset věcí, na které si dát pozor při sjednávání pojištění](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/deset-veci-na-ktere-si-dat-pozor-pri-sjednavani-pojisteni/) – daňové dopady předčasného ukončení: dodatečné zdanění, srážková daň (ověřeno 15. 12. 2026)
+- [Zákon č. 586/1992 Sb., o daních z příjmů – § 6 odst. 9 písm. m)](https://www.zakonyprolidi.cz/cs/1992-586#p6) (osvobození příspěvků zaměstnavatele do 50 000 Kč ročně; ověřeno 22. 12. 2026)
+- [Zákon č. 586/1992 Sb., o daních z příjmů – § 38g](https://www.zakonyprolidi.cz/cs/1992-586#p38g) (povinnost podat daňové přiznání – odst. 2 limit 20 000 Kč, odst. 5 vždy při § 6; ověřeno 22. 12. 2026)
+- [Zákon č. 586/1992 Sb., o daních z příjmů – § 38ch](https://www.zakonyprolidi.cz/cs/1992-586#p38ch) a [§ 38k](https://www.zakonyprolidi.cz/cs/1992-586#p38k) (lhůta 15. února pro roční zúčtování u zaměstnavatele; ověřeno 22. 12. 2026)
 
 ## Poznámky pro SEO / Michala
 

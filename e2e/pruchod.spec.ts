@@ -307,9 +307,46 @@ test("průvodce: z homepage na článek, výpis, detail a zpět ke kontrole", as
   await otazka.locator("summary").click();
   await expect(otazka.locator("p")).toBeVisible();
   // Odkaz v textu vede na jiný článek průvodce.
-  await expect(page.locator('.art-body a[href="/pruvodce/investicni-zivotni-pojisteni"]').first()).toBeVisible();
+  await expect(page.locator('.art-body a[href="/pruvodce/odkupne-zivotni-pojisteni"]').first()).toBeVisible();
   // Výzva v článku vede na nahrání smlouvy na homepage.
   await page.locator(".art-cta-btn").first().click();
   await expect(page).toHaveURL(/\/#nahrat$/);
   await expect(page.locator("#vybrat")).toBeVisible();
+});
+
+test("kalkulačka dodanění počítá v prohlížeči a nic neodesílá", async ({ page }) => {
+  const odeslano: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() !== "GET") odeslano.push(r.url());
+  });
+  await page.goto("/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni");
+  const kd = page.locator("#kalkulacka-dodaneni");
+  await expect(kd).toBeVisible();
+
+  // Bez data uzavření se nepočítá a formulář řekne proč.
+  await kd.getByRole("button", { name: "Spočítat" }).click();
+  await expect(kd.locator(".kd-error")).toContainText("kdy byla smlouva uzavřena");
+
+  await kd.getByLabel("Do 31. 12. 2023").check();
+  await kd.getByLabel("Doba trvání smlouvy (měsíce)").fill("40");
+  await kd.getByLabel("Váš věk v roce zrušení").fill("45");
+  await kd.locator('input[name="maOdpocty"][value="ano"]').check();
+  await kd.getByLabel(/Součet odpočtů/).fill("10 000");
+  await kd.locator('input[name="maPrispevky"][value="ano"]').check();
+  await kd.getByLabel(/Osvobozené příspěvky/).fill("30000");
+  await kd.getByRole("button", { name: "Spočítat" }).click();
+
+  const vysledek = kd.locator(".kd-result");
+  await expect(vysledek.locator(".kd-status")).toHaveText("Pravděpodobně vzniká povinnost dodanit");
+  await expect(vysledek.locator(".kd-line").last()).toContainText("6\u00a0000\u00a0Kč");
+  await expect(vysledek).toContainText("Daňové přiznání podáváte vždy");
+  await expect(kd.locator(".kd-disclaimer")).toBeVisible();
+
+  // Převod na jinou smlouvu je výjimka.
+  await kd.getByLabel(/Převod celého odkupného/).check();
+  await kd.getByRole("button", { name: "Spočítat" }).click();
+  await expect(vysledek.locator(".kd-status")).toHaveText("Dodanění se vás pravděpodobně netýká");
+  await expect(vysledek.getByRole("link", { name: "Zkontrolujte svou smlouvu" })).toHaveAttribute("href", "/#nahrat");
+
+  expect(odeslano).toEqual([]);
 });

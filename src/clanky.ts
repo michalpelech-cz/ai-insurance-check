@@ -1,4 +1,4 @@
-/** Drobné chování stránek s články: filtr kategorií ve výpisu a zvýraznění právě čtené části v obsahu článku. */
+/** Drobné chování stránek s články: filtr kategorií ve výpisu, zvýraznění právě čtené části v obsahu článku a kalkulačka dodanění. */
 
 const stitky = [...document.querySelectorAll<HTMLButtonElement>(".art-chip")];
 for (const stitek of stitky) {
@@ -24,3 +24,7 @@ if (casti.length) {
   addEventListener("scroll", oznac, { passive: true });
   oznac();
 }
+
+// Kalkulačka je jen v jednom článku, proto se její kód načítá až tam.
+const kalkulacka = document.getElementById("kalkulacka-dodaneni");
+if (kalkulacka) void import("./kalkulacka/formular").then((m) => m.zapniKalkulacku(kalkulacka));
