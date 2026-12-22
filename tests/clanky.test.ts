@@ -112,11 +112,13 @@ describe("články", () => {
     }
   });
 
-  it("sekce na homepage odkazuje na články jejich názvem", () => {
+  it("sekce na homepage má tři karty podle návrhu a odkazy na ostatní průvodce", () => {
     const html = sekceNaHomepage(clanky);
-    // Na homepage jsou první tři, ostatní najde čtenář ve výpisu.
-    for (const c of clanky.slice(0, 3)) expect(html).toContain(`<a href="/pruvodce/${c.slug}">${c.karta.nadpis}</a>`);
-    expect(html.match(/class="ga-item"/g)).toHaveLength(3);
+    expect(html.match(/class="ga-card/g)).toHaveLength(3);
+    // Každý průvodce je v sekci odkázaný právě jednou svým názvem, karta dodanění navíc vede na kalkulačku.
+    for (const c of clanky) expect(html.split(`href="/pruvodce/${c.slug}"`)).toHaveLength(2);
+    expect(html).toContain('href="/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni#kalkulacka-dodaneni"');
+    expect(html).toContain('href="/pruvodce">Přehled průvodců');
     expect(clanky.map((c) => c.karta.stitek)).toEqual(["Kontrola", "Investiční", "Výpověď", "Odkupné", "Daně", "Dodanění", "Srovnání typů"]);
     // Štítek neopakuje název kategorie, ten už je v nadpisu sekce.
     expect(html).not.toContain(">Životní pojištění<");
@@ -132,5 +134,45 @@ describe("články", () => {
       expect(html).toContain(`<meta property="og:image" content="https://finkontrolka.cz/og/pruvodce/${c.slug}.png" />`);
       expect(html).toContain(`<meta name="twitter:image" content="https://finkontrolka.cz/og/pruvodce/${c.slug}.png" />`);
     }
+  });
+
+  describe("schémata v průvodcích", () => {
+    it("každý průvodce má své schéma jako figure s popiskem, na místě podle zadání", () => {
+      const pocty: Record<string, number> = { "vypoved-zivotniho-pojisteni": 2 };
+      for (const c of clanky) {
+        const html = strankaClanku(c, clanky);
+        const figury = html.match(/<figure class="sch [^>]*role="figure" aria-label="[^"]+">[\s\S]*?<\/figure>/g) ?? [];
+        expect(figury, c.slug).toHaveLength(pocty[c.slug] ?? 1);
+        for (const f of figury) {
+          expect(f).toMatch(/<figcaption>[^<]+<a href="#upozorneni">/);
+          expect(f).not.toMatch(/<img|<script|mermaid/);
+        }
+        expect(html).toContain('id="upozorneni"');
+      }
+      const poradi = (slug: string, ...casti: string[]) => {
+        const html = strankaClanku(clanky.find((c) => c.slug === slug)!, clanky);
+        // Každou část hledá až za tou předchozí.
+        let od = 0;
+        for (const cast of casti) {
+          od = html.indexOf(cast, od);
+          expect(od, `${slug}: ${cast}`).toBeGreaterThanOrEqual(0);
+          od += cast.length;
+        }
+      };
+      poradi("zruseni-zivotniho-pojisteni-a-dodaneni", 'id="schema-dodaneni"', 'id="kalkulacka-kolik-priblizne-dodanite"', 'id="kalkulacka-dodaneni"');
+      poradi("zivotni-pojisteni-a-dane", 'id="kolik-lze-odecist"', 'id="schema-danove-vyhody"', 'id="rizikove-a-investicni');
+      poradi("rizikove-vs-investicni-zivotni-pojisteni", 'id="prehled-rozdilu', 'id="schema-kam-jde-platba"', "<table");
+      poradi("investicni-zivotni-pojisteni", 'id="jak-se-platba-deli', "</ul>", 'id="schema-rozpad-platby"', "Poměr se liší");
+      poradi(
+        "vypoved-zivotniho-pojisteni",
+        "</ol>",
+        'id="schema-poradi-kroku"',
+        'id="vypoved-zivotniho-pojisteni-a-dalsi',
+        'id="schema-zpusoby-ukonceni"',
+        "<table",
+      );
+      poradi("odkupne-zivotni-pojisteni", 'id="proc-muze-byt-odkupne-nizsi"', 'id="schema-proc-nizsi"', "Část pojistného šla");
+      poradi("kontrola-zivotniho-pojisteni", 'id="jak-projit-smlouvu', 'id="schema-anonymni-kontrola"', "Průvodce výše");
+    });
   });
 });

@@ -291,7 +291,12 @@ test("ukázková smlouva projde všemi kroky a do AI ani do statistik nic nepoš
 test("průvodce: z homepage na článek, výpis, detail a zpět ke kontrole", async ({ page }) => {
   await page.goto("/");
   // Sekce na homepage odkazuje na články jejich názvem a na celý průvodce.
-  await expect(page.locator(".ga-item h3 a")).toHaveCount(3);
+  await expect(page.locator(".ga-card h3 a")).toHaveCount(3);
+  await expect(page.locator(".ga-more-row a")).toHaveCount(5);
+  await page.locator("a.ga-more").click();
+  await expect(page).toHaveURL(/\/pruvodce\/zruseni-zivotniho-pojisteni-a-dodaneni#kalkulacka-dodaneni$/);
+  await expect(page.locator("#schema-dodaneni .sch-tag")).toHaveCount(3);
+  await page.goto("/");
   await page.locator(".guide-link").click();
   await expect(page).toHaveURL(/\/pruvodce\/kontrola-zivotniho-pojisteni$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Jak zkontrolovat životní pojištění");

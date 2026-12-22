@@ -46,3 +46,40 @@ export const CLANKY: Nastaveni[] = [
     veta: "Obchodní název produktu často neřekne všechno.",
   },
 ];
+
+/** Sekce průvodců na homepage podle návrhu: tři karty podle situace čtenáře a řádek s ostatními průvodci. */
+export const NA_UVODU = {
+  karty: [
+    {
+      slug: "zruseni-zivotniho-pojisteni-a-dodaneni",
+      tema: "Ukončuji smlouvu",
+      ikona: "calculator",
+      nadpis: "Zrušení životního pojištění a dodanění",
+      popisek: "Kdy musíte dodanit odpočty a příspěvky zaměstnavatele?",
+      odkaz: "Spočítat dodanění",
+      kotva: "#kalkulacka-dodaneni",
+    },
+    {
+      slug: "zivotni-pojisteni-a-dane",
+      tema: "Řeším daně",
+      ikona: "receipt-text",
+      nadpis: "Životní pojištění a daně",
+      popisek: "Co si můžete odečíst z daní a kde najdete potvrzení pro daňové přiznání?",
+      odkaz: "Přečíst o odpočtech",
+    },
+    {
+      slug: "rizikove-vs-investicni-zivotni-pojisteni",
+      tema: "Vybírám pojištění",
+      ikona: "scale",
+      nadpis: "Rizikové vs. investiční životní pojištění",
+      popisek: "Kolik platíte za krytí, kolik jde do fondů a kdo nese riziko ztráty?",
+      odkaz: "Porovnat oba typy",
+    },
+  ] as { slug: string; tema: string; ikona: string; nadpis: string; popisek: string; odkaz: string; kotva?: string }[],
+  dalsi: [
+    { slug: "kontrola-zivotniho-pojisteni", text: "Kontrola smlouvy" },
+    { slug: "vypoved-zivotniho-pojisteni", text: "Výpověď smlouvy" },
+    { slug: "odkupne-zivotni-pojisteni", text: "Odkupné" },
+    { slug: "investicni-zivotni-pojisteni", text: "Investiční životní pojištění" },
+  ],
+};

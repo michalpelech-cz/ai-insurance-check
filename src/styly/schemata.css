@@ -1,0 +1,382 @@
+/* Věcná schémata v průvodcích: karty, šipky a štítky bez skriptů. Na úzké obrazovce vše pod sebou. */
+.sch {
+  margin: 6px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.sch ol,
+.sch ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sch figcaption {
+  padding-top: 16px;
+  box-shadow: inset 0 1px 0 var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.sch figcaption a {
+  white-space: nowrap;
+}
+.sch-node {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sch-node b,
+.sch-step b {
+  font-weight: 600;
+}
+.sch-node span,
+.sch-step span {
+  color: var(--ink-soft);
+}
+.sch-node small,
+.sch-col-h small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sch-node--start {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.sch-node--otazka {
+  background: var(--tint);
+  border-color: var(--line-tint);
+}
+.sch-node--vysledek {
+  background: var(--edge-soft);
+  border-color: #ecd9ae;
+}
+.sch-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+  color: var(--faint);
+}
+
+/* Tok shora dolů, větve vedle sebe. */
+.sch-flow {
+  display: flex;
+  flex-direction: column;
+}
+.sch-branches {
+  display: grid;
+  gap: 8px;
+}
+.sch-branches--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.sch-branches--3,
+.sch-branches--6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.sch--tok .sch-branches--3 + * {
+  margin: 0;
+}
+/* Dál pokračuje jen poslední větev (investice). */
+.sch--tok .sch-flow:has(.sch-branches--3) .sch-arrow--last {
+  justify-content: flex-end;
+  padding-right: calc(100% / 6 - 9px);
+}
+
+/* Sloupce vedle sebe; větve uvnitř sloupce jako řádky. */
+.sch-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.sch-col {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sch-col .sch-node {
+  background: var(--paper);
+}
+.sch-col .sch-node--start {
+  background: var(--brand);
+}
+.sch-col .sch-node--otazka {
+  background: var(--tint);
+}
+.sch-col-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--accent);
+}
+.sch-col .sch-branches {
+  grid-template-columns: 1fr;
+}
+.sch-col-note {
+  color: var(--muted);
+}
+
+/* Číslované kroky v řadě. */
+.sch-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 16px;
+}
+.sch-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sch-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 38px;
+  right: -8px;
+  height: 1px;
+  background: var(--line-tint);
+}
+.sch-no {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.sch-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Vodopád: pruhy se zužují jen pro ilustraci, bez skutečných poměrů. */
+.sch-fall {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sch-fall li:nth-child(2) { width: 94%; }
+.sch-fall li:nth-child(3) { width: 88%; }
+.sch-fall li:nth-child(4) { width: 82%; }
+.sch-fall li:nth-child(5) { width: 76%; }
+.sch-fall li:nth-child(6) { width: 70%; }
+.sch-fall li:nth-child(7) { width: 64%; }
+
+/* Rozhodovací strom: otázka, vedle ní odpověď s výsledkem, dolů druhá odpověď. */
+.sch-tree,
+.sch-questions {
+  display: flex;
+  flex-direction: column;
+}
+.sch-questions li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.sch-questions li > .sch-arrow,
+.sch-questions li > .sch-node,
+.sch-next {
+  grid-column: 1;
+}
+.sch-questions li > .sch-exit {
+  grid-column: 2;
+  grid-row: 2;
+}
+.sch-exit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sch-arrow--side {
+  padding: 0;
+}
+.sch-ans {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.sch-next {
+  text-align: center;
+  padding-top: 6px;
+  margin-bottom: -4px;
+}
+.sch-tag {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sch-tag--ok {
+  background: var(--ok-soft);
+  border: 1px solid var(--line-tint);
+  color: #075c43;
+}
+.sch-tree > .sch-strip {
+  margin-top: 10px;
+}
+
+/* Doplňky pod schématem. */
+.sch-under {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sch-strip {
+  align-self: stretch;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.sch-strip b {
+  font-weight: 600;
+  margin-right: 4px;
+}
+.sch-strip--warn {
+  background: var(--edge-soft);
+  border: 1px solid #ecd9ae;
+  color: #5c3b00;
+}
+.sch-strip--warn a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.art-body .sch a.sch-link {
+  text-decoration: none;
+}
+.art-body .sch a.sch-link:hover {
+  text-decoration: underline;
+}
+.sch-note {
+  color: var(--ink-soft);
+}
+.sch-box {
+  align-self: stretch;
+  border: 1px dashed var(--line-tint);
+  border-radius: 10px;
+  background: var(--tint);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.sch-box b {
+  font-weight: 600;
+}
+.sch-box ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sch-box li {
+  background: var(--surface);
+  border: 1px solid var(--line-tint);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+@media (max-width: 640px) {
+  .sch {
+    padding: 16px;
+  }
+  .sch-node small,
+  .sch-col-h small,
+  .sch-ans,
+  .sch-no {
+    font-size: 15px;
+  }
+  .sch-cols,
+  .sch-branches--2,
+  .sch-branches--3,
+  .sch-branches--6 {
+    grid-template-columns: 1fr;
+  }
+  .sch--tok .sch-flow:has(.sch-branches--3) .sch-arrow--last {
+    justify-content: center;
+    padding-right: 0;
+  }
+  .sch-steps {
+    grid-auto-flow: row;
+    gap: 0;
+  }
+  .sch-steps li {
+    flex-direction: row;
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+  .sch-steps li:last-child {
+    padding-bottom: 0;
+  }
+  .sch-steps li:not(:last-child)::after {
+    top: 32px;
+    bottom: 4px;
+    left: 14px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .sch-step {
+    padding-top: 3px;
+  }
+  .sch-fall li:nth-child(n) {
+    width: auto;
+  }
+  .sch-fall li:nth-child(2) { margin-right: 4%; }
+  .sch-fall li:nth-child(3) { margin-right: 8%; }
+  .sch-fall li:nth-child(4) { margin-right: 12%; }
+  .sch-fall li:nth-child(5) { margin-right: 16%; }
+  .sch-fall li:nth-child(6) { margin-right: 20%; }
+  .sch-fall li:nth-child(7) { margin-right: 24%; }
+  .sch-questions li > .sch-exit {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .sch-questions li {
+    grid-template-columns: 1fr;
+  }
+  .sch-exit {
+    padding-top: 8px;
+    flex-wrap: wrap;
+  }
+  .sch-tag {
+    white-space: normal;
+  }
+  .sch figcaption a {
+    white-space: normal;
+  }
+}

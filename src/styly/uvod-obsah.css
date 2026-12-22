@@ -20,21 +20,6 @@
   flex: 1;
   min-width: 0;
 }
-.guide-related {
-  padding-top: 20px;
-  box-shadow: inset 0 1px 0 var(--line);
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.guide-related a {
-  font-weight: 600;
-  color: var(--accent);
-}
-.guide-related a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .guide-points li {
   display: flex;
   gap: 28px;

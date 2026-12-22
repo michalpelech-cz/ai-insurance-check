@@ -6,7 +6,8 @@
 import type { Cast, Clanek, Vyzva } from "./clanek";
 import { KALKULACKA_DODANENI, ZNACKA_KALKULACKY } from "./kalkulacka";
 import { type Blok, esc, holyText, kotva, radek } from "./markdown";
-import type { Nastaveni } from "./nastaveni";
+import { NA_UVODU, type Nastaveni } from "./nastaveni";
+import { seSchematy } from "./schemata";
 
 const WEB = "https://finkontrolka.cz";
 export type Polozka = Clanek & Nastaveni;
@@ -233,13 +234,13 @@ export function strankaClanku(c: Polozka, ostatni: Polozka[]): string {
                 ? `<section class="art-key" aria-labelledby="ve-zkratce"><h2 id="ve-zkratce">Ve zkratce</h2><ul>${c.zkratka.map((v) => `<li>${radek(v)}</li>`).join("")}</ul></section>`
                 : ""
             }
-            ${c.telo.map(cast(c)).join("\n            ")}
+            ${seSchematy(c.slug, c.telo, cast(c)).join("\n            ")}
             ${
               c.zdroje.length
                 ? `<section class="art-sources" aria-labelledby="zdroje"><h2 id="zdroje">Zdroje</h2><ul>${c.zdroje.map((z) => `<li>${radek(z)}</li>`).join("")}</ul></section>`
                 : ""
             }
-            <p class="art-disclaimer">Článek je obecná informace, ne finanční poradenství ani doporučení. Změny ve smlouvě proberte s finančním poradcem nebo pojišťovnou.</p>
+            <p class="art-disclaimer" id="upozorneni">Článek je obecná informace, ne finanční poradenství ani doporučení. Změny ve smlouvě proberte s finančním poradcem nebo pojišťovnou.</p>
           </div>
           <aside class="art-side">
             <div class="art-side-in">
@@ -368,24 +369,38 @@ export function stranka404(): string {
     </main>${PATA}`;
 }
 
-/** Sekce na homepage: tři ručně vybrané články. Odkazem je jen název, klikací je celý sloupec. */
+/**
+ * Sekce na homepage podle návrhu („Guide Articles“): tři karty podle toho, co čtenář řeší,
+ * a řádek s ostatními průvodci. Odkazem je název článku, klikací je celá karta.
+ */
 export function sekceNaHomepage(clanky: Polozka[]): string {
+  const clanek = (slug: string) => {
+    const c = clanky.find((x) => x.slug === slug);
+    if (!c) throw new Error(`Sekce na homepage odkazuje na článek ${slug}, který neexistuje.`);
+    return c;
+  };
   return `<section class="section surface wrap guide-articles" id="clanky" aria-labelledby="clanky-nadpis">
-          <div class="ga-head">
-            <h2 id="clanky-nadpis">Průvodce životním pojištěním</h2>
-            <a class="ga-all" href="/pruvodce">Celý průvodce<i data-i="arrow-right" data-s="18"></i></a>
-          </div>
+          <h2 id="clanky-nadpis">Průvodce životním pojištěním</h2>
           <div class="ga-cols">
-            ${clanky
-              .slice(0, 3)
-              .map(
-                (c) => `<article class="ga-item">
-              <span class="art-cat">${esc(c.karta.stitek)}</span>
-              <h3><a href="${adresaClanku(c.slug)}">${esc(c.karta.nadpis)}</a></h3>
-              <p>${esc(c.karta.popisek)}</p>
-            </article>`,
-              )
+            ${NA_UVODU.karty
+              .map((k) => {
+                const c = clanek(k.slug);
+                // Karta s kotvou vede dolním odkazem rovnou na kalkulačku, název dál na článek.
+                const dole = k.kotva
+                  ? `<a class="ga-more" href="${adresaClanku(c.slug)}${k.kotva}">${esc(k.odkaz)}<i data-i="arrow-right" data-s="18"></i></a>`
+                  : `<span class="ga-more" aria-hidden="true">${esc(k.odkaz)}<i data-i="arrow-right" data-s="18"></i></span>`;
+                return `<article class="ga-card${k.kotva ? " ga-card--tint" : ""}">
+              <span class="ga-topic"><i data-i="${k.ikona}" data-s="18"></i>${esc(k.tema)}</span>
+              <h3><a href="${adresaClanku(c.slug)}">${esc(k.nadpis)}</a></h3>
+              <p>${esc(k.popisek)}</p>
+              ${dole}
+            </article>`;
+              })
               .join("\n            ")}
           </div>
+          <nav class="ga-more-row" aria-label="Další průvodci">
+            ${NA_UVODU.dalsi.map((d) => `<a href="${adresaClanku(clanek(d.slug).slug)}">${esc(d.text)}<i data-i="arrow-up-right" data-s="16"></i></a>`).join("\n            ")}
+            <a class="ga-all" href="/pruvodce">Přehled průvodců<i data-i="arrow-right" data-s="18"></i></a>
+          </nav>
         </section>`;
 }

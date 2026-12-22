@@ -126,7 +126,7 @@ Od zdaňovacího období, ve kterém k porušení podmínek došlo, si už vlas
 
 U smluv uzavřených před rokem 2024 je princip stejný: když si necháte odkupné vyplatit na účet, příjmem jsou částky, o které jste si snížili základ daně v uplynulých 10 letech ([FS 2025](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025)). Příklad Finanční správy: smlouva z roku 2012, mimořádný výběr v roce 2025; klient v přiznání za rok 2025 dodaní, oč si snižoval základ daně od roku 2015 (tamtéž).
 
-> **Chcete si spočítat, kolik by vás dodanění přibližně stálo?** Průvodce Zrušení životního pojištění a dodanění má postup krok za krokem, rozlišení smluv před a od roku 2024 i orientační kalkulačku. [Spočítat dodanění](/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni#kalkulacka-dodaneni)
+> **Kolik by vás stálo dodanění?** Zadejte odpočty a příspěvky zaměstnavatele. Kalkulačka vám ukáže orientační výši daně. [Spočítat dodanění](/pruvodce/zruseni-zivotniho-pojisteni-a-dodaneni#kalkulacka-dodaneni)
 
 Kdy na odkupné vzniká nárok a kdy ho pojišťovna vyplatí, popisuje průvodce [Odkupné ze životního pojištění](/pruvodce/odkupne-zivotni-pojisteni).
 

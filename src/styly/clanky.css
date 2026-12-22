@@ -372,12 +372,13 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 .art-cta-copy b {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
+  letter-spacing: -0.3px;
 }
 .art-cta-copy span {
   font-size: 15px;
@@ -795,78 +796,129 @@
 .guide-articles {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px;
 }
-.ga-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-}
-.ga-head h2 {
+.guide-articles > h2 {
   font-size: 40px;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -1.1px;
 }
-.ga-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-}
 .ga-cols {
   display: flex;
-  gap: 40px;
+  gap: 20px;
 }
-.ga-item {
+.ga-card {
   position: relative;
   flex: 1;
   min-width: 0;
-  border-top: 2px solid var(--ink);
-  padding-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.ga-item h3 {
-  font-size: 22px;
+.ga-card--tint {
+  background: var(--tint);
+  border-color: var(--line-tint);
+}
+.ga-topic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.4px;
-}
-/* Odkazem je jen název, klikací je celý sloupec. */
-.ga-item h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.ga-item:hover h3 a,
-.ga-all:hover {
+  line-height: 1.45;
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
-.ga-item p {
+.ga-card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.55px;
+  text-wrap: balance;
+}
+.ga-card p {
   font-size: 15px;
   line-height: 1.55;
   color: var(--muted);
 }
+.ga-more {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent);
+}
+/* Klikací je celá karta. U karty s kalkulačkou vede plocha na kalkulačku a název zvlášť na článek. */
+.ga-card:not(.ga-card--tint) h3 a::after,
+a.ga-more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ga-card--tint h3 a {
+  position: relative;
+  z-index: 1;
+}
+.ga-card h3 a:hover,
+.ga-card:not(.ga-card--tint):hover h3 a,
+.ga-card:hover .ga-more,
+.ga-more-row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ga-card:hover {
+  border-color: var(--accent);
+}
+.ga-more-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 4px 0 8px;
+}
+.ga-more-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.ga-more-row a .ik {
+  color: var(--muted);
+}
+.ga-more-row .ga-all {
+  font-weight: 600;
+  color: var(--accent);
+}
+.ga-more-row .ga-all .ik {
+  color: inherit;
+}
 @media (max-width: 900px) {
-  .ga-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .ga-head h2 {
+  .guide-articles > h2 {
     font-size: 30px;
     letter-spacing: -0.8px;
   }
   .ga-cols {
     flex-direction: column;
-    gap: 28px;
+    gap: 16px;
+  }
+  .ga-card h3 {
+    font-size: 22px;
+  }
+  .ga-more-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 }
