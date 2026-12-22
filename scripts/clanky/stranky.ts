@@ -136,7 +136,7 @@ function blok(b: Blok): string {
 }
 
 const vyzva = (v: Vyzva) => `<aside class="art-cta">
-            <i data-i="file-search" data-s="24"></i>
+            <i data-i="${v.adresa.includes("#kalkulacka") ? "calculator" : "file-search"}" data-s="24"></i>
             <div class="art-cta-copy"><b>${esc(v.nadpis)}</b><span>${esc(v.text)}</span></div>
             <a class="art-cta-btn" href="${esc(mistni(v.adresa))}">${esc(v.tlacitko)}</a>
           </aside>`;
