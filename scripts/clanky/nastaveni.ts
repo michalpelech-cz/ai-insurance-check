@@ -7,12 +7,15 @@ export interface Nastaveni {
   veta: string;
   /** Datum prvního vydání (ISO). Když chybí, použije se datum z řádku „Aktualizováno:“. */
   vydano?: string;
+  /** Průvodci, kteří se v bloku „Další průvodce“ ukážou navíc k prvním třem. */
+  navic?: string[];
 }
 
 export const CLANKY: Nastaveni[] = [
   {
     slug: "kontrola-zivotniho-pojisteni",
     vydano: "2026-12-09",
+    navic: ["zruseni-zivotniho-pojisteni-a-dodaneni", "rizikove-vs-investicni-zivotni-pojisteni"],
     veta: "Jádro životního pojištění tvoří tři rizika: invalidita, závažná onemocnění a smrt, pokud na vašem příjmu někdo závisí.",
   },
   {

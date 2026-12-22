@@ -181,7 +181,7 @@ Když smlouvu zrušíte nebo z ní vyberete peníze před splněním podmínek,
 
 ### Musím při zrušení životního pojištění vrátit daň?
 
-Nevracíte daň, dodaníte částky, o které jste si snižovali základ daně. Když jste odpočet neuplatňovali a zaměstnavatel nepřispíval, nemáte co dodaňovat. Z odkupného ale může pojišťovna srazit daň (§ 36 odst. 2 písm. k)).
+Nevracíte daň, dodaníte částky, o které jste si snižovali základ daně. Když jste odpočet neuplatňovali a zaměstnavatel nepřispíval, nemáte co dodaňovat. Samotná výplata kladného výnosu z odkupného může podléhat zdanění – přesné podmínky u své smlouvy si ověřte u pojišťovny nebo daňového poradce.
 
 ### Jak doložím zaplacené pojistné?
 
@@ -206,7 +206,7 @@ Aktualizováno: 22. 12. 2026
 ---
 ## Zdroje
 
-- Zákon č. 586/1992 Sb., o daních z příjmů, § 8 odst. 1 písm. f) a odst. 6, § 15 odst. 6 a 7, § 15a odst. 1 a 3, § 15b odst. 1, 3, 4, 5 a 6, § 35ba, § 36 odst. 2 písm. k), § 38l odst. 1 písm. j) – [konsolidované znění na zakonyprolidi.cz](https://www.zakonyprolidi.cz/cs/1992-586), znění účinné 1. 8.–31. 12. 2026 (verze 157); [oficiální znění v e-Sbírce](https://www.e-sbirka.cz/sb/1992/586) (ověřeno 15. 12. 2026). Znění účinné od 1. 1. 2027 (verze 158) tato ustanovení nemění (porovnáno 15. 12. 2026).
+- Zákon č. 586/1992 Sb., o daních z příjmů, § 15 odst. 6 a 7, § 15a odst. 1 a 3, § 15b odst. 1, 3, 4, 5 a 6, § 35ba, § 38l odst. 1 písm. j) – [konsolidované znění na zakonyprolidi.cz](https://www.zakonyprolidi.cz/cs/1992-586), znění účinné 1. 8.–31. 12. 2026 (verze 157); [oficiální znění v e-Sbírce](https://www.e-sbirka.cz/sb/1992/586) (ověřeno 15. 12. 2026). Znění účinné od 1. 1. 2027 (verze 158) tato ustanovení nemění (porovnáno 15. 12. 2026).
 - Zákon č. 462/2023 Sb., čl. II bod 3 a 6 (přechodná ustanovení: starší smlouvy podle dosavadních podmínek, nový limit i pro ně) – [zakonyprolidi.cz](https://www.zakonyprolidi.cz/cs/2023-462); text ověřen v přechodných ustanoveních konsolidovaného znění zákona o daních z příjmů (ověřeno 15. 12. 2026)
 - [Finanční správa: Aktuálně k dani z příjmů fyzických osob za zdaňovací období 2025](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025) (zveřejněno 19. 1. 2026) – limit 48 000 Kč, definice soukromého životního pojištění, příklady mimořádného výběru a výpovědi, dodanění při výplatě odkupného na účet (ověřeno 15. 12. 2026)
 - [Finanční správa: Aktuálně k dani z příjmů fyzických osob za zdaňovací období 2024](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2024) – společný limit 48 000 Kč od roku 2024, převod odkupného na jinou smlouvu bez dodanění (ověřeno 15. 12. 2026)
